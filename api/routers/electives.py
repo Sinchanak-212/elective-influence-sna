@@ -16,6 +16,7 @@ from fastapi import APIRouter, HTTPException
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE_PATH = ROOT / "data" / "catalogue" / "electives.json"
+RESOURCES_PATH = ROOT / "data" / "catalogue" / "learning_resources.json"
 
 router = APIRouter(prefix="/api/electives", tags=["electives"])
 
@@ -83,7 +84,11 @@ async def get_elective_materials(elective_id: str):
     if match is None:
         raise HTTPException(status_code=404, detail={"error": "not_found", "elective_id": elective_id})
 
-    materials = match.get("materials", [])
+    resources = []
+    if RESOURCES_PATH.exists():
+        with RESOURCES_PATH.open(encoding="utf-8") as fh:
+            resources = json.load(fh).get("resources", [])
+    materials = [item for item in resources if elective_id in item.get("elective_ids", [])]
     return {
         "elective_id": elective_id,
         "elective_name": match.get("name"),
@@ -91,7 +96,7 @@ async def get_elective_materials(elective_id: str):
         "materials_note": (
             None if materials
             else "No verified materials have been added for this elective yet. "
-                 "Add entries to data/catalogue/electives.json once confirmed."
+                 "No curated external resources are currently mapped to this elective."
         ),
         "materials": materials,
     }

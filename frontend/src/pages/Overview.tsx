@@ -15,7 +15,7 @@ export function Overview() {
   if (status === 'loading' || status === 'idle') return <LoadingState message="Loading overview…" />
   if (status === 'unavailable') return (
     <div>
-      <PageHeader title="Overview" description="Engineering student elective survey — 24 respondents" />
+      <PageHeader title="Overview" description="Engineering elective survey response records" />
       <DataUnavailableState />
     </div>
   )
@@ -31,12 +31,12 @@ export function Overview() {
     <div>
       <PageHeader
         title="Overview"
-        description="Engineering student elective survey — 24 respondents"
+        description="Engineering elective survey response records"
       />
 
       {/* KPIs */}
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
-        <StatCard label="Total Respondents" value={d.total_respondents} sub="Engineering cohort" icon={<Users className="h-5 w-5" />} accent="purple" />
+        <StatCard label="Engineering response records" value={d.engineering_response_records} sub="Distinct people not verified" icon={<Users className="h-5 w-5" />} accent="purple" />
         <StatCard label="Branches" value={Object.keys(d.branches).length} sub="Distinct branches" icon={<Network className="h-5 w-5" />} accent="indigo" />
         <StatCard label="Subject Categories" value={Object.keys(d.preferred_subject_categories).length} sub="Preferred areas" icon={<BookOpen className="h-5 w-5" />} accent="cyan" />
         <StatCard label="Years" value={Object.keys(d.years).length} sub="Academic years" icon={<TrendingUp className="h-5 w-5" />} accent="green" />
@@ -62,7 +62,9 @@ export function Overview() {
         </Card>
       </div>
 
-      <InterpretationNote note={d.note} />
+      <InterpretationNote
+        note={`${d.note} Canonical source: ${d.total_source_response_rows} records; ${d.excluded_non_engineering_records} non-engineering record excluded from engineering analyses.`}
+      />
     </div>
   )
 }

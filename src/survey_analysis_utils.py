@@ -7,11 +7,12 @@ import random
 
 import pandas as pd
 
-from src.build_engineering_similarity_network import load_engineering_population
+from src.build_engineering_similarity_network import load_engineering_responses
+from src.dataset_paths import active_analysis_data_path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data" / "raw" / "survey_responses_anonymized.csv"
+DATA_PATH = active_analysis_data_path()
 MISSING_LABEL = "Missing response"
 
 _INAPPLICABLE = {
@@ -33,7 +34,7 @@ def load_engineering_survey(
     path: Path = DATA_PATH,
 ) -> pd.DataFrame:
     """Load the validated engineering cohort and check analysis-specific fields."""
-    respondents = load_engineering_population(path)
+    respondents = load_engineering_responses(path)
     missing_columns = sorted(set(required_columns) - set(respondents.columns))
     if missing_columns:
         raise ValueError(f"Survey is missing required columns: {missing_columns}")
@@ -54,6 +55,12 @@ def response_class(column: str, value: object) -> str:
 
 def _category_values(series: pd.Series) -> pd.Series:
     return series.astype("object").where(series.notna(), MISSING_LABEL)
+
+
+def missing_response_mask(series: pd.Series) -> pd.Series:
+    """Mark null and whitespace-only survey values as missing responses."""
+    cleaned = series.astype("string").str.strip()
+    return (series.isna() | cleaned.eq("").fillna(False)).astype(bool)
 
 
 def frequency_rows(
@@ -82,7 +89,7 @@ def frequency_rows(
                     "percent_of_denominator": (
                         100 * int(count) / total if total else float("nan")
                     ),
-                    "missing_count": int(frame[column].isna().sum()),
+                    "missing_count": int(missing_response_mask(frame[column]).sum()),
                 }
             )
     return rows
@@ -126,8 +133,12 @@ def crosstab_rows(
                     else float("nan")
                 ),
                 "total_denominator": total,
-                "missing_row_count": int(frame[row_variable].isna().sum()),
-                "missing_column_count": int(frame[column_variable].isna().sum()),
+                "missing_row_count": int(
+                    missing_response_mask(frame[row_variable]).sum()
+                ),
+                "missing_column_count": int(
+                    missing_response_mask(frame[column_variable]).sum()
+                ),
                 "row_response_class": response_class(
                     row_variable,
                     pd.NA if row_category == MISSING_LABEL else row_category,
@@ -216,6 +227,26 @@ def _fisher_exact_2x2(
     return odds_ratio, min(1.0, p_value)
 
 
+def _scipy_fisher_or_confidence_interval(
+    table: list[list[int]],
+    confidence_level: float = 0.95,
+) -> tuple[float, float, str]:
+    """Use SciPy's exact conditional interval when the installed API supports it."""
+    try:
+        from scipy.stats import fisher_exact
+    except ImportError:
+        return float("nan"), float("nan"), "not available: SciPy is not installed"
+    result = fisher_exact(table, alternative="two-sided")
+    interval_method = getattr(result, "confidence_interval", None)
+    if interval_method is None:
+        return float("nan"), float("nan"), "not available: installed SciPy lacks supported exact interval API"
+    try:
+        interval = interval_method(confidence_level=confidence_level)
+        return float(interval.low), float(interval.high), "SciPy exact conditional 95% confidence interval"
+    except (AttributeError, TypeError, ValueError, NotImplementedError):
+        return float("nan"), float("nan"), "not available: installed SciPy exact interval API failed"
+
+
 def _expected_counts(table: list[list[int]]) -> list[list[float]]:
     row_totals = [sum(row) for row in table]
     column_totals = [
@@ -272,6 +303,10 @@ def categorical_association(
         "denominator": denominator if denominator is not None else sample_size,
         "test_used": "not_performed",
         "test_statistic": float("nan"),
+        "sample_odds_ratio": float("nan"),
+        "sample_odds_ratio_ci_lower": float("nan"),
+        "sample_odds_ratio_ci_upper": float("nan"),
+        "sample_odds_ratio_ci_method": "not available",
         "p_value": float("nan"),
         "p_value_method": "",
         "effect_size_name": "Cramer's V",
@@ -295,10 +330,15 @@ def categorical_association(
 
     if len(reduced) == 2 and len(column_indices) == 2:
         odds_ratio, p_value = _fisher_exact_2x2(reduced)
+        odds_ci_lower, odds_ci_upper, odds_ci_method = _scipy_fisher_or_confidence_interval(reduced)
         result.update(
             {
                 "test_used": "Fisher exact (two-sided)",
                 "test_statistic": odds_ratio,
+                "sample_odds_ratio": odds_ratio,
+                "sample_odds_ratio_ci_lower": odds_ci_lower,
+                "sample_odds_ratio_ci_upper": odds_ci_upper,
+                "sample_odds_ratio_ci_method": odds_ci_method,
                 "p_value": p_value,
                 "p_value_method": "conditional exact, probability ordered",
                 "effect_size_name": "Cramer's V",
@@ -374,6 +414,63 @@ def _pearson_correlation(first: list[float], second: list[float]) -> float:
     return covariance / denominator if denominator else float("nan")
 
 
+def _percentile(values: list[float], probability: float) -> float:
+    """Linear-interpolated (type 7) percentile for finite bootstrap estimates."""
+    ordered = sorted(values)
+    if not ordered:
+        return float("nan")
+    position = (len(ordered) - 1) * probability
+    lower = int(position)
+    upper = min(lower + 1, len(ordered) - 1)
+    fraction = position - lower
+    return ordered[lower] + fraction * (ordered[upper] - ordered[lower])
+
+
+def paired_bootstrap_spearman(
+    first: list[int],
+    second: list[int],
+    *,
+    resamples: int = 5000,
+    seed: int = 42,
+) -> dict[str, object]:
+    """Percentile CI from paired resampling, re-ranking ties on every draw."""
+    if len(first) != len(second):
+        raise ValueError("Paired bootstrap inputs must have equal lengths.")
+    if resamples < 1:
+        raise ValueError("At least one bootstrap resample is required.")
+    if not first:
+        return {"ci_lower": float("nan"), "ci_upper": float("nan"), "valid_resamples": 0}
+    rng = random.Random(seed)
+    estimates: list[float] = []
+    size = len(first)
+    for _ in range(resamples):
+        sampled = [rng.randrange(size) for _ in range(size)]
+        x_ranks = _average_ranks([first[index] for index in sampled])
+        y_ranks = _average_ranks([second[index] for index in sampled])
+        estimate = _pearson_correlation(x_ranks, y_ranks)
+        if isfinite(estimate):
+            estimates.append(estimate)
+    return {
+        "ci_lower": _percentile(estimates, 0.025),
+        "ci_upper": _percentile(estimates, 0.975),
+        "valid_resamples": len(estimates),
+    }
+
+
+def holm_adjust(p_values: list[float]) -> list[float]:
+    """Holm step-down adjusted p-values, preserving input order and ties."""
+    if any(not isfinite(value) or not 0 <= value <= 1 for value in p_values):
+        raise ValueError("Holm adjustment requires finite p-values from 0 to 1.")
+    count = len(p_values)
+    order = sorted(range(count), key=lambda index: (p_values[index], index))
+    adjusted = [0.0] * count
+    running = 0.0
+    for rank, index in enumerate(order):
+        running = max(running, (count - rank) * p_values[index])
+        adjusted[index] = min(1.0, running)
+    return adjusted
+
+
 def spearman_permutation(
     first: list[int],
     second: list[int],
@@ -443,24 +540,26 @@ def spearman_permutation(
 
 
 def ordered_study_hours(value: object) -> int | None:
-    """Map actual ordered study-hour brackets; irregular preparation is excluded."""
+    """Map ordered numeric study-hour brackets; irregular preparation is excluded."""
     labels = {
         "Less than 2 hours": 1,
         "2–4 hours": 2,
         "2-4 hours": 2,
         "4–6 hours": 3,
         "4-6 hours": 3,
-        "More than 8 hours": 4,
+        "6–8 hours": 4,
+        "6-8 hours": 4,
+        "More than 8 hours": 5,
     }
     return labels.get(str(value).strip())
 
 
 def ordered_academic_outcome(value: object) -> int | None:
-    """Map observed grade prefixes from D through S; non-grades are excluded."""
+    """Map ordered grade prefixes from F through S; non-grades are excluded."""
     if not isinstance(value, str):
         return None
     prefix = value.strip()[:1].upper()
-    return {"D": 1, "C": 2, "B": 3, "A": 4, "S": 5}.get(prefix)
+    return {"F": 0, "D": 1, "C": 2, "B": 3, "A": 4, "S": 5}.get(prefix)
 
 
 def ordered_final_score(value: object) -> int | None:

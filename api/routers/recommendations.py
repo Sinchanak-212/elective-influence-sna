@@ -5,7 +5,7 @@ Design principles
 -----------------
 - Transparent: every recommendation carries a plain-English reason list.
 - Honest: confidence depends on data_verified status of catalogue entries.
-- Conservative: does NOT use the 24-response survey as a predictive model.
+- Conservative: does NOT use the research survey as a predictive model.
 - Fallback-aware: when the catalogue is empty or unverified, the endpoint says
   so rather than fabricating recommendations.
 
@@ -35,6 +35,7 @@ from pydantic import BaseModel, Field, field_validator
 
 ROOT = Path(__file__).resolve().parents[2]
 CATALOGUE_PATH = ROOT / "data" / "catalogue" / "electives.json"
+RESOURCES_PATH = ROOT / "data" / "catalogue" / "learning_resources.json"
 
 router = APIRouter(prefix="/api/recommendations", tags=["recommendations"])
 
@@ -48,10 +49,12 @@ class RecommendationRequest(BaseModel):
     year: Optional[str] = None
     interests: List[str] = Field(default_factory=list)
     preferred_subject_areas: List[str] = Field(default_factory=list)
+    preferred_topics: List[str] = Field(default_factory=list)
+    preferred_skills: List[str] = Field(default_factory=list)
     completed_electives: List[str] = Field(default_factory=list)
     max_results: int = Field(default=5, ge=1, le=20)
 
-    @field_validator("interests", "preferred_subject_areas", mode="before")
+    @field_validator("interests", "preferred_subject_areas", "preferred_topics", "preferred_skills", mode="before")
     @classmethod
     def _normalise(cls, v):
         if isinstance(v, list):
@@ -78,6 +81,8 @@ def _score_elective(elective: dict, req: RecommendationRequest) -> dict | None:
 
     student_tags = set(req.interests) | set(req.preferred_subject_areas)
     elective_tags = {t.strip().lower() for t in elective.get("suitable_interests", [])}
+    topic_tags = {t.strip().lower() for t in elective.get("topics", [])}
+    skill_tags = {t.strip().lower() for t in elective.get("skills_gained", [])}
 
     # Compute interest overlap
     matched_tags = student_tags & elective_tags
@@ -99,6 +104,14 @@ def _score_elective(elective: dict, req: RecommendationRequest) -> dict | None:
         reasons.append(
             f"Aligns with your preferred subject area(s): {', '.join(sorted(pref_match))}."
         )
+
+    topic_match = set(req.preferred_topics) & topic_tags
+    skill_match = set(req.preferred_skills) & skill_tags
+    score += len(topic_match) + len(skill_match)
+    if topic_match:
+        reasons.append(f"Matches your preferred topic(s): {', '.join(sorted(topic_match))}.")
+    if skill_match:
+        reasons.append(f"Builds your preferred skill(s): {', '.join(sorted(skill_match))}.")
 
     # Branch signal — purely informational (no hard filter without verified data)
     if req.branch:
@@ -130,6 +143,7 @@ def _score_elective(elective: dict, req: RecommendationRequest) -> dict | None:
     return {
         "elective_id": eid,
         "elective_name": elective["name"],
+        "description": elective.get("description"),
         "code": elective.get("code"),
         "score": score,
         "data_verified": elective.get("data_verified", False),
@@ -153,6 +167,14 @@ def _load_catalogue() -> list[dict]:
     return data.get("electives", [])
 
 
+def _resource_ids_by_elective() -> set[str]:
+    if not RESOURCES_PATH.is_file():
+        return set()
+    with RESOURCES_PATH.open(encoding="utf-8") as fh:
+        resources = json.load(fh).get("resources", [])
+    return {elective_id for resource in resources for elective_id in resource.get("elective_ids", [])}
+
+
 # ---------------------------------------------------------------------------
 # POST /api/recommendations
 # ---------------------------------------------------------------------------
@@ -170,10 +192,11 @@ async def get_recommendations(body: RecommendationRequest):
     - `data_verified: false` on a result means the elective entry has not been
       confirmed against official syllabus data.  Treat such entries as
       provisional.
-    - This is NOT a predictive model.  The 24-response research survey is not
+    - This is NOT a predictive model. The research survey is not
       used for matching.
     """
     catalogue = _load_catalogue()
+    electives_with_resources = _resource_ids_by_elective()
 
     if not catalogue:
         return {
@@ -192,6 +215,7 @@ async def get_recommendations(body: RecommendationRequest):
     for elective in catalogue:
         result = _score_elective(elective, body)
         if result is not None:
+            result["materials_available"] = result["elective_id"] in electives_with_resources
             scored.append(result)
 
     # Sort by score descending, then alphabetically by name for stable ordering
@@ -213,8 +237,8 @@ async def get_recommendations(body: RecommendationRequest):
         "catalogue_available": True,
         "unverified_catalogue_note": unverified_note,
         "methodology_note": (
-            "Matching is rule-based: electives are ranked by overlap between "
-            "your stated interests and the elective's suitable_interests tags. "
+            "Matching is rule-based: electives are ranked by overlap with the "
+            "catalogue's interest tags and any available topics or skills. "
             "No machine-learning model is used. "
             "These recommendations are not scientifically validated and should "
             "be one input among several when choosing an elective."

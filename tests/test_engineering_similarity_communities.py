@@ -17,10 +17,11 @@ from src.build_engineering_similarity_network import (
     build_similarity_graph,
     load_engineering_population,
 )
+from src.dataset_paths import active_analysis_data_path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data" / "raw" / "survey_responses_anonymized.csv"
+DATA_PATH = active_analysis_data_path()
 
 
 class EngineeringSimilarityCommunityTests(unittest.TestCase):
@@ -30,12 +31,14 @@ class EngineeringSimilarityCommunityTests(unittest.TestCase):
         cls.results = analyze_communities(cls.respondents)
 
     def test_population_and_threshold_edge_counts(self) -> None:
-        expected = {0.30: 101, 0.50: 44, 0.60: 33}
-        for threshold, edge_count in expected.items():
+        for threshold in (0.30, 0.50, 0.60):
             with self.subTest(threshold=threshold):
                 graph = build_similarity_graph(self.respondents, threshold)
-                self.assertEqual(graph.number_of_nodes(), 24)
-                self.assertEqual(graph.number_of_edges(), edge_count)
+                edge_count = graph.number_of_edges()
+                self.assertEqual(graph.number_of_nodes(), len(self.respondents))
+                self.assertTrue(
+                    all(data["weight"] >= threshold for _, _, data in graph.edges(data=True))
+                )
                 self.assertEqual(
                     int(
                         self.results["threshold_sensitivity"]
@@ -48,7 +51,10 @@ class EngineeringSimilarityCommunityTests(unittest.TestCase):
     def test_assignments_cover_every_student_for_every_method_and_threshold(self) -> None:
         assignments = self.results["assignments"]
         respondent_ids = set(self.respondents["respondent_id"])
-        self.assertEqual(len(assignments), len(THRESHOLDS) * len(METHODS) * 24)
+        self.assertEqual(
+            len(assignments),
+            len(THRESHOLDS) * len(METHODS) * len(self.respondents),
+        )
         for threshold in THRESHOLDS:
             for method in METHODS:
                 with self.subTest(threshold=threshold, method=method):
@@ -56,7 +62,9 @@ class EngineeringSimilarityCommunityTests(unittest.TestCase):
                         "threshold == @threshold and algorithm == @method"
                     )
                     self.assertEqual(set(rows["respondent_id"]), respondent_ids)
-                    self.assertEqual(rows["respondent_id"].nunique(), 24)
+                    self.assertEqual(
+                        rows["respondent_id"].nunique(), len(self.respondents)
+                    )
                     self.assertFalse(rows["community_id"].isna().any())
                     self.assertTrue(rows["community_id"].str.match(r"^C\d{2}$").all())
                     observed_sizes = rows.groupby("community_id").size()

@@ -19,6 +19,7 @@ from src.survey_analysis_utils import (
     crosstab_rows,
     frequency_rows,
     load_engineering_survey,
+    missing_response_mask,
 )
 
 
@@ -58,12 +59,6 @@ def analyze_peer_discussion(
     respondents: pd.DataFrame,
 ) -> dict[str, pd.DataFrame]:
     """Create frequency, cross-tabulation and cautious test outputs."""
-    for column in (DISCUSSION, FRIEND_SAME):
-        observed = set(respondents[column].dropna().astype(str).str.strip())
-        invalid = sorted(observed - {"Yes", "No"})
-        if invalid:
-            raise ValueError(f"Unexpected responses in {column}: {invalid}")
-
     distributions = frequency_rows(
         respondents,
         (
@@ -80,10 +75,19 @@ def analyze_peer_discussion(
         for row in crosstab_rows(respondents, first, second, name)
     ]
 
+    discussion_values = respondents[DISCUSSION].astype("string").str.strip()
+    friend_values = respondents[FRIEND_SAME].astype("string").str.strip()
+    discussion_missing = missing_response_mask(respondents[DISCUSSION])
+    friend_missing = missing_response_mask(respondents[FRIEND_SAME])
+    discussion_valid = discussion_values.isin({"Yes", "No"}).fillna(False)
+    friend_valid = friend_values.isin({"Yes", "No"}).fillna(False)
+    discussion_invalid = ~discussion_missing & ~discussion_valid
+    friend_invalid = ~friend_missing & ~friend_valid
+    complete_binary = discussion_valid & friend_valid
+
     friend_table = pd.crosstab(
-        respondents[DISCUSSION].fillna("Missing response"),
-        respondents[FRIEND_SAME].fillna("Missing response"),
-        dropna=False,
+        discussion_values[complete_binary],
+        friend_values[complete_binary],
     ).reindex(
         index=["Yes", "No"],
         columns=["Yes", "No"],
@@ -94,6 +98,33 @@ def analyze_peer_discussion(
         "discussion_status_by_best_friend_same_elective",
         denominator=len(respondents),
     )
+    discussion_test.update(
+        {
+            "discussion_missing_count": int(discussion_missing.sum()),
+            "friend_choice_missing_count": int(friend_missing.sum()),
+            "discussion_invalid_count": int(discussion_invalid.sum()),
+            "friend_choice_invalid_count": int(friend_invalid.sum()),
+        }
+    )
+    discussion_friend_rows = []
+    for status in ("Yes", "No"):
+        same_count = int(friend_table.loc[status, "Yes"])
+        different_count = int(friend_table.loc[status, "No"])
+        row_total = same_count + different_count
+        discussion_friend_rows.append(
+            {
+                "discussion_status": status,
+                "same_elective_count": same_count,
+                "different_elective_count": different_count,
+                "row_total": row_total,
+                "same_elective_percent": (
+                    100 * same_count / row_total if row_total else float("nan")
+                ),
+                "different_elective_percent": (
+                    100 * different_count / row_total if row_total else float("nan")
+                ),
+            }
+        )
 
     reason_table = pd.crosstab(
         respondents["primary_reason"].fillna("Missing response"),
@@ -111,6 +142,7 @@ def analyze_peer_discussion(
         "summary": pd.DataFrame(distributions),
         "crosstabs": pd.DataFrame(cross_tabs),
         "statistics": statistics,
+        "discussion_friend_table": pd.DataFrame(discussion_friend_rows),
     }
 
 

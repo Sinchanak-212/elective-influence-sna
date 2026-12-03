@@ -56,6 +56,12 @@ export interface HealthResponse {
 export interface OverviewResponse {
   cohort: string
   total_respondents: number
+  engineering_response_records: number
+  profile_network_eligible_records: number
+  total_source_response_rows: number
+  excluded_non_engineering_records: number
+  missing_source_student_id_count: number | null
+  distinct_person_count_verified: boolean
   note: string
   branches: Record<string, number>
   years: Record<string, number>
@@ -76,7 +82,11 @@ export interface NetworkNode {
   branch: string
   year: string
   preferred_subject_category: string
-  component_id: number
+  community_ids: {
+    Louvain: string
+    'Greedy modularity': string
+  }
+  component_id: string
   is_isolated: boolean
   metrics: NodeMetrics
 }
@@ -99,6 +109,8 @@ export interface GraphSummary {
 
 export interface NetworkResponse {
   threshold: number
+  population_unit: 'response_case'
+  distinct_person_count_verified: boolean
   graph_summary: GraphSummary
   interpretation_note: string
   nodes: NetworkNode[]
@@ -134,6 +146,21 @@ export interface CommunitiesResponse {
   interpretation_note: string
   algorithms: AlgorithmResult[]
   attribute_mixing: AttributeMixing[]
+  seed_stability: CommunitySeedStability | null
+}
+
+export interface CommunitySeedStability {
+  threshold: number
+  seed_count: number
+  pairwise_comparison_count: number
+  reference_seed: number
+  pairwise_ari: Record<string, number | null>
+  pairwise_nmi: Record<string, number | null>
+  modularity: Record<string, number | null>
+  community_count: Record<string, number | null>
+  smallest_community_size: Record<string, number | null>
+  largest_community_size: Record<string, number | null>
+  algorithm_comparison_note: string
 }
 
 export interface ThresholdRow {
@@ -149,6 +176,133 @@ export interface ThresholdRow {
 
 export interface ThresholdSensitivityResponse {
   thresholds: ThresholdRow[]
+  robustness?: {
+    threshold_sensitivity_summary?: ThresholdRobustnessRow[]
+    threshold_adjacent_agreement?: ThresholdAdjacentAgreement[]
+    weight_sensitivity_summary?: WeightSensitivityRow[]
+    centrality_rank_sensitivity?: CentralityRankSensitivity[]
+  }
+}
+
+export interface ThresholdRobustnessRow {
+  threshold: number
+  is_observed_positive_score: boolean
+  is_reference_threshold: boolean
+  is_historical_010_comparison: boolean
+  node_count: number
+  edge_count: number
+  density: number
+  average_degree: number
+  connected_component_count: number
+  largest_component_size: number
+  isolated_node_count: number
+  louvain_modularity: number
+  louvain_community_count: number
+  louvain_community_sizes: string
+  greedy_modularity: number
+  greedy_community_count: number
+  greedy_community_sizes: string
+}
+
+export interface ThresholdAdjacentAgreement {
+  threshold_from: number
+  threshold_to: number
+  algorithm: string
+  edge_set_jaccard: number
+  partition_ari: number
+  partition_nmi: number
+}
+
+export interface WeightSensitivityRow {
+  scenario: string
+  threshold: number
+  weights: string
+  edge_set_jaccard_vs_baseline: number
+  edge_count: number
+  density: number
+  connected_component_count: number
+  isolated_node_count: number
+  louvain_modularity: number
+  louvain_ari_vs_baseline: number
+  louvain_nmi_vs_baseline: number
+  greedy_ari_vs_baseline: number
+  greedy_nmi_vs_baseline: number
+}
+
+export interface CentralityRankSensitivity {
+  comparison_type: string
+  scenario: string
+  baseline_threshold: number
+  comparison_threshold: number
+  centrality_metric: string
+  spearman_rank_correlation: number | null
+  top_5_overlap_jaccard: number
+  top_10_overlap_jaccard: number
+}
+
+export interface ThresholdCommunityMethodEvaluation {
+  algorithm: string
+  community_count: number
+  community_sizes: number[]
+  singleton_community_count: number
+  community_pair_fraction: number
+  weighted_modularity: number | null
+}
+
+export interface ThresholdNeighborComparison {
+  neighbor_threshold: number
+  edge_jaccard: number
+  louvain_nmi: number
+  greedy_modularity_nmi: number
+}
+
+export interface ThresholdCandidateEvaluation {
+  threshold: number
+  node_count: number
+  edge_count: number
+  density: number
+  density_balance_score: number
+  average_degree: number
+  connected_component_count: number
+  component_sizes: number[]
+  isolated_node_count: number
+  connected_pair_fraction: number
+  community_pair_fraction: number
+  community_methods: ThresholdCommunityMethodEvaluation[]
+  neighbor_comparisons: ThresholdNeighborComparison[]
+  stability_score: number | null
+  robustness_score: number | null
+}
+
+export interface ThresholdRecommendationResponse {
+  recommended_threshold: number
+  target_average_degree: number
+  manual_primary_threshold: number
+  is_fallback: boolean
+  selection_method: string
+  explanation: string
+  recommended_metrics: ThresholdCandidateEvaluation
+  candidate_evaluations: ThresholdCandidateEvaluation[]
+  pareto_thresholds: number[]
+  comparison_evaluations: ThresholdComparisonEvaluation[]
+}
+
+export interface ThresholdComparisonEvaluation {
+  threshold: number
+  is_recommended: boolean
+  is_manual: boolean
+  edge_count: number
+  density: number
+  average_degree: number
+  stability_score: number | null
+  density_balance_score: number
+  connected_pair_fraction: number
+  community_pair_fraction: number
+  robustness_score: number | null
+  modularity_by_method: {
+    algorithm: string
+    weighted_modularity: number | null
+  }[]
 }
 
 export interface DistributionRow {
@@ -157,15 +311,42 @@ export interface DistributionRow {
   count: number
   percent: number | null
   denominator: number
+  missing_count: number
 }
 
 export interface StatTest {
   test_used: string
   test_statistic: number | null
+  sample_odds_ratio: number | null
+  sample_odds_ratio_ci_lower: number | null
+  sample_odds_ratio_ci_upper: number | null
+  sample_odds_ratio_ci_method: string
   p_value: number | null
   sample_size: number
   denominator: number
+  effect_size_name: string
+  effect_size: number | null
+  interpretation: string
   note: string
+}
+
+export interface DiscussionFriendCrosstabRow {
+  discussion_status: 'Yes' | 'No'
+  same_elective_count: number
+  different_elective_count: number
+  row_total: number
+  same_elective_percent: number | null
+  different_elective_percent: number | null
+}
+
+export interface DiscussionFriendCrosstab {
+  rows: DiscussionFriendCrosstabRow[]
+  sample_size: number
+  denominator: number
+  discussion_missing_count: number
+  friend_choice_missing_count: number
+  discussion_invalid_count: number
+  friend_choice_invalid_count: number
 }
 
 export interface PeerDiscussionResponse {
@@ -174,17 +355,81 @@ export interface PeerDiscussionResponse {
   best_friend_choice_reason: DistributionRow[]
   best_friend_marks_range: DistributionRow[]
   discussion_vs_friend_same_elective: StatTest
+  discussion_friend_crosstab: DiscussionFriendCrosstab
   interpretation_note: string
 }
 
 export interface OrdinalAssociation {
   analysis: string
+  x_variable: string
+  y_variable: string
+  sample_size: number
+  denominator: number
+  excluded_count: number
+  x_missing_count: number
+  y_missing_count: number
+  x_unranked_count: number
+  y_unranked_count: number
+  spearman_rho: number | null
+  spearman_ci_lower: number | null
+  spearman_ci_upper: number | null
+  p_value: number | null
+  p_value_raw: number | null
+  p_value_holm: number | null
+  bootstrap_valid_resamples: number
+  bootstrap_resamples_requested: number
+  bootstrap_seed: number
+  p_value_method: string
+  test_used: string
+  interpretation: string
+}
+
+export interface OrdinalCategory {
+  rank: number
+  label: string
+}
+
+export interface OrdinalPairPoint {
+  x_rank: number
+  x_label: string
+  y_rank: number
+  y_label: string
+  count: number
+}
+
+export interface OrdinalPairData {
+  analysis: string
+  x_variable: string
+  y_variable: string
+  x_categories: OrdinalCategory[]
+  y_categories: OrdinalCategory[]
+  points: OrdinalPairPoint[]
   sample_size: number
   denominator: number
   excluded_count: number
   spearman_rho: number | null
+  spearman_ci_lower: number | null
+  spearman_ci_upper: number | null
   p_value: number | null
-  p_value_method: string
+  p_value_raw: number | null
+  p_value_holm: number | null
+  bootstrap_valid_resamples: number
+}
+
+export interface CommunityScoreDistribution {
+  threshold: number
+  algorithm: string
+  community_id: string
+  community_size: number
+  valid_score_count: number
+  missing_score_count: number
+  unranked_score_count: number
+  score_min_rank: number | null
+  score_q1_rank: number | null
+  score_median_rank: number | null
+  score_q3_rank: number | null
+  score_max_rank: number | null
+  score_distribution: { rank: number; label: string; count: number }[]
 }
 
 export interface AcademicResponse {
@@ -194,6 +439,8 @@ export interface AcademicResponse {
   study_hours_per_week: DistributionRow[]
   score_met_expectations: DistributionRow[]
   ordinal_associations: OrdinalAssociation[]
+  ordinal_pair_data: OrdinalPairData[]
+  community_score_distributions: CommunityScoreDistribution[]
   interpretation_note: string
 }
 
@@ -202,6 +449,7 @@ export interface Elective {
   code: string | null
   name: string
   description: string | null
+  subject_category?: string | null
   topics: string[]
   prerequisites: string[]
   difficulty_level: string | null
@@ -225,7 +473,28 @@ export interface MaterialsResponse {
   elective_name: string
   materials_available: boolean
   materials_note: string | null
-  materials: unknown[]
+  materials: LearningResource[]
+}
+
+export interface LearningResource {
+  id: string
+  title: string
+  provider: string
+  url: string
+  source_url: string
+  elective_ids: string[]
+  topics: string[]
+  skills: string[]
+  difficulty: string
+  difficulty_basis: string
+  provider_difficulty: string | null
+  prerequisites: string
+  resource_type: string
+  cost_label: 'Free' | 'Free learning with paid certification' | 'Paid' | 'Cost not verified'
+  certification_info: string
+  why_useful: string
+  verification_status: string
+  verified_on: string
 }
 
 export interface PlannerProfile {
@@ -235,14 +504,18 @@ export interface PlannerProfile {
   year: string | null
   interests: string[]
   preferred_subject_areas: string[]
+  preferred_topics?: string[]
+  preferred_skills?: string[]
   completed_electives: string[]
   shortlisted_electives: string[]
   saved_comparisons: string[][]
+  choice_categories?: Record<string, 'first_preference' | 'preferred' | 'backup'>
 }
 
 export interface RecommendationItem {
   elective_id: string
   elective_name: string
+  description: string | null
   code: string | null
   score: number
   data_verified: boolean
@@ -271,6 +544,8 @@ export interface RecommendationRequest {
   year?: string
   interests?: string[]
   preferred_subject_areas?: string[]
+  preferred_topics?: string[]
+  preferred_skills?: string[]
   completed_electives?: string[]
   max_results?: number
 }
@@ -288,6 +563,8 @@ export const api = {
       request<CommunitiesResponse>(`/analytics/communities?threshold=${threshold}`),
     thresholdSensitivity: () =>
       request<ThresholdSensitivityResponse>('/analytics/threshold-sensitivity'),
+    thresholdRecommendation: () =>
+      request<ThresholdRecommendationResponse>('/analytics/threshold-recommendation'),
     peerDiscussion: () =>
       request<PeerDiscussionResponse>('/analytics/peer-discussion'),
     academic: () => request<AcademicResponse>('/analytics/academic'),
@@ -297,6 +574,12 @@ export const api = {
     list: () => request<ElectivesResponse>('/electives'),
     get: (id: string) => request<Elective>(`/electives/${id}`),
     materials: (id: string) => request<MaterialsResponse>(`/electives/${id}/materials`),
+  },
+
+  resources: {
+    list: (electiveId?: string) => request<{ count: number; resources: LearningResource[] }>(
+      `/resources${electiveId ? `?elective_id=${encodeURIComponent(electiveId)}` : ''}`,
+    ),
   },
 
   planner: {
@@ -322,6 +605,8 @@ export const api = {
         method: 'PUT',
         body: JSON.stringify({ elective_ids }),
       }),
+    setShortlistCategory: (token: string, electiveId: string, category: 'first_preference' | 'preferred' | 'backup') =>
+      request<{ token: string; elective_id: string; category: string; choice_categories: Record<string, string> }>(`/planner/profile/${token}/shortlist/${encodeURIComponent(electiveId)}/category`, { method: 'PUT', body: JSON.stringify({ category }) }),
     addComparison: (token: string, elective_ids: string[]) =>
       request<{ token: string; comparison_index: number; elective_ids: string[] }>(
         `/planner/profile/${token}/comparisons`,
@@ -329,6 +614,10 @@ export const api = {
       ),
     getComparisons: (token: string) =>
       request<{ token: string; saved_comparisons: string[][] }>(`/planner/profile/${token}/comparisons`),
+    removeComparison: (token: string, index: number) =>
+      request<{ token: string; removed_comparison: string[]; saved_comparisons: string[][] }>(
+        `/planner/profile/${token}/comparisons/${index}`, { method: 'DELETE' }
+      ),
   },
 
   recommendations: (body: RecommendationRequest) =>

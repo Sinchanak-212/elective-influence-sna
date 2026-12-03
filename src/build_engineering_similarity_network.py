@@ -7,9 +7,10 @@ from pathlib import Path
 import networkx as nx
 import pandas as pd
 
+from src.dataset_paths import active_analysis_data_path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data" / "raw" / "survey_responses_anonymized.csv"
+DATA_PATH = active_analysis_data_path()
 OUTPUT_DIR = ROOT / "data" / "processed"
 
 NODE_PATH = OUTPUT_DIR / "engineering_similarity_nodes.csv"
@@ -33,30 +34,59 @@ REQUIRED_COLUMNS = (
 )
 
 
-def load_engineering_population(path: Path = DATA_PATH) -> pd.DataFrame:
-    """Load and validate the survey, excluding non-engineering respondents."""
+def load_engineering_responses(path: Path = DATA_PATH) -> pd.DataFrame:
+    """Load all classifiable engineering response cases, excluding other cohorts."""
     respondents = pd.read_csv(path)
+    if "respondent_id" not in respondents and "response_case_id" in respondents:
+        respondents = respondents.rename(
+            columns={"response_case_id": "respondent_id"}
+        )
+    missing_columns = sorted({"respondent_id", "branch"} - set(respondents.columns))
+    if missing_columns:
+        raise ValueError(f"Survey is missing cohort columns: {missing_columns}")
+
+    respondents["respondent_id"] = (
+        respondents["respondent_id"].astype("string").str.strip()
+    )
+    if respondents["respondent_id"].isna().any() or respondents["respondent_id"].eq("").any():
+        raise ValueError("Response-case IDs must be populated.")
+    if respondents["respondent_id"].duplicated().any():
+        raise ValueError("Response-case IDs must be unique.")
+
+    respondents["branch"] = respondents["branch"].astype("string").str.strip()
+    classifiable = respondents["branch"].notna() & respondents["branch"].ne("")
+    is_law = respondents["branch"].str.casefold().eq("law").fillna(False)
+    engineering = respondents.loc[classifiable & ~is_law].copy()
+    if engineering.empty:
+        raise ValueError("No classifiable engineering response records remain.")
+    return engineering.reset_index(drop=True)
+
+
+def profile_eligible_population(respondents: pd.DataFrame) -> pd.DataFrame:
+    """Select cases complete on the four attributes used by the similarity score."""
     missing_columns = sorted(set(REQUIRED_COLUMNS) - set(respondents.columns))
     if missing_columns:
         raise ValueError(f"Survey is missing required columns: {missing_columns}")
 
-    if respondents[list(REQUIRED_COLUMNS)].isna().any().any():
-        raise ValueError("Required similarity fields contain missing values.")
+    profile_fields = [
+        "branch",
+        "year",
+        "primary_reason",
+        "preferred_subject_category",
+    ]
+    values = respondents[profile_fields].astype("string")
+    eligible = values.notna().all(axis=1) & values.apply(
+        lambda column: column.str.strip().ne(""),
+    ).all(axis=1)
+    population = respondents.loc[eligible].copy()
+    for column in profile_fields:
+        population[column] = population[column].astype("string").str.strip()
+    return population.reset_index(drop=True)
 
-    for column in REQUIRED_COLUMNS:
-        respondents[column] = respondents[column].astype(str).str.strip()
-        if respondents[column].eq("").any():
-            raise ValueError(f"Required similarity field {column!r} is blank.")
 
-    if respondents["respondent_id"].duplicated().any():
-        raise ValueError("Respondent IDs must be unique.")
-
-    is_law = respondents["branch"].str.casefold().eq("law")
-    engineering = respondents.loc[~is_law].copy()
-    if engineering.empty:
-        raise ValueError("No engineering respondents remain after filtering Law.")
-
-    return engineering.reset_index(drop=True)
+def load_engineering_population(path: Path = DATA_PATH) -> pd.DataFrame:
+    """Load response cases eligible for the four-attribute similarity network."""
+    return profile_eligible_population(load_engineering_responses(path))
 
 
 def _similarity_score(
@@ -71,9 +101,25 @@ def _similarity_score(
     return score, shared_attributes
 
 
+def pairwise_similarity_scores(
+    respondents: pd.DataFrame,
+) -> list[tuple[object, object, float, tuple[str, ...]]]:
+    """Return each respondent pair's score and shared attributes once."""
+    records = respondents.to_dict("records")
+    scores = []
+    for first, second in combinations(records, 2):
+        score, shared_attributes = _similarity_score(first, second)
+        scores.append(
+            (first["respondent_id"], second["respondent_id"], score, shared_attributes)
+        )
+    return scores
+
+
 def build_similarity_graph(
     respondents: pd.DataFrame,
     threshold: float = PRIMARY_THRESHOLD,
+    *,
+    pairwise_scores: list[tuple[object, object, float, tuple[str, ...]]] | None = None,
 ) -> nx.Graph:
     """Build a weighted graph from shared survey attributes at a threshold."""
     if not isfinite(threshold) or not 0 <= threshold <= 1:
@@ -87,13 +133,16 @@ def build_similarity_graph(
             **{column: row[column] for column in REQUIRED_COLUMNS if column != "respondent_id"},
         )
 
-    records = respondents.to_dict("records")
-    for first, second in combinations(records, 2):
-        score, shared_attributes = _similarity_score(first, second)
-        if score >= threshold:
+    scores = pairwise_scores
+    if scores is None:
+        scores = pairwise_similarity_scores(respondents)
+
+    for first_id, second_id, score, shared_attributes in scores:
+        # Zero-similarity pairs have no shared attributes and no finite distance.
+        if score > 0 and score >= threshold:
             graph.add_edge(
-                first["respondent_id"],
-                second["respondent_id"],
+                first_id,
+                second_id,
                 weight=score,
                 distance=1 / score,
                 shared_attributes=", ".join(shared_attributes),

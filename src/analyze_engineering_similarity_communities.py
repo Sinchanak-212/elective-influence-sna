@@ -2,6 +2,7 @@
 
 import json
 import math
+from itertools import combinations
 from pathlib import Path
 import sys
 
@@ -35,11 +36,192 @@ FIGURE_PATH = GRAPH_DIR / "engineering_community_comparison.png"
 THRESHOLDS = (0.30, PRIMARY_THRESHOLD, 0.60)
 RANDOM_SEED = 42
 METHODS = ("Louvain", "Greedy modularity")
+LOUVAIN_STABILITY_SEEDS = tuple(range(1, 51))
 MIXING_ATTRIBUTES = (
     "preferred_subject_category",
     "branch",
     "primary_reason",
 )
+
+
+def adjusted_rand_index(
+    first: list[set[str]],
+    second: list[set[str]],
+    nodes: set[str],
+) -> float:
+    """Compare two complete partitions with the label-invariant adjusted Rand index."""
+    def labels_for(partition: list[set[str]]) -> dict[str, int]:
+        labels: dict[str, int] = {}
+        for label, group in enumerate(partition):
+            if labels.keys() & group:
+                raise ValueError("Partition communities must not overlap.")
+            labels.update({node: label for node in group})
+        if set(labels) != nodes:
+            raise ValueError("Partitions must cover the same graph nodes.")
+        return labels
+
+    if not nodes:
+        return 1.0
+    first_labels = labels_for(first)
+    second_labels = labels_for(second)
+    first_sizes: dict[int, int] = {}
+    second_sizes: dict[int, int] = {}
+    intersections: dict[tuple[int, int], int] = {}
+    for node in nodes:
+        first_label = first_labels[node]
+        second_label = second_labels[node]
+        first_sizes[first_label] = first_sizes.get(first_label, 0) + 1
+        second_sizes[second_label] = second_sizes.get(second_label, 0) + 1
+        key = (first_label, second_label)
+        intersections[key] = intersections.get(key, 0) + 1
+
+    def choose_two(count: int) -> int:
+        return count * (count - 1) // 2
+
+    pair_count = choose_two(len(nodes))
+    if pair_count == 0:
+        return 1.0
+    index = sum(choose_two(count) for count in intersections.values())
+    first_sum = sum(choose_two(count) for count in first_sizes.values())
+    second_sum = sum(choose_two(count) for count in second_sizes.values())
+    expected = first_sum * second_sum / pair_count
+    maximum = (first_sum + second_sum) / 2
+    denominator = maximum - expected
+    if denominator == 0:
+        same_partition = {
+            frozenset(group) for group in first
+        } == {frozenset(group) for group in second}
+        return 1.0 if same_partition else 0.0
+    return max(-1.0, min(1.0, (index - expected) / denominator))
+
+
+def _quantile(values: list[float], probability: float) -> float:
+    """Return a linearly interpolated quantile (Hyndman-Fan type 7)."""
+    if not values:
+        return math.nan
+    if not 0 <= probability <= 1:
+        raise ValueError("Quantile probability must be between 0 and 1.")
+    ordered = sorted(values)
+    position = (len(ordered) - 1) * probability
+    lower = math.floor(position)
+    upper = math.ceil(position)
+    fraction = position - lower
+    return ordered[lower] + fraction * (ordered[upper] - ordered[lower])
+
+
+def _summarize(values: list[float], prefix: str) -> dict[str, float]:
+    return {
+        f"{prefix}_min": min(values),
+        f"{prefix}_q10": _quantile(values, 0.10),
+        f"{prefix}_median": _quantile(values, 0.50),
+        f"{prefix}_q90": _quantile(values, 0.90),
+        f"{prefix}_max": max(values),
+    }
+
+
+def analyze_louvain_stability(
+    respondents: pd.DataFrame,
+    thresholds: tuple[float, ...] = THRESHOLDS,
+    seeds: tuple[int, ...] = LOUVAIN_STABILITY_SEEDS,
+) -> pd.DataFrame:
+    """Summarize multi-seed Louvain stability without exposing case-level results."""
+    if not seeds or len(set(seeds)) != len(seeds):
+        raise ValueError("Louvain stability seeds must be nonempty and unique.")
+    if RANDOM_SEED not in seeds:
+        raise ValueError(f"The reference seed {RANDOM_SEED} must be included.")
+    if len(set(thresholds)) != len(thresholds):
+        raise ValueError("Threshold values must be unique.")
+
+    from src.select_similarity_threshold import _normalized_mutual_information
+
+    rows: list[dict[str, object]] = []
+    for threshold in thresholds:
+        graph = build_similarity_graph(respondents, threshold)
+        nodes = set(graph.nodes)
+        louvain_runs: dict[int, list[set[str]]] = {}
+        modularities: list[float] = []
+        community_counts: list[float] = []
+        smallest_sizes: list[float] = []
+        largest_sizes: list[float] = []
+        median_sizes: list[float] = []
+        mean_sizes: list[float] = []
+
+        for seed in seeds:
+            partition = run_louvain(graph, seed)
+            labels = set().union(*partition) if partition else set()
+            if labels != nodes or sum(map(len, partition)) != len(nodes):
+                raise ValueError(f"Louvain seed {seed} did not partition every graph node once.")
+            louvain_runs[seed] = partition
+            sizes = [len(group) for group in partition]
+            community_counts.append(float(len(sizes)))
+            smallest_sizes.append(float(min(sizes, default=0)))
+            largest_sizes.append(float(max(sizes, default=0)))
+            median_sizes.append(float(_quantile([float(size) for size in sizes], 0.50)))
+            mean_sizes.append(len(nodes) / len(sizes) if sizes else 0.0)
+            modularities.append(
+                float(nx.community.modularity(graph, partition, weight="weight"))
+                if graph.number_of_edges()
+                else 0.0
+            )
+
+        ari_values: list[float] = []
+        nmi_values: list[float] = []
+        for first_seed, second_seed in combinations(seeds, 2):
+            first = louvain_runs[first_seed]
+            second = louvain_runs[second_seed]
+            ari_values.append(adjusted_rand_index(first, second, nodes))
+            nmi_values.append(_normalized_mutual_information(first, second, nodes))
+
+        reference = louvain_runs[RANDOM_SEED]
+        greedy = [
+            set(group)
+            for group in nx.community.greedy_modularity_communities(
+                graph,
+                weight="weight",
+            )
+        ]
+        if (set().union(*greedy) if greedy else set()) != nodes or sum(
+            map(len, greedy)
+        ) != len(nodes):
+            raise ValueError("Greedy Modularity did not partition every graph node once.")
+
+        reference_sizes = sorted((len(group) for group in reference), reverse=True)
+        greedy_sizes = sorted((len(group) for group in greedy), reverse=True)
+        reference_modularity = (
+            float(nx.community.modularity(graph, reference, weight="weight"))
+            if graph.number_of_edges()
+            else 0.0
+        )
+        greedy_modularity = (
+            float(nx.community.modularity(graph, greedy, weight="weight"))
+            if graph.number_of_edges()
+            else 0.0
+        )
+        row: dict[str, object] = {
+            "threshold": threshold,
+            "node_count": len(nodes),
+            "louvain_seed_count": len(seeds),
+            "pairwise_comparison_count": len(ari_values),
+            "reference_seed": RANDOM_SEED,
+            "reference_louvain_community_count": len(reference_sizes),
+            "reference_louvain_community_sizes": ";".join(map(str, reference_sizes)),
+            "reference_louvain_modularity": reference_modularity,
+            "greedy_community_count": len(greedy_sizes),
+            "greedy_community_sizes": ";".join(map(str, greedy_sizes)),
+            "greedy_modularity": greedy_modularity,
+            "algorithm_comparison_note": "Greedy Modularity is a separate algorithm comparison, not independent validation.",
+        }
+        row.update(_summarize(ari_values, "pairwise_ari"))
+        row.update(_summarize(nmi_values, "pairwise_nmi"))
+        row.update(_summarize(modularities, "louvain_modularity"))
+        row.update(_summarize(community_counts, "louvain_community_count"))
+        row.update(_summarize(smallest_sizes, "louvain_smallest_community_size"))
+        row.update(_summarize(largest_sizes, "louvain_largest_community_size"))
+        row.update(_summarize(median_sizes, "louvain_median_community_size"))
+        row.update(_summarize(mean_sizes, "louvain_mean_community_size"))
+        rows.append(row)
+
+    return pd.DataFrame(rows)
 
 
 def canonicalize_communities(
@@ -62,14 +244,7 @@ def detect_communities(
         raise ValueError("Community analysis requires an undirected graph.")
 
     detected = {
-        "Louvain": [
-            set(group)
-            for group in nx.community.louvain_communities(
-                graph,
-                weight="weight",
-                seed=seed,
-            )
-        ],
+        "Louvain": run_louvain(graph, seed),
         "Greedy modularity": [
             set(group)
             for group in nx.community.greedy_modularity_communities(
@@ -95,6 +270,20 @@ def detect_communities(
             )
 
     return detected
+
+
+def run_louvain(graph: nx.Graph, seed: int = RANDOM_SEED) -> list[set[str]]:
+    """Return the existing weighted Louvain partition for one seed."""
+    if graph.is_directed():
+        raise ValueError("Community analysis requires an undirected graph.")
+    return [
+        set(group)
+        for group in nx.community.louvain_communities(
+            graph,
+            weight="weight",
+            seed=seed,
+        )
+    ]
 
 
 def _weighted_categorical_assortativity(

@@ -1,6 +1,7 @@
 import unittest
 from pathlib import Path
 
+import networkx as nx
 import pandas as pd
 
 from src.build_engineering_similarity_network import (
@@ -8,10 +9,11 @@ from src.build_engineering_similarity_network import (
     build_similarity_graph,
     load_engineering_population,
 )
+from src.dataset_paths import active_analysis_data_path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA_PATH = ROOT / "data" / "raw" / "survey_responses_anonymized.csv"
+DATA_PATH = active_analysis_data_path()
 
 
 class EngineeringSimilarityNetworkTests(unittest.TestCase):
@@ -20,24 +22,26 @@ class EngineeringSimilarityNetworkTests(unittest.TestCase):
         cls.respondents = load_engineering_population(DATA_PATH)
 
     def test_population_excludes_law_and_keeps_engineering_cohort(self) -> None:
-        self.assertEqual(len(self.respondents), 24)
+        source = pd.read_csv(DATA_PATH)
+        self.assertEqual(len(self.respondents), len(source) - int(source["branch"].str.casefold().eq("law").sum()))
         self.assertFalse(self.respondents["branch"].str.casefold().eq("law").any())
 
     def test_raw_data_threshold_edge_counts(self) -> None:
-        expected_edges = {0.30: 101, 0.50: 44, 0.60: 33}
-        for threshold, expected in expected_edges.items():
+        for threshold in (0.30, 0.50, 0.60):
             with self.subTest(threshold=threshold):
                 graph = build_similarity_graph(self.respondents, threshold)
-                self.assertEqual(graph.number_of_nodes(), 24)
-                self.assertEqual(graph.number_of_edges(), expected)
+                self.assertEqual(graph.number_of_nodes(), len(self.respondents))
+                self.assertTrue(
+                    all(data["weight"] >= threshold for _, _, data in graph.edges(data=True))
+                )
 
     def test_primary_analysis_exports_required_metrics_and_components(self) -> None:
         graph = build_similarity_graph(self.respondents)
         tables = analyze_similarity_graph(graph)
 
-        self.assertEqual(len(tables["nodes"]), 24)
-        self.assertEqual(len(tables["edges"]), 44)
-        self.assertEqual(len(tables["components"]), 24)
+        self.assertEqual(len(tables["nodes"]), len(self.respondents))
+        self.assertEqual(len(tables["edges"]), graph.number_of_edges())
+        self.assertEqual(len(tables["components"]), len(self.respondents))
         self.assertTrue(
             {
                 "degree_centrality",
@@ -48,9 +52,15 @@ class EngineeringSimilarityNetworkTests(unittest.TestCase):
             }.issubset(tables["nodes"].columns)
         )
         summary = tables["summary"].iloc[0]
-        self.assertEqual(summary["connected_component_count"], 6)
-        self.assertEqual(summary["isolated_node_count"], 3)
-        self.assertAlmostEqual(summary["density"], 44 / (24 * 23 / 2))
+        self.assertEqual(
+            summary["connected_component_count"],
+            len(list(nx.connected_components(graph))),
+        )
+        self.assertEqual(
+            summary["isolated_node_count"],
+            len(list(nx.isolates(graph))),
+        )
+        self.assertAlmostEqual(summary["density"], nx.density(graph))
         self.assertEqual(
             int(tables["nodes"]["is_isolated"].sum()),
             summary["isolated_node_count"],

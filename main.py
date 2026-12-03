@@ -20,7 +20,7 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from api.routers import analytics, electives, planner, recommendations
+from api.routers import analytics, electives, planner, recommendations, resources
 
 # ---------------------------------------------------------------------------
 # App
@@ -68,6 +68,7 @@ app.include_router(analytics.router)
 app.include_router(electives.router)
 app.include_router(planner.router)
 app.include_router(recommendations.router)
+app.include_router(resources.router)
 
 
 # ---------------------------------------------------------------------------

@@ -12,7 +12,8 @@ interface ApiState<T> {
 
 export function useApi<T>(
   fetcher: () => Promise<T>,
-  deps: unknown[] = []
+  deps: unknown[] = [],
+  enabled = true
 ): ApiState<T> {
   const [data, setData] = useState<T | null>(null)
   const [status, setStatus] = useState<Status>('idle')
@@ -43,8 +44,8 @@ export function useApi<T>(
   }, deps) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    run()
-  }, [run])
+    if (enabled) run()
+  }, [enabled, run])
 
   return { data, status, error, refetch: run }
 }

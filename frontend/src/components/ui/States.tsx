@@ -25,7 +25,7 @@ export function DataUnavailableState() {
       <Database className="mb-3 h-8 w-8 text-[#6366f1]" />
       <p className="text-sm font-medium text-[#e2e8f0]">Research data not available</p>
       <p className="mt-2 max-w-sm text-center text-xs">
-        Place <code className="rounded bg-[#2d3748] px-1 py-0.5 text-cyan-300">survey_responses_anonymized.csv</code> in <code className="rounded bg-[#2d3748] px-1 py-0.5 text-cyan-300">data/raw/</code> and restart the backend.
+        Place the validated v2 file <code className="rounded bg-[#2d3748] px-1 py-0.5 text-cyan-300">data/processed/survey_responses_anonymized_v2.csv</code>, or the legacy file <code className="rounded bg-[#2d3748] px-1 py-0.5 text-cyan-300">data/raw/survey_responses_anonymized.csv</code>, then restart the backend.
       </p>
     </div>
   )

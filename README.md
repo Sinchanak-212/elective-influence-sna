@@ -1,82 +1,163 @@
-# An Exploratory Social Network Analysis of Elective Preferences and Self-Reported Peer Discussion among Engineering Students
+# Elective Influence Analytics (Exploratory SNA)
 
-This project analyzes an anonymized survey of 25 students about elective choice,
-study experience, academic outcomes, and peer discussion. It combines
-descriptive survey analysis with networks inferred from shared survey-profile
-attributes.
+This project analyzes self-reported elective preferences, peer discussion, and
+academic outcomes. Its graph is a weighted elective-profile similarity
+network—not a verified friendship network and not evidence of social influence.
 
-## Project structure
+## Current dataset
 
-- `data/raw/survey_responses_anonymized.csv` — source survey; do not edit or
-  publish respondent-level data.
-- `data/processed/` — intermediate tables and network edges.
-- `src/` — data validation, analysis, network construction, and visualization
-  scripts.
-- `outputs/graphs/` — generated figures.
-- `outputs/reports/` — generated aggregate tables.
-- `docs/report_outline.md` — suggested structure for a written report.
+The latest complete Google Forms export is the canonical source. The raw export
+and the previous anonymized dataset are read-only and must never be merged by
+guessing identities or similarity of answers. The versioned analysis dataset
+retains all 61 response rows, including one non-engineering Law response; 60
+engineering response records are eligible for engineering analyses. These are
+response records, not 60 verified distinct people: 32 source rows lack student
+IDs, and no identity crosswalk is available. The analysis does not claim that
+the 36 potentially new responses represent 36 new people.
 
-## Run the analyses
+The analysis-ready file omits names, emails, source student IDs, timestamps,
+and college fields. It contains randomly generated response-case codes, not
+student identifiers. The Law response is retained with an exclusion status and
+excluded from engineering-specific analyses. Missing fields are handled per
+analysis rather than by dropping an entire record. The original source files
+remain unchanged.
 
-Run commands from the project root using the existing virtual environment.
-The source dataset is read-only for these scripts.
+Current validation summary:
+
+- 61 source rows; 60 engineering response records; 1 non-engineering exclusion.
+- 32 missing source student IDs; 25 missing timestamps; 29 unique populated
+  source IDs; 0 exact duplicate rows and 0 repeated populated IDs.
+- Similarity-profile eligible: 60; discussion/best-friend binary pairs: 60.
+- Rankable final-score/outcome pairs: 44; study-hours/outcome: 46;
+  final-score/study-hours: 40. Numeric study-hour brackets include 6–8 hours;
+  academic outcomes include F < D < C < B < A < S.
+- The previous anonymized dataset is not merged because no verified
+  respondent-level identity mapping is available.
+
+## Prepare and rebuild
+
+Use the corrected path to the latest export explicitly. These commands create
+new versioned files; they do not overwrite either source dataset or the prior
+analysis outputs.
 
 ```powershell
-.\venv\Scripts\python.exe src\validate_data.py
-.\venv\Scripts\python.exe src\build_engineering_similarity_network.py
-.\venv\Scripts\python.exe src\analyze_engineering_similarity_communities.py
-.\venv\Scripts\python.exe src\analyze_peer_discussion.py
-.\venv\Scripts\python.exe src\analyze_elective_grades.py
+.\venv\Scripts\python.exe -m src.prepare_survey_dataset --input "C:\Users\User\Downloads\_sna social network analysis (Responses) - Form Responses 1 (1).csv"
+.\venv\Scripts\python.exe -m src.rebuild_analysis_v2
 .\venv\Scripts\python.exe -m unittest discover -s tests -v
+.\venv\Scripts\python.exe -m pytest api\tests -v
+cd frontend
+npm run build
 ```
 
-The engineering network and community scripts use the shared weighted
-similarity assumptions (subject 0.50, branch 0.20, primary reason 0.20, year
-0.10), with the 24 engineering respondents and threshold 0.50 as primary.
-Thresholds 0.30 and 0.60 are sensitivity checks. Peer and academic scripts
-also use this same validated engineering cohort, and write distinct
-`engineering_*` outputs under `outputs/reports/` and `outputs/graphs/`.
-Statistical methods use the Python standard library; no SciPy dependency is
-required.
+The preparation command writes the anonymized dataset and aggregate validation
+report under `data/processed/`. The rebuild command writes network, community,
+threshold, peer-discussion, and academic outputs under
+`data/processed/analysis_v2/`. Existing runtime APIs prefer the validated v2
+dataset when present and retain a legacy-data fallback for older installations.
+Processed data and outputs are gitignored; do not commit them or raw exports.
+The existing local `analysis_v2` snapshot was generated under the earlier
+threshold rule and is preserved as history. Runtime APIs do not read its saved
+recommendation; they recalculate from the active dataset on each request.
+The current selector output was generated as a separate
+`data/processed/analysis_v3/` snapshot (recommended threshold 0.60); v2 was not
+overwritten. To create another version, pass an unused version number, for
+example `python -m src.rebuild_analysis_v2 --output-version 4`. The builder
+refuses to write into an existing output folder. New manifests record the
+input dataset SHA-256, Git revision when available, dirty-working-tree status,
+Python and analysis package versions, UTC generation time, analysis version,
+similarity weights, and threshold-selection rule. These fields apply to
+future snapshots; existing v2/v3 manifests remain unchanged. The response
+count is not a verified distinct-person count: source IDs are missing for 32
+records, and no identity crosswalk establishes that each case represents a
+unique person. See [the Elective Assistant catalogue notes](docs/elective_assistant.md)
+for external resource sources and the boundary between them and unverified
+institution-specific elective facts.
 
-## Analyses
+Start the backend from the project root:
 
-- Validation checks respondent counts, IDs, missing values, and category
-  distributions.
-- Academic analysis reports descriptive cross-tabs for preferred subject,
-  primary reason, course difficulty, study-hours response, score range, and
-  self-reported outcomes. Sparse categorical tables are not assigned
-  chi-square p-values; ordinal Spearman estimates are exploratory.
-- The exact-match network links respondents who selected the same preferred
-  subject category.
-- The weighted profile-similarity network scores shared preferred subject
-  category, branch, primary reason, and year using the weights in
-  `src/build_weighted_similarity.py`.
-- Centrality measures describe positions in the chosen, thresholded
-  similarity graph; they do not measure real-world popularity or influence.
-- Peer-discussion analysis compares respondents' self-reported discussion
-  status, best-friend answers, and academic responses; it does not infer who
-  spoke with whom. “I don't know,” withheld, missing, and not-applicable
-  responses are retained separately.
-- Community detection compares weighted Louvain and greedy modularity
-  partitions at similarity thresholds 0.30, 0.50 and 0.60. These are groups
-  in an inferred profile-similarity graph, not observed social groups.
+```powershell
+.\venv\Scripts\python.exe -m uvicorn main:app --reload
+```
 
-## Interpretation and privacy
+Start the frontend from `frontend\`:
 
-The survey records whether respondents discussed the elective with friends and
-whether their best friend chose the same elective, but it does not identify
-discussion partners or provide named network nominations. Therefore, the
-project cannot construct an observed friendship/discussion network from these
-responses. Similarity edges are computed from shared profile attributes and
-must not be described as friendship ties, peer influence, or causal effects.
-All conclusions should remain descriptive, acknowledge the small sample, and
-preserve respondent anonymity.
+```powershell
+npm run dev
+```
 
-The Priority 2 weighted categorical assortativity uses each undirected
-similarity edge's score as its weight. Each edge contributes both endpoint
-orientations to the mixing matrix, normalized by twice the sum of edge weights;
-the coefficient is `(trace(e) - sum(a_i * b_i)) / (1 - sum(a_i * b_i))`.
-Because subject, branch, and primary reason also contribute to the graph's
-construction, this is a description of a model-implied graph, not independent
-evidence of social homophily.
+## Methods and current results
+
+The original similarity weights remain unchanged: preferred subject 0.50,
+branch 0.20, primary reason 0.20, and year 0.10. The automatic threshold is
+calculated at runtime from the distinct positive edge scores in the active
+dataset. It selects the candidate whose graph average degree is closest to 4
+(exact ties prefer the higher, sparser threshold); robustness, density,
+community, and modularity metrics remain diagnostics only. For the current
+dataset this selects **0.60**, giving 60 response-case nodes, 114 edges, density
+0.064407, 11 components, and no isolates. The manual comparisons remain 0.30,
+0.50, and 0.60:
+
+| Threshold | Edges | Average degree | Density | Components | Isolates |
+|---|---:|---:|---:|---:|---:|
+| 0.10 observed candidate (not selected) | 1,079 | 35.967 | 0.609605 | 1 | 0 |
+| 0.30 manual | 446 | 14.867 | 0.251977 | 1 | 0 |
+| 0.50 manual primary | 213 | 7.100 | 0.120339 | 2 | 0 |
+| 0.60 automatic and manual | 114 | 3.800 | 0.064407 | 11 | 0 |
+
+Louvain and Greedy Modularity are evaluated on the same cohort and graph at
+each threshold. At 0.60 both yield eleven communities, with sizes
+10, 10, 10, 5, 5, 5, 4, 3, 3, 3, and 2; weighted modularity is approximately
+0.805 for each. At 0.50 both yield nine communities, with sizes
+10, 10, 10, 6, 5, 5, 5, 5, and 4; weighted modularity is approximately 0.762
+for both. Community detection describes this modeled profile graph, not social
+groups. The previous equal-weight geometric mean of stability, normalized
+density entropy, connected-pair fraction, and community-pair cohesion remains
+available as a supplementary diagnostic; none of these metrics or modularity
+selects the threshold. This target-degree heuristic is exploratory, not a
+statistically validated optimum.
+
+For peer discussion versus a best friend choosing the same elective, the
+two-sided Fisher exact test has n=60 and p=0.279; this is descriptive and does
+not identify discussion partners. Spearman results are exploratory:
+
+- Final-score range vs academic outcome: n=44, rho=0.400, permutation p=0.007.
+- Study hours vs academic outcome: n=46, rho=0.229, p=0.126.
+- Final-score range vs study hours: n=40, rho=-0.107, p=0.511.
+
+These are convenience-sample, cross-sectional, self-reported analyses.
+Associations are not causal or predictive; ordinal category ranks do not imply
+equal intervals. No friendship edges are generated from elective similarity,
+discussion answers, or best-friend responses.
+
+See [the data dictionary](docs/data_dictionary.md), [API contract](docs/api_contract.md),
+[report outline](docs/report_outline.md), [Elective Assistant resource notes](docs/elective_assistant.md),
+and [research references](docs/research_references.md) for field, endpoint, resource and methodology details.
+
+### Statistical uncertainty and network sensitivity
+
+The separate aggregate `data/processed/robustness_v3/` snapshot preserves the
+existing Fisher exact p-value and names its cross-product estimate
+`sample_odds_ratio`. The current environment does not have SciPy installed,
+so an exact conditional odds-ratio confidence interval is reported as not
+available rather than approximated. Cramér's V remains a descriptive effect
+size.
+
+The three existing academic Spearman permutation tests retain their raw
+p-values and add Holm-adjusted values for that predefined family of three.
+Their 95% intervals use 5,000 paired percentile-bootstrap resamples with
+fixed seeds and report valid resample counts. Current pairwise sample sizes
+are 46, 44, and 40 response records (denominator 60). The findings remain
+exploratory because the study is cross-sectional and convenience sampled, and
+source IDs do not verify person-level independence.
+
+For the current data, in the order study-hours/outcome, final-score/outcome,
+and final-score/study-hours, the bootstrap intervals are [-0.040, 0.471],
+[0.057, 0.710], and [-0.408, 0.215]; Holm-adjusted p-values are 0.2522,
+0.0222, and 0.5109. These are descriptive associations, not causal effects.
+
+The dashboard reports Louvain seed variation (`robustness_v1`), observed
+threshold and alternative-weight sensitivity (`robustness_v2`), and
+statistical uncertainty (`robustness_v3`) as separate analyses. These
+summaries describe constructed profile-similarity graphs; they do not infer
+friendships or actual social influence. They do not change the 0.60
+recommendation, production weights, or threshold-selection method.

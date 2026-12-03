@@ -30,6 +30,7 @@ deployment or high-concurrency access.  For production: replace with SQLite
 from __future__ import annotations
 
 import json
+import os
 import re
 import uuid
 from pathlib import Path
@@ -39,7 +40,7 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 ROOT = Path(__file__).resolve().parents[2]
-PROFILES_PATH = ROOT / "data" / "planner" / "profiles.json"
+PROFILES_PATH = Path(os.environ.get("EIA_PLANNER_PROFILES_PATH", ROOT / "data" / "planner" / "profiles.json"))
 PROFILES_PATH.parent.mkdir(parents=True, exist_ok=True)
 
 router = APIRouter(prefix="/api/planner", tags=["planner"])
@@ -64,6 +65,8 @@ class ProfileCreate(BaseModel):
     year: Optional[str] = Field(default=None, max_length=20)
     interests: List[str] = Field(default_factory=list)
     preferred_subject_areas: List[str] = Field(default_factory=list)
+    preferred_topics: List[str] = Field(default_factory=list)
+    preferred_skills: List[str] = Field(default_factory=list)
     completed_electives: List[str] = Field(default_factory=list)
 
     @field_validator("token")
@@ -80,6 +83,17 @@ class ShortlistUpdate(BaseModel):
     elective_ids: List[str]
 
 
+class ShortlistChoiceCategoryUpdate(BaseModel):
+    category: str
+
+    @field_validator("category")
+    @classmethod
+    def validate_category(cls, value: str) -> str:
+        if value not in {"first_preference", "preferred", "backup"}:
+            raise ValueError("category must be first_preference, preferred, or backup")
+        return value
+
+
 class ComparisonUpdate(BaseModel):
     elective_ids: List[str] = Field(description="2–4 elective IDs to compare")
 
@@ -88,6 +102,8 @@ class ComparisonUpdate(BaseModel):
     def at_least_two(cls, v: list) -> list:
         if len(v) < 2:
             raise ValueError("Provide at least two elective IDs to compare")
+        if len(v) > 4:
+            raise ValueError("A comparison can contain at most four elective IDs")
         return v
 
 
@@ -147,8 +163,11 @@ async def create_profile(body: ProfileCreate):
         "year": body.year,
         "interests": body.interests,
         "preferred_subject_areas": body.preferred_subject_areas,
+        "preferred_topics": body.preferred_topics,
+        "preferred_skills": body.preferred_skills,
         "completed_electives": body.completed_electives,
         "shortlisted_electives": [],
+        "choice_categories": {},
         "saved_comparisons": [],
     }
     profiles[body.token] = profile
@@ -185,6 +204,8 @@ async def update_profile(token: str, body: ProfileCreate):
         "year": body.year,
         "interests": body.interests,
         "preferred_subject_areas": body.preferred_subject_areas,
+        "preferred_topics": body.preferred_topics,
+        "preferred_skills": body.preferred_skills,
         "completed_electives": body.completed_electives,
     })
     profiles[token] = existing
@@ -215,9 +236,32 @@ async def update_shortlist(token: str, body: ShortlistUpdate):
     """Replace the shortlisted electives list for this profile."""
     profiles = _load_profiles()
     _get_or_404(token)
-    profiles[token]["shortlisted_electives"] = list(dict.fromkeys(body.elective_ids))
+    elective_ids = list(dict.fromkeys(body.elective_ids))
+    categories = profiles[token].setdefault("choice_categories", {})
+    profiles[token]["choice_categories"] = {
+        elective_id: categories.get(elective_id, "preferred")
+        for elective_id in elective_ids
+    }
+    profiles[token]["shortlisted_electives"] = elective_ids
     _save_profiles(profiles)
     return {"token": token, "shortlisted_electives": profiles[token]["shortlisted_electives"]}
+
+
+@router.put("/profile/{token}/shortlist/{elective_id}/category")
+async def update_shortlist_category(token: str, elective_id: str, body: ShortlistChoiceCategoryUpdate):
+    """Set a persisted preference category for one shortlisted elective."""
+    profiles = _load_profiles()
+    profile = _get_or_404(token)
+    if elective_id not in profile.get("shortlisted_electives", []):
+        raise HTTPException(status_code=404, detail={"error": "elective_not_shortlisted"})
+    categories = profiles[token].setdefault("choice_categories", {})
+    if body.category == "first_preference":
+        for key, value in list(categories.items()):
+            if value == "first_preference":
+                categories[key] = "preferred"
+    categories[elective_id] = body.category
+    _save_profiles(profiles)
+    return {"token": token, "elective_id": elective_id, "category": body.category, "choice_categories": categories}
 
 
 @router.get("/profile/{token}/shortlist")
@@ -250,3 +294,16 @@ async def get_comparisons(token: str):
     """Return all saved comparisons for this profile."""
     profile = _get_or_404(token)
     return {"token": token, "saved_comparisons": profile.get("saved_comparisons", [])}
+
+
+@router.delete("/profile/{token}/comparisons/{comparison_index}")
+async def delete_comparison(token: str, comparison_index: int):
+    """Remove one saved comparison by its current zero-based list index."""
+    profiles = _load_profiles()
+    _get_or_404(token)
+    comparisons = profiles[token].setdefault("saved_comparisons", [])
+    if comparison_index < 0 or comparison_index >= len(comparisons):
+        raise HTTPException(status_code=404, detail={"error": "comparison_not_found"})
+    removed = comparisons.pop(comparison_index)
+    _save_profiles(profiles)
+    return {"token": token, "removed_comparison": removed, "saved_comparisons": comparisons}
