@@ -162,3 +162,7 @@
 9. Separate seed, threshold, similarity-weight and centrality-ranking
    sensitivity summaries. Do not label findings stable/unstable without
    approved numerical criteria.
+
+## Phase 3 system evaluation
+
+See [Phase 3 evaluation](phase3_evaluation.md) for the catalogue-only recommender diagnostics, research validation, usability protocol, and explicit boundaries where ground-truth or participant evidence is unavailable.

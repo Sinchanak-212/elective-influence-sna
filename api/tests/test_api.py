@@ -436,6 +436,39 @@ class TestRecommendations:
         assert any("topic" in reason for reason in result["match_reasons"])
         assert any("skill" in reason for reason in result["match_reasons"])
 
+    def test_preferred_subject_area_is_not_mislabeled_as_interest(self):
+        from api.routers.recommendations import RecommendationRequest, _score_elective
+
+        elective = {
+            "id": "ELX", "name": "Example", "data_verified": False,
+            "suitable_interests": ["data"], "topics": [],
+            "skills_gained": [], "prerequisites": [],
+        }
+        result = _score_elective(
+            elective, RecommendationRequest(preferred_subject_areas=["data"])
+        )
+        assert result is not None
+        assert result["score"] == 2
+        assert not any("Matches your interest(s)" in reason for reason in result["match_reasons"])
+        assert any("preferred subject area" in reason for reason in result["match_reasons"])
+
+    def test_interest_and_preferred_area_keep_existing_score(self):
+        from api.routers.recommendations import RecommendationRequest, _score_elective
+
+        elective = {
+            "id": "ELX", "name": "Example", "data_verified": False,
+            "suitable_interests": ["data"], "topics": [],
+            "skills_gained": [], "prerequisites": [],
+        }
+        result = _score_elective(
+            elective,
+            RecommendationRequest(interests=["data"], preferred_subject_areas=["data"]),
+        )
+        assert result is not None
+        assert result["score"] == 2
+        assert any("Matches your interest(s): data." == reason for reason in result["match_reasons"])
+        assert any("Aligns with your preferred subject area(s): data." == reason for reason in result["match_reasons"])
+
     def test_recommendation_with_interests(self):
         r = client.post("/api/recommendations", json={
             "interests": ["data", "AI", "statistics"],

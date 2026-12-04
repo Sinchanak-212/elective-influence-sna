@@ -57,7 +57,9 @@ const sections = [
 ]
 
 export function Sidebar() {
-  const [collapsed, setCollapsed] = useState(false)
+  const [collapsed, setCollapsed] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches,
+  )
 
   return (
     <aside
@@ -80,7 +82,7 @@ export function Sidebar() {
       </div>
 
       {/* Nav */}
-      <nav className="flex-1 overflow-y-auto px-2 pb-4">
+      <nav id="primary-navigation" aria-label="Main navigation" className="flex-1 overflow-y-auto px-2 pb-4">
         {sections.map(section => (
           <div key={section.label} className="mb-4">
             {!collapsed && (
@@ -92,6 +94,7 @@ export function Sidebar() {
               <NavLink
                 key={item.to}
                 to={item.to}
+                aria-label={item.label}
                 end={item.to === '/'}
                 className={({ isActive }) =>
                   cn(
@@ -114,6 +117,10 @@ export function Sidebar() {
 
       {/* Collapse toggle */}
       <button
+        type="button"
+        aria-label={collapsed ? 'Expand navigation' : 'Collapse navigation'}
+        aria-expanded={!collapsed}
+        aria-controls="primary-navigation"
         onClick={() => setCollapsed(!collapsed)}
         className="absolute -right-3 top-7 flex h-6 w-6 items-center justify-center rounded-full border border-[#2d3748] bg-[#161b27] text-[#8892a4] hover:text-[#e2e8f0]"
       >

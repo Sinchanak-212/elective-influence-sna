@@ -79,26 +79,28 @@ def _score_elective(elective: dict, req: RecommendationRequest) -> dict | None:
     if eid in req.completed_electives:
         return None
 
-    student_tags = set(req.interests) | set(req.preferred_subject_areas)
+    interest_tags = set(req.interests)
+    pref_areas = set(req.preferred_subject_areas)
     elective_tags = {t.strip().lower() for t in elective.get("suitable_interests", [])}
     topic_tags = {t.strip().lower() for t in elective.get("topics", [])}
     skill_tags = {t.strip().lower() for t in elective.get("skills_gained", [])}
 
-    # Compute interest overlap
-    matched_tags = student_tags & elective_tags
-    score = len(matched_tags)
+    # Match inputs separately for accurate explanations. Preferred subject areas
+    # also contribute to the base overlap score, then receive their existing
+    # extra weight below.
+    interest_match = interest_tags & elective_tags
+    pref_match = pref_areas & elective_tags
+    score = len(interest_match | pref_match)
 
     reasons: list[str] = []
     warnings: list[str] = []
 
-    if matched_tags:
+    if interest_match:
         reasons.append(
-            f"Matches your interest(s): {', '.join(sorted(matched_tags))}."
+            f"Matches your interest(s): {', '.join(sorted(interest_match))}."
         )
 
     # Preferred subject-area overlap
-    pref_areas = set(req.preferred_subject_areas)
-    pref_match = pref_areas & elective_tags
     if pref_match:
         score += len(pref_match)  # extra weight for preferred area match
         reasons.append(
