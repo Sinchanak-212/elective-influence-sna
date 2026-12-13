@@ -1,19 +1,44 @@
 {
-  "_note": "This file contains placeholder elective records. Replace each field with verified information from your institution's official syllabus or academic handbook before exposing to students. Fields marked null are intentionally empty until verified data is available.",
+  "_note": "General subject-area information for each elective. description, topics, prerequisites, skills_gained, career_areas and indicative_difficulty_note are based on the generally accepted scope of each subject — not institution-specific. difficulty_level, expected_workload_hours_per_week, assessment_pattern and code are institution-specific and are intentionally left null until verified against the official syllabus or academic handbook. Do not substitute general information for official course details when making enrollment decisions.",
   "electives": [
     {
       "id": "EL001",
       "code": null,
       "name": "Machine Learning",
-      "description": null,
-      "topics": [],
-      "prerequisites": [],
+      "description": "An introduction to supervised and unsupervised learning algorithms, model evaluation, and practical data-driven problem solving. Covers the mathematical foundations of learning from data and their implementation in Python.",
+      "subject_category": "Artificial Intelligence and Machine Learning",
+      "topics": [
+        "Supervised learning: regression and classification",
+        "Unsupervised learning: clustering and dimensionality reduction",
+        "Model selection and cross-validation",
+        "Overfitting, regularisation and the bias-variance trade-off",
+        "Decision trees and ensemble methods",
+        "Neural network fundamentals",
+        "Feature engineering and data preparation"
+      ],
+      "prerequisites": [
+        "Linear algebra (vectors, matrices, eigenvalues)",
+        "Probability and statistics (distributions, Bayes theorem)",
+        "Introductory Python programming"
+      ],
       "difficulty_level": null,
       "expected_workload_hours_per_week": null,
       "assessment_pattern": null,
-      "skills_gained": [],
-      "suitable_interests": ["data", "AI", "statistics", "programming"],
-      "career_areas": [],
+      "skills_gained": [
+        "Python (NumPy, pandas, scikit-learn)",
+        "Model training and evaluation",
+        "Data preprocessing and feature engineering",
+        "Experimental design and result interpretation"
+      ],
+      "suitable_interests": ["data", "AI", "statistics", "programming", "machine learning"],
+      "career_areas": [
+        "Data science",
+        "Machine learning engineering",
+        "AI research",
+        "Quantitative analysis"
+      ],
+      "indicative_difficulty_note": "Generally considered intermediate. Prior comfort with mathematics and Python is beneficial. Institution-specific difficulty has not been verified.",
+      "institution_data_note": "Difficulty level, workload, assessment pattern and course code are institution-specific and have not been verified for this elective.",
       "materials": [],
       "data_verified": false
     },
@@ -21,15 +46,40 @@
       "id": "EL002",
       "code": null,
       "name": "Data Structures and Algorithms",
-      "description": null,
-      "topics": [],
-      "prerequisites": [],
+      "description": "A systematic study of fundamental data structures and algorithm design techniques, with rigorous analysis of time and space complexity. Builds the foundations needed for efficient software and competitive programming.",
+      "subject_category": "Programming and Computer Science",
+      "topics": [
+        "Arrays, linked lists, stacks and queues",
+        "Trees: binary trees, BSTs, heaps, balanced trees (AVL/Red-Black)",
+        "Hash tables and collision resolution strategies",
+        "Graphs: representations, BFS, DFS, shortest paths",
+        "Sorting algorithms: merge sort, quicksort, heapsort",
+        "Dynamic programming",
+        "Greedy algorithms",
+        "Algorithm complexity: Big-O, Theta, Omega notation"
+      ],
+      "prerequisites": [
+        "Introductory programming (loops, functions, recursion)",
+        "Basic discrete mathematics (induction, combinatorics)"
+      ],
       "difficulty_level": null,
       "expected_workload_hours_per_week": null,
       "assessment_pattern": null,
-      "skills_gained": [],
-      "suitable_interests": ["programming", "computer science", "competitive coding"],
-      "career_areas": [],
+      "skills_gained": [
+        "Algorithm design and complexity analysis",
+        "Choosing appropriate data structures for problems",
+        "Competitive programming foundations",
+        "Code efficiency evaluation and optimisation"
+      ],
+      "suitable_interests": ["programming", "computer science", "competitive coding", "algorithms"],
+      "career_areas": [
+        "Software engineering",
+        "Systems programming",
+        "Competitive programming",
+        "Backend development"
+      ],
+      "indicative_difficulty_note": "Generally considered a core foundational subject. Rigour increases significantly with proofs and complexity analysis. Institution-specific difficulty has not been verified.",
+      "institution_data_note": "Difficulty level, workload, assessment pattern and course code are institution-specific and have not been verified for this elective.",
       "materials": [],
       "data_verified": false
     },
@@ -37,15 +87,40 @@
       "id": "EL003",
       "code": null,
       "name": "Computer Networks",
-      "description": null,
-      "topics": [],
-      "prerequisites": [],
+      "description": "A study of how computer networks are designed, organised and operated. Covers the layered architecture of communication protocols, addressing, routing, transport-layer services, and an introduction to network security concepts.",
+      "subject_category": "Programming and Computer Science",
+      "topics": [
+        "Network architecture and the OSI / TCP-IP models",
+        "Physical and data-link layers: framing, error control",
+        "IP addressing and subnetting",
+        "Routing protocols: distance-vector and link-state",
+        "TCP and UDP: reliable vs unreliable transport",
+        "Application-layer protocols: HTTP, DNS, SMTP",
+        "Network security fundamentals: firewalls, TLS overview",
+        "Wireless networks overview"
+      ],
+      "prerequisites": [
+        "Basic operating systems concepts (processes, file I/O)",
+        "Introductory programming (Python or C)"
+      ],
       "difficulty_level": null,
       "expected_workload_hours_per_week": null,
       "assessment_pattern": null,
-      "skills_gained": [],
-      "suitable_interests": ["networking", "security", "infrastructure"],
-      "career_areas": [],
+      "skills_gained": [
+        "Protocol analysis and understanding",
+        "Network troubleshooting concepts",
+        "Socket programming basics",
+        "Understanding of internet infrastructure"
+      ],
+      "suitable_interests": ["networking", "security", "infrastructure", "systems"],
+      "career_areas": [
+        "Network engineering",
+        "Cloud infrastructure",
+        "Cybersecurity",
+        "DevOps and site reliability"
+      ],
+      "indicative_difficulty_note": "Generally considered intermediate. Familiarity with operating systems is helpful. Institution-specific difficulty has not been verified.",
+      "institution_data_note": "Difficulty level, workload, assessment pattern and course code are institution-specific and have not been verified for this elective.",
       "materials": [],
       "data_verified": false
     },
@@ -53,15 +128,42 @@
       "id": "EL004",
       "code": null,
       "name": "Embedded Systems",
-      "description": null,
-      "topics": [],
-      "prerequisites": [],
+      "description": "An introduction to the design and programming of computer systems tightly integrated with hardware. Covers microcontroller architecture, interfacing with sensors and actuators, real-time constraints, and low-level C programming.",
+      "subject_category": "Programming and Computer Science",
+      "topics": [
+        "Microcontroller architecture (ARM Cortex-M or AVR as examples)",
+        "Memory-mapped I/O and register-level programming",
+        "GPIO, timers and interrupt service routines",
+        "Serial communication protocols: UART, SPI, I2C",
+        "Sensor and actuator interfacing",
+        "Embedded C programming patterns",
+        "Real-time operating system (RTOS) concepts",
+        "Power management basics"
+      ],
+      "prerequisites": [
+        "C programming",
+        "Basic digital electronics (logic gates, binary arithmetic)",
+        "Introductory electronics (resistors, capacitors) is helpful"
+      ],
       "difficulty_level": null,
       "expected_workload_hours_per_week": null,
       "assessment_pattern": null,
-      "skills_gained": [],
-      "suitable_interests": ["hardware", "IoT", "electronics", "robotics"],
-      "career_areas": [],
+      "skills_gained": [
+        "Embedded C programming",
+        "Microcontroller interfacing and peripheral setup",
+        "Hardware debugging basics",
+        "RTOS fundamentals",
+        "Low-level hardware-software co-design"
+      ],
+      "suitable_interests": ["hardware", "IoT", "electronics", "robotics", "embedded"],
+      "career_areas": [
+        "Embedded software engineering",
+        "IoT product development",
+        "Robotics",
+        "Automotive electronics"
+      ],
+      "indicative_difficulty_note": "Generally considered intermediate to challenging. Hands-on lab work significantly aids understanding. Institution-specific difficulty has not been verified.",
+      "institution_data_note": "Difficulty level, workload, assessment pattern and course code are institution-specific and have not been verified for this elective.",
       "materials": [],
       "data_verified": false
     },
@@ -69,15 +171,40 @@
       "id": "EL005",
       "code": null,
       "name": "Database Management Systems",
-      "description": null,
-      "topics": [],
-      "prerequisites": [],
+      "description": "A comprehensive introduction to relational database concepts, SQL, schema design, normalisation, transaction management and query optimisation. Provides foundations for building and querying persistent data stores in real applications.",
+      "subject_category": "Programming and Computer Science",
+      "topics": [
+        "Relational model: relations, attributes, keys",
+        "Entity-relationship (ER) modelling and schema design",
+        "SQL: DDL, DML, queries, joins, aggregation, subqueries",
+        "Functional dependencies and normalisation (1NF through BCNF)",
+        "Transactions: ACID properties and concurrency control",
+        "Indexing strategies and query optimisation concepts",
+        "Overview of NoSQL and distributed data stores"
+      ],
+      "prerequisites": [
+        "Basic programming in any language",
+        "Introductory data structures (beneficial but not always mandatory)"
+      ],
       "difficulty_level": null,
       "expected_workload_hours_per_week": null,
       "assessment_pattern": null,
-      "skills_gained": [],
-      "suitable_interests": ["data", "backend", "SQL"],
-      "career_areas": [],
+      "skills_gained": [
+        "SQL query writing and schema design",
+        "Normalisation to 3NF/BCNF",
+        "Transaction reasoning",
+        "Query performance basics",
+        "ER diagram construction"
+      ],
+      "suitable_interests": ["data", "backend", "SQL", "software engineering", "data engineering"],
+      "career_areas": [
+        "Backend software engineering",
+        "Data engineering",
+        "Database administration",
+        "Full-stack development"
+      ],
+      "indicative_difficulty_note": "Generally considered accessible. Regular SQL practice accelerates understanding. Institution-specific difficulty has not been verified.",
+      "institution_data_note": "Difficulty level, workload, assessment pattern and course code are institution-specific and have not been verified for this elective.",
       "materials": [],
       "data_verified": false
     }

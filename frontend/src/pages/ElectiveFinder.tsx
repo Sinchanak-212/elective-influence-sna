@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { api, isApiError } from '../lib/api'
 import type { PlannerProfile, RecommendationItem, RecommendationsResponse } from '../lib/api'
 import { getOrCreateToken } from '../lib/token'
@@ -9,14 +9,13 @@ import { Card, CardHeader, CardTitle } from '../components/ui/Card'
 import { Badge } from '../components/ui/Badge'
 import { Button } from '../components/ui/Button'
 import { LoadingState, EmptyState, UnverifiedNote, InterpretationNote, ErrorState, DataUnavailableState } from '../components/ui/States'
-import { Search, AlertTriangle, BookmarkPlus, Check, GitCompare, ExternalLink } from 'lucide-react'
+import { Search, AlertTriangle, BookmarkPlus, Check, ExternalLink } from 'lucide-react'
 import { catalogueValue } from '../lib/electivePresentation'
 
 const BRANCHES = ['CSE', 'ECE', 'ME', 'EE', 'IT', 'CE', 'Other']
 const YEARS = ['1', '2', '3', '4']
 
 export function ElectiveFinder() {
-  const navigate = useNavigate()
   const catalogue = useApi(() => api.electives.list())
   const [branch, setBranch] = useState('')
   const [year, setYear] = useState('')
@@ -37,7 +36,7 @@ export function ElectiveFinder() {
   const [savingId, setSavingId] = useState<string | null>(null)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [saveError, setSaveError] = useState<string | null>(null)
-  const [compareIds, setCompareIds] = useState<string[]>([])
+
 
   const interestOptions = useMemo(() => [...new Set(
     catalogue.data?.electives.flatMap(e => e.suitable_interests) ?? [],
@@ -96,12 +95,6 @@ export function ElectiveFinder() {
     } catch (error) { setSaveError(errorMessage(error)) }
   }
 
-  function toggleCompleted(id: string) {
-    setCompleted(current => current.includes(id)
-      ? current.filter(value => value !== id)
-      : [...current, id])
-  }
-
   async function search() {
     setLoading(true)
     setErrorMsg(null)
@@ -119,7 +112,6 @@ export function ElectiveFinder() {
       })
       setResults(response.recommendations)
       setResponseMeta(response)
-      setCompareIds(current => current.filter(id => response.recommendations.some(item => item.elective_id === id)))
     } catch (error) {
       setErrorMsg(errorMessage(error))
       setResults(null)
@@ -165,18 +157,6 @@ export function ElectiveFinder() {
     }
   }
 
-  function toggleCompare(electiveId: string) {
-    setCompareIds(current => {
-      if (current.includes(electiveId)) return current.filter(id => id !== electiveId)
-      if (current.length >= 4) return current
-      return [...current, electiveId]
-    })
-  }
-
-  function openComparison() {
-    if (compareIds.length >= 2) navigate(`/compare?ids=${encodeURIComponent(compareIds.join(','))}`)
-  }
-
   const canSearch = interests.length > 0 || preferredAreas.length > 0 || preferredTopics.length > 0 || preferredSkills.length > 0
 
   return (
@@ -184,7 +164,7 @@ export function ElectiveFinder() {
       <PageHeader
         title="Elective Finder"
         description="Transparent, rule-based matches from your interests and the available elective catalogue"
-        actions={<div className="flex gap-2">{profile && <Button size="sm" variant="secondary" onClick={savePreferences}>Save preferences</Button>}{compareIds.length >= 2 && <Button size="sm" variant="secondary" onClick={openComparison}><GitCompare className="h-4 w-4" />Compare selected ({compareIds.length})</Button>}</div>}
+        actions={<div className="flex gap-2">{profile && <Button size="sm" variant="secondary" onClick={savePreferences}>Save preferences</Button>}</div>}
       />
 
       <div className="mb-4 rounded-lg border border-amber-500/20 bg-amber-500/5 p-3 text-xs text-amber-100/80">
@@ -221,14 +201,11 @@ export function ElectiveFinder() {
         </div>
 
         <div className="mt-5">
-          <p className="mb-2 text-xs font-medium text-[#cbd5e1]">Preferred subject tags <span className="font-normal text-[#8892a4]">(optional, weighted more in the rule-based match)</span></p>
+          <p className="mb-2 text-xs font-medium text-[#cbd5e1]">Preferred subject tags <span className="font-normal text-[#8892a4]">(your preferred subject-area categories; optional and weighted more in the rule-based match)</span></p>
           {catalogue.status === 'loading' || catalogue.status === 'idle' ? <p className="text-xs text-[#8892a4]">Loading catalogue tags…</p> : catalogue.status === 'error' ? <p className="text-xs text-red-300">Catalogue tags unavailable. You can still search using typed interests.</p> : interestOptions.length === 0 ? <p className="text-xs text-[#8892a4]">No subject tags are listed yet.</p> : <div className="flex flex-wrap gap-2">{interestOptions.map(area => <button key={area} type="button" aria-pressed={preferredAreas.includes(area)} onClick={() => toggleArea(area)} className={`rounded-full border px-2.5 py-1 text-xs transition-colors ${preferredAreas.includes(area) ? 'border-cyan-400/60 bg-cyan-400/10 text-cyan-200' : 'border-[#2d3748] text-[#8892a4] hover:text-[#e2e8f0]'}`}>{area}</button>)}</div>}
         </div>
 
-        <div className="mt-5">
-          <p className="mb-2 text-xs font-medium text-[#cbd5e1]">Already completed <span className="font-normal text-[#8892a4]">(these electives are excluded from matches)</span></p>
-          {catalogue.data?.electives.length ? <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">{catalogue.data.electives.map(elective => <label key={elective.id} className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#2d3748] px-3 py-2 text-xs text-[#cbd5e1]"><input type="checkbox" checked={completed.includes(elective.id)} onChange={() => toggleCompleted(elective.id)} className="accent-violet-500" />{elective.name}{!elective.data_verified && <span className="text-[10px] text-amber-300">provisional record</span>}</label>)}</div> : <p className="text-xs text-[#8892a4]">Elective catalogue is unavailable.</p>}
-        </div>
+        {/* Completed-electives selector removed in Phase 4. */}
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <TagEntry title="Preferred topics" value={topicInput} values={preferredTopics} onChange={setTopicInput} onAdd={() => addTags(topicInput, setPreferredTopics, () => setTopicInput(''))} onRemove={tag => setPreferredTopics(current => current.filter(item => item !== tag))} />
           <TagEntry title="Preferred skills" value={skillInput} values={preferredSkills} onChange={setSkillInput} onAdd={() => addTags(skillInput, setPreferredSkills, () => setSkillInput(''))} onRemove={tag => setPreferredSkills(current => current.filter(item => item !== tag))} />
@@ -249,7 +226,6 @@ export function ElectiveFinder() {
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-semibold text-[#e2e8f0]">Suggested electives</h2><p className="text-xs text-[#8892a4]">{responseMeta?.count ?? results.length} matches · highest tag overlap first · not a validated ranking</p></div>
           <div className="space-y-3">{results.map(item => {
             const saved = profile?.shortlisted_electives.includes(item.elective_id) ?? false
-            const selectedForCompare = compareIds.includes(item.elective_id)
             return <Card key={item.elective_id}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div className="min-w-0 flex-1">
@@ -258,13 +234,12 @@ export function ElectiveFinder() {
                   <ul className="mt-2 space-y-1">{item.match_reasons.map((reason, index) => <li key={`${item.elective_id}-reason-${index}`} className="flex items-start gap-1.5 text-xs text-[#aab4c5]"><span className="text-[#22d3ee]">✓</span>{reason}</li>)}</ul>
                   {item.warnings.map((warning, index) => <p key={`${item.elective_id}-warning-${index}`} className="mt-2 flex items-start gap-1.5 text-xs text-amber-300"><AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />{warning}</p>)}
                   <div className="mt-2 grid gap-1 text-xs text-[#8892a4] sm:grid-cols-3"><p><strong className="text-[#aab4c5]">Topics:</strong> {catalogueValue(item.topics, item.data_verified)}</p><p><strong className="text-[#aab4c5]">Skills:</strong> {catalogueValue(item.skills_gained, item.data_verified)}</p><p><strong className="text-[#aab4c5]">Prerequisites:</strong> {catalogueValue(item.prerequisites, item.data_verified)}</p></div>
-                  <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant={saved ? 'secondary' : 'primary'} disabled={saved || savingId === item.elective_id} onClick={() => saveToShortlist(item.elective_id)}>{saved ? <><Check className="h-3.5 w-3.5" />Saved to planner</> : <><BookmarkPlus className="h-3.5 w-3.5" />{savingId === item.elective_id ? 'Saving…' : 'Add to shortlist'}</>}</Button><Button size="sm" variant={selectedForCompare ? 'secondary' : 'ghost'} disabled={!selectedForCompare && compareIds.length >= 4} aria-pressed={selectedForCompare} onClick={() => toggleCompare(item.elective_id)}><GitCompare className="h-3.5 w-3.5" />{selectedForCompare ? 'Remove from compare' : 'Add to compare'}</Button><Link to={`/materials?electiveId=${encodeURIComponent(item.elective_id)}`} className="inline-flex items-center rounded-lg px-2 text-xs text-cyan-300 hover:text-white">Learning materials</Link><Link to={`/electives/${item.elective_id}`} className="inline-flex items-center rounded-lg px-2 text-xs text-cyan-300 hover:text-white">View details</Link></div>
+                  <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant={saved ? 'secondary' : 'primary'} disabled={saved || savingId === item.elective_id} onClick={() => saveToShortlist(item.elective_id)}>{saved ? <><Check className="h-3.5 w-3.5" />Saved to planner</> : <><BookmarkPlus className="h-3.5 w-3.5" />{savingId === item.elective_id ? 'Saving…' : 'Add to shortlist'}</>}</Button><Link to={`/materials?electiveId=${encodeURIComponent(item.elective_id)}`} className="inline-flex items-center rounded-lg px-2 text-xs text-cyan-300 hover:text-white">Learning materials</Link><Link to={`/electives/${item.elective_id}`} className="inline-flex items-center rounded-lg px-2 text-xs text-cyan-300 hover:text-white">View details</Link></div>
                 </div>
                 <div className="shrink-0 text-left text-xs text-[#8892a4] sm:text-right"><div>Difficulty: {catalogueValue(item.difficulty_level, item.data_verified)}</div><div>Workload: {item.expected_workload_hours_per_week == null ? catalogueValue(null, item.data_verified) : `~${item.expected_workload_hours_per_week} hrs/week`}</div></div>
               </div>
             </Card>
           })}</div>
-          {compareIds.length >= 2 && <div className="mt-4 flex justify-end"><Button variant="secondary" onClick={openComparison}><GitCompare className="h-4 w-4" />Compare {compareIds.length} selected electives</Button></div>}
         </>}
         {responseMeta?.unverified_catalogue_note && <UnverifiedNote note={responseMeta.unverified_catalogue_note} />}
         {responseMeta?.methodology_note && <InterpretationNote note={responseMeta.methodology_note} />}

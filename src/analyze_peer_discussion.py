@@ -251,7 +251,7 @@ def create_peer_figure(frame: pd.DataFrame, output_path: Path = FIGURE_PATH) -> 
         color=["#3B82A0", "#F2A65A"],
         rot=0,
     )
-    axes[2, 0].set_title("Friend chose same elective by discussion status (n=24)", loc="left", fontsize=10)
+    axes[2, 0].set_title("Friend chose same elective by discussion status (n=60)", loc="left", fontsize=10)
     axes[2, 0].set_xlabel("Reported discussion")
     axes[2, 0].set_ylabel("Respondents")
     axes[2, 0].legend(title="Same elective", fontsize=8, title_fontsize=8)

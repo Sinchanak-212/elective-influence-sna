@@ -9,8 +9,6 @@ import {
   GraduationCap,
   BookOpen,
   Search,
-  GitCompare,
-  ClipboardList,
   FileText,
   Info,
   ChevronLeft,
@@ -43,8 +41,6 @@ const sections = [
     items: [
       { to: '/electives', icon: BookOpen, label: 'Explore Electives' },
       { to: '/finder', icon: Search, label: 'Elective Finder' },
-      { to: '/compare', icon: GitCompare, label: 'Compare Electives' },
-      { to: '/planner', icon: ClipboardList, label: 'My Planner' },
       { to: '/materials', icon: FileText, label: 'Learning Materials' },
     ],
   },

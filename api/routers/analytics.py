@@ -674,3 +674,779 @@ async def get_academic():
             "invalid and missing responses are excluded and counted."
         ),
     }
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/survey-distributions
+# ---------------------------------------------------------------------------
+
+@router.get("/survey-distributions")
+async def get_survey_distributions():
+    """Aggregate survey distributions for the 61-record active dataset."""
+    import pandas as pd
+    from api.data_loader import DATA_PATH
+
+    if not DATA_PATH.exists():
+        raise _503(
+            "Survey data file not found. "
+            "Place survey_responses_anonymized.csv in data/raw/."
+        )
+
+    df = pd.read_csv(DATA_PATH)
+    total = len(df)
+    cohort = df["analysis_cohort"].astype("string").str.strip().str.casefold() if "analysis_cohort" in df else pd.Series("", index=df.index)
+    branch = df["branch"].astype("string").str.strip()
+    engineering_mask = (
+        cohort.eq("engineering")
+        & df["branch"].notna()
+        & branch.ne("")
+        & ~branch.str.casefold().eq("law")
+    )
+    eng_df = df.loc[engineering_mask].copy()
+    eng_total = len(eng_df)
+
+    def _missing_mask(frame: pd.DataFrame, col: str) -> pd.Series:
+        values = frame[col].astype("string").str.strip()
+        return frame[col].isna() | values.eq("") | values.str.casefold().eq("nan")
+
+    def _dist(frame: pd.DataFrame, col: str) -> dict:
+        missing_mask = _missing_mask(frame, col)
+        valid = frame.loc[~missing_mask, col]
+        counts = valid.value_counts(sort=True)
+        valid_count = int(valid.count())
+        return {
+            "denominator": len(frame),
+            "valid_count": valid_count,
+            "missing_count": int(missing_mask.sum()),
+            "items": [
+                {
+                    "label": str(label),
+                    "count": int(count),
+                    "percent": round(100.0 * int(count) / valid_count, 1) if valid_count else 0.0,
+                }
+                for label, count in counts.items()
+            ],
+        }
+
+    def _crosstab(frame: pd.DataFrame, row_col: str, col_col: str) -> dict:
+        row_missing = _missing_mask(frame, row_col)
+        col_missing = _missing_mask(frame, col_col)
+        valid = ~(row_missing | col_missing)
+        sub = frame.loc[valid, [row_col, col_col]].copy()
+        sub[row_col] = sub[row_col].astype(str).str.strip()
+        sub[col_col] = sub[col_col].astype(str).str.strip()
+        grouped = sub.groupby([row_col, col_col], dropna=False).size().reset_index(name="count")
+        grouped = grouped.sort_values([row_col, col_col])
+        return {
+            "denominator": len(frame),
+            "valid_count": int(valid.sum()),
+            "missing_pair_count": int((~valid).sum()),
+            "missing_row_count": int(row_missing.sum()),
+            "missing_column_count": int(col_missing.sum()),
+            "rows": grouped.to_dict("records"),
+        }
+
+    return {
+        "sample_size_all": total,
+        "sample_size_engineering": eng_total,
+        "data_limitations": {
+            "no_actual_elective_selection": (
+                "The survey does not record which elective each respondent actually "
+                "selected or enrolled in. preferred_subject_category is a "
+                "self-reported subject preference, not an elective selection. "
+                "Charts using this field are labelled as 'preferred subject category', "
+                "not 'actual elective selected'."
+            ),
+            "no_friendship_nominations": (
+                "best_friend_same_elective and discussed_elective_with_friends are "
+                "self-reported responses about unnamed friends. They do not identify "
+                "other survey respondents by ID, and cannot be used to construct a "
+                "friendship or peer-influence network."
+            ),
+        },
+        "preferred_subject_category": _dist(df, "preferred_subject_category"),
+        "preferred_subject_category_engineering": _dist(eng_df, "preferred_subject_category"),
+        "primary_reason": _dist(df, "primary_reason"),
+        "primary_reason_engineering": _dist(eng_df, "primary_reason"),
+        "branch": _dist(df, "branch"),
+        "branch_engineering": _dist(eng_df, "branch"),
+        "year": _dist(df, "year"),
+        "year_engineering": _dist(eng_df, "year"),
+        "discussed_elective_with_friends": _dist(df, "discussed_elective_with_friends"),
+        "discussed_elective_with_friends_engineering": _dist(eng_df, "discussed_elective_with_friends"),
+        "best_friend_same_elective": _dist(df, "best_friend_same_elective"),
+        "best_friend_same_elective_engineering": _dist(eng_df, "best_friend_same_elective"),
+        "best_friend_choice_reason": _dist(df, "best_friend_choice_reason"),
+        "best_friend_choice_reason_engineering": _dist(eng_df, "best_friend_choice_reason"),
+        "best_friend_marks_range": _dist(df, "best_friend_marks_range"),
+        "best_friend_marks_range_engineering": _dist(eng_df, "best_friend_marks_range"),
+        "outside_interest_requirements": _dist(df, "outside_interest_due_to_requirements_or_recommendations"),
+        "faculty_recommended_programming": _dist(df, "response_to_faculty_recommended_programming"),
+        "study_hours_per_week": _dist(df, "study_hours_per_week"),
+        "final_score_range": _dist(df, "final_score_range"),
+        "score_met_expectations": _dist(df, "score_met_expectations"),
+        "course_difficulty": _dist(df, "course_difficulty"),
+        "academic_outcome": _dist(df, "academic_outcome"),
+        # --- Engineering cohort cross-tabulations (n=60) ---
+        "branch_by_preferred_subject": _crosstab(eng_df, "branch", "preferred_subject_category"),
+        "year_by_preferred_subject": _crosstab(eng_df, "year", "preferred_subject_category"),
+        "preferred_subject_by_primary_reason": _crosstab(
+            eng_df, "preferred_subject_category", "primary_reason"
+        ),
+    }
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/coselection-network
+# ---------------------------------------------------------------------------
+
+@router.get("/coselection-network")
+async def get_coselection_network():
+    """
+    Preferred Subject Category Co-Preference Network.
+
+    DATA LIMITATION — read before using this endpoint:
+    - The survey records no actual elective selections; preferred_subject_category
+      is a self-reported subject preference only.
+    - There are no respondent-to-respondent friendship nominations. The field
+      best_friend_same_elective does not identify another survey respondent.
+    - Nodes represent anonymised engineering response records (n=60), not
+      verified distinct individuals.
+    - Two records are connected when they reported the same preferred_subject_category.
+    - This is a co-selection / co-preference network. It is NOT a friendship
+      network, peer network, or social-influence network.
+
+    The existing weighted elective-profile similarity network (GET /api/analytics/network)
+    is a separate graph using a different methodology and is NOT affected by this endpoint.
+    """
+    import pandas as pd
+    import networkx as nx
+    from itertools import combinations
+    from api.data_loader import DATA_PATH
+
+    if not DATA_PATH.exists():
+        raise _503(
+            "Survey data file not found. "
+            "Place survey_responses_anonymized.csv in data/raw/."
+        )
+
+    df = pd.read_csv(DATA_PATH)
+
+    cohort = df["analysis_cohort"].astype("string").str.strip().str.casefold() if "analysis_cohort" in df else pd.Series("", index=df.index)
+    branch = df["branch"].astype("string").str.strip()
+    engineering_mask = (
+        cohort.eq("engineering")
+        & df["branch"].notna()
+        & branch.ne("")
+        & ~branch.str.casefold().eq("law")
+    )
+    df = df.loc[engineering_mask].copy()
+
+    if "response_case_id" not in df.columns:
+        raise _503("An anonymised response-case ID column is missing from the survey data.")
+    df["response_case_id"] = df["response_case_id"].astype("string").str.strip()
+    missing_ids = df["response_case_id"].isna() | df["response_case_id"].eq("") | df["response_case_id"].str.casefold().eq("nan")
+    if missing_ids.any():
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "error": "data_quality",
+                "message": f"{missing_ids.sum()} engineering records have missing response-case IDs; network cannot be constructed.",
+            },
+        )
+    duplicate_ids = df["response_case_id"].duplicated()
+    if duplicate_ids.any():
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "error": "data_quality",
+                "message": f"{duplicate_ids.sum()} duplicate respondent IDs detected; network cannot be constructed.",
+            },
+        )
+
+    # Drop records missing preferred_subject_category
+    before = len(df)
+    df = df.dropna(subset=["preferred_subject_category"]).copy()
+    df = df[df["preferred_subject_category"].str.strip().ne("")].copy()
+    missing_category_count = before - len(df)
+
+    # Build nodes
+    nodes = [
+        {
+            "id": row["response_case_id"],
+            "branch": str(row["branch"]) if pd.notna(row["branch"]) else None,
+            "year": str(row["year"]) if pd.notna(row["year"]) else None,
+            "preferred_subject_category": str(row["preferred_subject_category"]),
+        }
+        for _, row in df.iterrows()
+    ]
+
+    # Build edges: same preferred_subject_category
+    rows_list = df.to_dict("records")
+    edges = []
+    for rec_a, rec_b in combinations(rows_list, 2):
+        if rec_a["preferred_subject_category"] == rec_b["preferred_subject_category"]:
+            edges.append(
+                {
+                    "source": rec_a["response_case_id"],
+                    "target": rec_b["response_case_id"],
+                    "shared_category": rec_a["preferred_subject_category"],
+                }
+            )
+
+    cat_counts: dict[str, int] = df["preferred_subject_category"].value_counts().to_dict()
+    # Degree per node
+    degree_map: dict[str, int] = {node["id"]: 0 for node in nodes}
+    for edge in edges:
+        degree_map[edge["source"]] += 1
+        degree_map[edge["target"]] += 1
+    for node in nodes:
+        node["degree"] = degree_map[node["id"]]
+
+    graph = nx.Graph()
+    graph.add_nodes_from(degree_map)
+    graph.add_edges_from((edge["source"], edge["target"]) for edge in edges)
+    components = sorted(nx.connected_components(graph), key=len, reverse=True)
+    largest_component = graph.subgraph(components[0]).copy() if components else graph
+    clustering = nx.average_clustering(graph) if graph.number_of_nodes() else 0.0
+    degree_distribution = {
+        str(degree): int(count)
+        for degree, count in sorted(
+            __import__("collections").Counter(degree_map.values()).items()
+        )
+    }
+    eigenvector = nx.eigenvector_centrality(graph, max_iter=1000) if graph.number_of_edges() else {node: 0.0 for node in graph}
+    kcore = nx.core_number(graph)
+    core_clique_groups = []
+    for category in sorted(cat_counts):
+        category_nodes = [
+            node["id"] for node in nodes
+            if node["preferred_subject_category"] == category
+        ]
+        core_clique_groups.append({
+            "category": category,
+            "node_count": len(category_nodes),
+            "edge_count": len(category_nodes) * (len(category_nodes) - 1) // 2,
+        })
+    metrics = {
+        "degree_distribution": degree_distribution,
+        "density": _safe_float(nx.density(graph)) if graph.number_of_nodes() else 0.0,
+        "average_degree": _safe_float(sum(degree_map.values()) / len(degree_map)) if degree_map else 0.0,
+        "connected_component_count": len(components),
+        "largest_component_size": len(components[0]) if components else 0,
+        "isolated_node_count": len(list(nx.isolates(graph))),
+        "average_clustering": _safe_float(clustering),
+        "largest_component_average_shortest_path": _safe_float(nx.average_shortest_path_length(largest_component)) if len(largest_component) > 1 else 0.0,
+        "largest_component_diameter": int(nx.diameter(largest_component)) if len(largest_component) > 1 else 0,
+        "maximum_k_core": int(max(kcore.values())) if kcore else 0,
+        "eigenvector_centrality": {
+            node_id: _safe_float(value)
+            for node_id, value in eigenvector.items()
+        },
+        "k_core_by_node": {
+            node_id: int(value)
+            for node_id, value in kcore.items()
+        },
+        "category_clique_summary": core_clique_groups,
+    }
+
+    return {
+        "network_type": "preferred_subject_category_coselection",
+        "network_name": "Preferred Subject Category Co-Preference Network",
+        "data_limitation": (
+            "The survey does not record actual elective selections. "
+            "No respondent-to-respondent friendship nominations exist in the data. "
+            "best_friend_same_elective is each respondent's self-report about an "
+            "unnamed friend and does not identify another survey respondent. "
+            "This network connects engineering response records that share the same "
+            "preferred_subject_category. It is a co-preference network — not a "
+            "friendship network, peer network, or social-influence network."
+        ),
+        "construction_note": (
+            "Nodes: 60 engineering response records with valid response-case IDs "
+            "and a valid preferred_subject_category. Edges: a pair of records "
+            "shares an edge when its reported category is identical. This "
+            "one-mode projection is unweighted and creates clique-like groups "
+            "within each shared category."
+        ),
+        "node_count": len(nodes),
+        "edge_count": len(edges),
+        "excluded_missing_category": missing_category_count,
+        "category_sizes": cat_counts,
+        "metrics": metrics,
+        "nodes": nodes,
+        "edges": edges,
+    }
+
+
+# ---------------------------------------------------------------------------
+# Affiliation graphs (Graphs A, B, C)
+#
+# These are affiliation (two-mode / three-mode) graphs built only from
+# self-reported fields in the active dataset. An edge means "this anonymised
+# response case reported this category / reason". Edges are NOT friendship,
+# peer-influence, enrolment, or social relationships, and Graph C never
+# connects a category directly to a reason.
+# ---------------------------------------------------------------------------
+
+AFFILIATION_GRAPH_KEYS = (
+    "case_category_bipartite",
+    "case_reason_bipartite",
+    "case_category_reason_tripartite",
+)
+
+_AFFILIATION_NODE_TYPES = (
+    "response_case",
+    "preferred_subject_category",
+    "primary_reason",
+)
+
+_AFFILIATION_LIMITATION = (
+    "These affiliation graphs connect anonymised engineering response cases "
+    "only to the preferred subject category and/or primary reason that the "
+    "case itself reported. The survey records no actual elective selection "
+    "or enrolment, so preferred_subject_category is a self-reported subject "
+    "preference, not an elective taken. There are no respondent-to-"
+    "respondent friendship nominations: best_friend_same_elective and "
+    "discussed_elective_with_friends describe unnamed friends and cannot "
+    "identify another survey respondent. Response cases are not verified "
+    "distinct students. These graphs must not be interpreted as friendship, "
+    "peer-influence, or social-relationship networks, and no relationship "
+    "between a category and a reason is asserted."
+)
+
+
+def _affiliation_clean(value: object) -> str | None:
+    """Return a stripped label, or None for missing/blank/'nan' values."""
+    if value is None:
+        return None
+    try:
+        import pandas as pd
+
+        if pd.isna(value):
+            return None
+    except Exception:
+        pass
+    text = str(value).strip()
+    if text == "" or text.casefold() == "nan" or text == "<NA>":
+        return None
+    return text
+
+
+def build_affiliation_graph(frame, graph_key: str) -> dict:
+    """
+    Build one affiliation-graph payload from a raw survey frame.
+
+    Pure with respect to ``frame`` (no file I/O) so it can be unit-tested
+    with synthetic records. Filtering, ID validation and missing-value
+    handling are applied identically for every graph:
+
+    - Keep only ``analysis_cohort == "engineering"`` records with a
+      non-empty, non-Law branch (the Law record is non-engineering anyway).
+    - Exclude records with a missing response-case ID and report the count.
+    - Exclude *all* records sharing a duplicated response-case ID (the
+      identity is ambiguous, so no record is arbitrarily kept) and report
+      both the distinct duplicated IDs and the excluded record count.
+    - Missing preferred categories and missing primary reasons are handled
+      independently per graph (see each graph below).
+    """
+    import pandas as pd
+    import networkx as nx
+    from collections import Counter
+
+    if graph_key not in AFFILIATION_GRAPH_KEYS:
+        raise ValueError(f"Unknown affiliation graph key: {graph_key!r}")
+
+    required_columns = [
+        "response_case_id",
+        "branch",
+        "analysis_cohort",
+        "preferred_subject_category",
+        "primary_reason",
+    ]
+    missing_columns = [c for c in required_columns if c not in frame.columns]
+    if missing_columns:
+        raise DataUnavailableError(
+            "Survey data is missing required column(s): "
+            + ", ".join(missing_columns)
+            + "."
+        )
+
+    total_records = int(len(frame))
+    cohort = frame["analysis_cohort"].astype("string").str.strip().str.casefold()
+    branch_raw = frame["branch"].astype("string").str.strip()
+    engineering_mask = (
+        cohort.eq("engineering")
+        & frame["branch"].notna()
+        & branch_raw.ne("")
+        & ~branch_raw.str.casefold().eq("law")
+        & ~branch_raw.str.casefold().eq("nan")
+    )
+    engineering_records = int(engineering_mask.sum())
+    eng = frame.loc[engineering_mask].copy()
+
+    # Normalised per-record fields (None when missing/blank).
+    case_ids = eng["response_case_id"].map(_affiliation_clean)
+    categories = eng["preferred_subject_category"].map(_affiliation_clean)
+    reasons = eng["primary_reason"].map(_affiliation_clean)
+    branches = eng["branch"].map(_affiliation_clean)
+    years = (
+        eng["year"].map(_affiliation_clean) if "year" in eng.columns else pd.Series(None, index=eng.index)
+    )
+
+    records = []
+    for idx in eng.index:
+        records.append(
+            {
+                "response_case_id": case_ids.loc[idx],
+                "branch": branches.loc[idx],
+                "year": years.loc[idx],
+                "preferred_subject_category": categories.loc[idx],
+                "primary_reason": reasons.loc[idx],
+            }
+        )
+
+    missing_id_count = sum(1 for r in records if r["response_case_id"] is None)
+    with_id = [r for r in records if r["response_case_id"] is not None]
+    id_counts = Counter(r["response_case_id"] for r in with_id)
+    duplicate_ids = {cid for cid, n in id_counts.items() if n > 1}
+    duplicate_record_count = sum(1 for r in with_id if r["response_case_id"] in duplicate_ids)
+    base = [r for r in with_id if r["response_case_id"] not in duplicate_ids]
+
+    missing_category_count = sum(1 for r in base if r["preferred_subject_category"] is None)
+    missing_reason_count = sum(1 for r in base if r["primary_reason"] is None)
+
+    # Per-graph inclusion and edges.
+    if graph_key == "case_category_bipartite":
+        included = [r for r in base if r["preferred_subject_category"] is not None]
+        excluded_missing_category = len(base) - len(included)
+        excluded_missing_reason = 0
+        use_category, use_reason = True, False
+        graph_name = "Response Case–Preferred Category Bipartite Graph"
+        graph_type = "bipartite"
+        construction_note = (
+            "Nodes: anonymised engineering response cases with a valid, unique "
+            "response-case ID and a non-missing preferred_subject_category, plus "
+            "one node per reported preferred subject category. Edges: each "
+            "included response case is connected only to the single preferred "
+            "subject category it reported."
+        )
+        density_definition = (
+            "Bipartite density = edges / (response_cases × preferred_categories), "
+            "the number of case–category pairs that could be connected in this graph."
+        )
+    elif graph_key == "case_reason_bipartite":
+        included = [r for r in base if r["primary_reason"] is not None]
+        excluded_missing_category = 0
+        excluded_missing_reason = len(base) - len(included)
+        use_category, use_reason = False, True
+        graph_name = "Response Case–Primary Reason Bipartite Graph"
+        graph_type = "bipartite"
+        construction_note = (
+            "Nodes: anonymised engineering response cases with a valid, unique "
+            "response-case ID and a non-missing primary_reason, plus one node "
+            "per reported primary reason. Edges: each included response case "
+            "is connected only to the single primary reason it reported."
+        )
+        density_definition = (
+            "Bipartite density = edges / (response_cases × primary_reasons), "
+            "the number of case–reason pairs that could be connected in this graph."
+        )
+    else:
+        included = list(base)
+        excluded_missing_category = 0
+        excluded_missing_reason = 0
+        use_category, use_reason = True, True
+        graph_name = "Integrated Tripartite Affiliation Graph"
+        graph_type = "tripartite"
+        construction_note = (
+            "Nodes: all engineering response cases with a valid, unique "
+            "response-case ID, plus one node per reported preferred subject "
+            "category and one per reported primary reason. Edges: each "
+            "response case is connected to its reported category (when not "
+            "missing) and to its reported primary reason (when not missing), "
+            "handled independently. A case missing both values appears as an "
+            "isolated node. No edge ever connects a category directly to a "
+            "reason."
+        )
+        density_definition = (
+            "Tripartite affiliation density = edges / "
+            "(response_cases × preferred_categories + response_cases × primary_reasons). "
+            "Only case–category and case–reason pairs are possible in this graph; "
+            "category–reason pairs are not counted because such edges are not "
+            "constructed."
+        )
+
+    included_sorted = sorted(included, key=lambda r: str(r["response_case_id"]))
+    category_labels = sorted(
+        {r["preferred_subject_category"] for r in included_sorted if r["preferred_subject_category"] is not None}
+    ) if use_category else []
+    reason_labels = sorted(
+        {r["primary_reason"] for r in included_sorted if r["primary_reason"] is not None}
+    ) if use_reason else []
+
+    def _case_node_id(record: dict) -> str:
+        return f"case:{record['response_case_id']}"
+
+    def _category_node_id(label: str) -> str:
+        return f"category:{label}"
+
+    def _reason_node_id(label: str) -> str:
+        return f"reason:{label}"
+
+    edges: list[dict] = []
+    for record in included_sorted:
+        case_node = _case_node_id(record)
+        if use_category and record["preferred_subject_category"] is not None:
+            target = _category_node_id(record["preferred_subject_category"])
+            edges.append(
+                {
+                    "id": f"{case_node}->category:{record['preferred_subject_category']}",
+                    "source": case_node,
+                    "target": target,
+                    "type": "case_category",
+                    "label": "reported preferred subject category",
+                }
+            )
+        if use_reason and record["primary_reason"] is not None:
+            target = _reason_node_id(record["primary_reason"])
+            edges.append(
+                {
+                    "id": f"{case_node}->reason:{record['primary_reason']}",
+                    "source": case_node,
+                    "target": target,
+                    "type": "case_reason",
+                    "label": "reported primary reason",
+                }
+            )
+    edges.sort(key=lambda e: (e["source"], e["target"]))
+
+    graph = nx.Graph()
+    node_type_by_id: dict[str, str] = {}
+    for record in included_sorted:
+        nid = _case_node_id(record)
+        graph.add_node(nid)
+        node_type_by_id[nid] = "response_case"
+    for label in category_labels:
+        nid = _category_node_id(label)
+        graph.add_node(nid)
+        node_type_by_id[nid] = "preferred_subject_category"
+    for label in reason_labels:
+        nid = _reason_node_id(label)
+        graph.add_node(nid)
+        node_type_by_id[nid] = "primary_reason"
+    graph.add_edges_from((e["source"], e["target"]) for e in edges)
+
+    degree_by_id = dict(graph.degree())
+
+    nodes: list[dict] = []
+    for record in included_sorted:
+        nid = _case_node_id(record)
+        nodes.append(
+            {
+                "id": nid,
+                "type": "response_case",
+                "label": str(record["response_case_id"]),
+                "degree": int(degree_by_id.get(nid, 0)),
+                "branch": record["branch"],
+                "year": record["year"],
+                "preferred_subject_category": record["preferred_subject_category"],
+                "primary_reason": record["primary_reason"],
+            }
+        )
+    for label in category_labels:
+        nid = _category_node_id(label)
+        nodes.append(
+            {
+                "id": nid,
+                "type": "preferred_subject_category",
+                "label": label,
+                "degree": int(degree_by_id.get(nid, 0)),
+                "branch": None,
+                "year": None,
+                "preferred_subject_category": label,
+                "primary_reason": None,
+            }
+        )
+    for label in reason_labels:
+        nid = _reason_node_id(label)
+        nodes.append(
+            {
+                "id": nid,
+                "type": "primary_reason",
+                "label": label,
+                "degree": int(degree_by_id.get(nid, 0)),
+                "branch": None,
+                "year": None,
+                "preferred_subject_category": None,
+                "primary_reason": label,
+            }
+        )
+
+    node_counts_by_type = {t: 0 for t in _AFFILIATION_NODE_TYPES}
+    for node in nodes:
+        node_counts_by_type[node["type"]] += 1
+    edge_counts_by_type = {"case_category": 0, "case_reason": 0}
+    for edge in edges:
+        edge_counts_by_type[edge["type"]] += 1
+
+    degree_distribution_by_type: dict[str, dict[str, int]] = {}
+    for node_type in _AFFILIATION_NODE_TYPES:
+        counts = Counter(node["degree"] for node in nodes if node["type"] == node_type)
+        degree_distribution_by_type[node_type] = {
+            str(degree): int(counts[degree]) for degree in sorted(counts)
+        }
+
+    def _affiliation_sizes(node_type: str) -> list[dict]:
+        rows = [
+            {
+                "id": node["id"],
+                "label": node["label"],
+                "count": int(node["degree"]),
+            }
+            for node in nodes
+            if node["type"] == node_type
+        ]
+        return sorted(rows, key=lambda r: (-r["count"], r["label"]))
+
+    components = list(nx.connected_components(graph)) if graph.number_of_nodes() else []
+    isolated_ids = list(nx.isolates(graph)) if graph.number_of_nodes() else []
+    isolated_by_type = {t: 0 for t in _AFFILIATION_NODE_TYPES}
+    for nid in isolated_ids:
+        isolated_by_type[node_type_by_id.get(nid, "")] = (
+            isolated_by_type.get(node_type_by_id.get(nid, ""), 0) + 1
+        )
+
+    if graph_type == "bipartite" and use_category:
+        possible_edges = node_counts_by_type["response_case"] * node_counts_by_type["preferred_subject_category"]
+    elif graph_type == "bipartite":
+        possible_edges = node_counts_by_type["response_case"] * node_counts_by_type["primary_reason"]
+    else:
+        possible_edges = (
+            node_counts_by_type["response_case"] * node_counts_by_type["preferred_subject_category"]
+            + node_counts_by_type["response_case"] * node_counts_by_type["primary_reason"]
+        )
+    density = (len(edges) / possible_edges) if possible_edges else 0.0
+
+    return {
+        "graph_key": graph_key,
+        "graph_name": graph_name,
+        "graph_type": graph_type,
+        "population_unit": "response_case",
+        "distinct_person_count_verified": False,
+        "data_limitation": _AFFILIATION_LIMITATION,
+        "construction_note": construction_note,
+        "cohort": {
+            "total_records": total_records,
+            "engineering_records": engineering_records,
+            "excluded_non_engineering_records": int(total_records - engineering_records),
+        },
+        "engineering_record_count": engineering_records,
+        "valid_case_count": int(len(included_sorted)),
+        "exclusions": {
+            "total_records": total_records,
+            "engineering_records": engineering_records,
+            "excluded_non_engineering_records": int(total_records - engineering_records),
+            "excluded_missing_response_case_id": int(missing_id_count),
+            "excluded_duplicate_response_case_id_records": int(duplicate_record_count),
+            "duplicate_response_case_id_count": int(len(duplicate_ids)),
+            "missing_preferred_subject_category_count": int(missing_category_count),
+            "missing_primary_reason_count": int(missing_reason_count),
+            "excluded_from_this_graph_missing_preferred_subject_category": int(excluded_missing_category),
+            "excluded_from_this_graph_missing_primary_reason": int(excluded_missing_reason),
+        },
+        "node_count": int(len(nodes)),
+        "edge_count": int(len(edges)),
+        "node_counts_by_type": node_counts_by_type,
+        "edge_counts_by_type": edge_counts_by_type,
+        "metrics": {
+            "density": _safe_float(density),
+            "possible_edge_count": int(possible_edges),
+            "density_definition": density_definition,
+            "connected_component_count": int(len(components)),
+            "largest_component_size": int(max((len(c) for c in components), default=0)),
+            "isolated_node_count": int(len(isolated_ids)),
+            "isolated_by_type": isolated_by_type,
+            "degree_distribution_by_type": degree_distribution_by_type,
+            "affiliation_sizes": {
+                "preferred_subject_category": _affiliation_sizes("preferred_subject_category"),
+                "primary_reason": _affiliation_sizes("primary_reason"),
+            },
+        },
+        "metric_explanations": {
+            "density": density_definition + " A higher density means a larger share of the possible affiliations in this graph are present; it does not measure friendship or influence.",
+            "degree": "Degree counts the edges attached to a node. For a response case it is the number of reported affiliations shown in this graph (0, 1, or 2 in the tripartite graph; 1 in each bipartite graph). For a category or reason node it equals that node's affiliation size.",
+            "affiliation_size": "Affiliation size counts how many included response cases reported that preferred subject category (or primary reason). Larger values simply mean more cases in this graph reported the same value.",
+            "connected_components": "Connected components are groups of nodes linked by edges with no edges to other groups. In the bipartite graphs each component is centred on one category or reason; in the tripartite graph, shared reasons can link several categories through response cases.",
+            "isolated_nodes": "Isolated nodes have degree zero (no edges in this graph). The bipartite graphs have none by construction because included cases always have their one edge; in the tripartite graph an isolated case reported neither a category nor a reason.",
+        },
+        "nodes": nodes,
+        "edges": edges,
+    }
+
+
+def _load_affiliation_graph(graph_key: str) -> dict:
+    import pandas as pd
+    from api.data_loader import DATA_PATH
+
+    if not DATA_PATH.exists():
+        raise _503(
+            "Survey data file not found. "
+            "Place survey_responses_anonymized.csv in data/raw/."
+        )
+    frame = pd.read_csv(DATA_PATH)
+    return build_affiliation_graph(frame, graph_key)
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/affiliation/case-category  (Graph A)
+# ---------------------------------------------------------------------------
+
+@router.get("/affiliation/case-category")
+async def get_affiliation_case_category():
+    """
+    Graph A: response cases connected to their reported preferred category.
+
+    Bipartite affiliation graph only — no case–case, category–category, or
+    friendship/influence edges.
+    """
+    try:
+        return _load_affiliation_graph("case_category_bipartite")
+    except DataUnavailableError as exc:
+        raise _503(str(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/affiliation/case-reason  (Graph B)
+# ---------------------------------------------------------------------------
+
+@router.get("/affiliation/case-reason")
+async def get_affiliation_case_reason():
+    """
+    Graph B: response cases connected to their reported primary reason.
+
+    Bipartite affiliation graph only — no case–case, reason–reason, or
+    friendship/influence edges.
+    """
+    try:
+        return _load_affiliation_graph("case_reason_bipartite")
+    except DataUnavailableError as exc:
+        raise _503(str(exc)) from exc
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/affiliation/tripartite  (Graph C)
+# ---------------------------------------------------------------------------
+
+@router.get("/affiliation/tripartite")
+async def get_affiliation_tripartite():
+    """
+    Graph C: response cases connected to both their reported preferred
+    category and their reported primary reason.
+
+    Tripartite affiliation graph. Category–reason edges are never created.
+    """
+    try:
+        return _load_affiliation_graph("case_category_reason_tripartite")
+    except DataUnavailableError as exc:
+        raise _503(str(exc)) from exc

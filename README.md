@@ -34,6 +34,21 @@ Current validation summary:
 - The previous anonymized dataset is not merged because no verified
   respondent-level identity mapping is available.
 
+## Survey distributions and co-preference network
+
+The 61-record active export is the full survey cohort. Engineering-only
+descriptive analyses use `analysis_cohort == "engineering"` together with a
+populated branch that is not Law, yielding 60 response records. Missing branch
+values are never inferred to be engineering records. Each distribution reports
+its own valid-response count and missing count.
+
+The preferred-category network is a separate one-mode projection. Its nodes are
+anonymized engineering `response_case_id` values, and its edges join response
+records that report the same `preferred_subject_category`. The active dataset
+has 60 valid-category nodes and 196 unweighted category-sharing edges. Shared
+category groups form clique-like components. This graph is not an elective
+selection, friendship, peer discussion, or social-influence network.
+
 ## Prepare and rebuild
 
 Use the corrected path to the latest export explicitly. These commands create

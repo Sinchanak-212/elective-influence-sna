@@ -54,6 +54,30 @@ class TestHealth:
 # ---------------------------------------------------------------------------
 
 class TestAnalytics:
+    def test_active_dataset_survey_distributions_cohorts(self):
+        r = client.get("/api/analytics/survey-distributions")
+        assert r.status_code == 200
+        body = r.json()
+        assert body["sample_size_all"] == 61
+        assert body["sample_size_engineering"] == 60
+        assert body["preferred_subject_category"]["denominator"] == 61
+        assert body["preferred_subject_category_engineering"]["denominator"] == 60
+        assert body["branch_by_preferred_subject"]["valid_count"] <= 60
+
+    def test_preferred_subject_copreference_network(self):
+        r = client.get("/api/analytics/coselection-network")
+        assert r.status_code == 200
+        body = r.json()
+        assert body["network_name"] == "Preferred Subject Category Co-Preference Network"
+        assert body["node_count"] == 60
+        assert body["edge_count"] > 0
+        assert body["excluded_missing_category"] == 0
+        assert len(body["nodes"]) == 60
+        assert len({node["id"] for node in body["nodes"]}) == 60
+        assert all("respondent_id" not in node for node in body["nodes"])
+        assert body["metrics"]["connected_component_count"] >= 1
+        assert body["metrics"]["isolated_node_count"] == 0
+
     def test_overview_counts_are_response_records(self):
         r = client.get("/api/analytics/overview")
         assert r.status_code in (200, 503)

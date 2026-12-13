@@ -2,8 +2,8 @@ import type { Elective, LearningResource } from './api'
 
 /** Shared wording for nullable and empty catalogue fields. */
 export function catalogueValue(value: string | number | string[] | null | undefined, verified: boolean): string {
-  if (Array.isArray(value)) return value.length ? value.join(', ') : verified ? 'Not available' : 'Not verified'
-  if (value == null || value === '') return verified ? 'Not available' : 'Not verified'
+  if (Array.isArray(value)) return value.length ? value.join(', ') : verified ? 'Not available' : 'Institution-specific field unavailable'
+  if (value == null || value === '') return verified ? 'Not available' : 'Institution-specific field unavailable'
   return String(value)
 }
 

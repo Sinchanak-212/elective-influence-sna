@@ -5,7 +5,7 @@ import { PageHeader } from '../components/layout/PageHeader'
 import { Card, CardHeader, CardTitle } from '../components/ui/Card'
 import { Badge } from '../components/ui/Badge'
 import { LoadingState, ErrorState } from '../components/ui/States'
-import { ChevronLeft, BookOpen, GitCompare } from 'lucide-react'
+import { ChevronLeft, BookOpen } from 'lucide-react'
 import { catalogueValue, relatedElectives } from '../lib/electivePresentation'
 
 export function ElectiveDetail() {
@@ -28,7 +28,7 @@ export function ElectiveDetail() {
       <PageHeader
         title={e.name}
         description={e.code ?? undefined}
-        actions={<div className="flex flex-wrap items-center gap-2">{!e.data_verified ? <Badge variant="amber">Unverified — provisional data</Badge> : <Badge variant="green">Verified</Badge>}<Link to={`/materials?electiveId=${encodeURIComponent(e.id)}`} className="inline-flex items-center gap-1 rounded-lg border border-[#2d3748] px-2.5 py-1.5 text-xs text-cyan-300"><BookOpen className="h-3.5 w-3.5" />Learning materials</Link><Link to={`/compare?ids=${encodeURIComponent(e.id)}`} className="inline-flex items-center gap-1 rounded-lg border border-[#2d3748] px-2.5 py-1.5 text-xs text-cyan-300"><GitCompare className="h-3.5 w-3.5" />Compare</Link></div>}
+        actions={<div className="flex flex-wrap items-center gap-2">{!e.data_verified ? <Badge variant="amber">Unverified — provisional data</Badge> : <Badge variant="green">Verified</Badge>}<Link to={`/materials?electiveId=${encodeURIComponent(e.id)}`} className="inline-flex items-center gap-1 rounded-lg border border-[#2d3748] px-2.5 py-1.5 text-xs text-cyan-300"><BookOpen className="h-3.5 w-3.5" />Learning materials</Link></div>}
       />
 
       <p className="mb-4 text-sm text-[#cbd5e1]">{catalogueValue(e.description, e.data_verified)}{!e.data_verified && ' — institutional course details are provisional until checked against the official handbook.'}</p>

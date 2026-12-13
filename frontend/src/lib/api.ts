@@ -416,22 +416,6 @@ export interface OrdinalPairData {
   bootstrap_valid_resamples: number
 }
 
-export interface CommunityScoreDistribution {
-  threshold: number
-  algorithm: string
-  community_id: string
-  community_size: number
-  valid_score_count: number
-  missing_score_count: number
-  unranked_score_count: number
-  score_min_rank: number | null
-  score_q1_rank: number | null
-  score_median_rank: number | null
-  score_q3_rank: number | null
-  score_max_rank: number | null
-  score_distribution: { rank: number; label: string; count: number }[]
-}
-
 export interface AcademicResponse {
   academic_outcome: DistributionRow[]
   course_difficulty: DistributionRow[]
@@ -440,7 +424,6 @@ export interface AcademicResponse {
   score_met_expectations: DistributionRow[]
   ordinal_associations: OrdinalAssociation[]
   ordinal_pair_data: OrdinalPairData[]
-  community_score_distributions: CommunityScoreDistribution[]
   interpretation_note: string
 }
 
@@ -550,6 +533,202 @@ export interface RecommendationRequest {
   max_results?: number
 }
 
+// ─── Survey Distributions ────────────────────────────────────────────────────
+
+export interface SurveyDistItem {
+  label: string
+  count: number
+  percent: number
+}
+
+export interface SurveyDistribution {
+  denominator: number
+  valid_count: number
+  missing_count: number
+  items: SurveyDistItem[]
+}
+
+export interface SurveyCrosstab {
+  denominator: number
+  valid_count: number
+  missing_pair_count: number
+  missing_row_count: number
+  missing_column_count: number
+  rows: SurveyCrosstabRow[]
+}
+
+export interface SurveyCrosstabRow {
+  branch?: string
+  year?: string
+  preferred_subject_category?: string
+  primary_reason?: string
+  count: number
+}
+
+export interface SurveyDistributionsResponse {
+  sample_size_all: number
+  sample_size_engineering: number
+  data_limitations: {
+    no_actual_elective_selection: string
+    no_friendship_nominations: string
+  }
+  preferred_subject_category: SurveyDistribution
+  preferred_subject_category_engineering: SurveyDistribution
+  primary_reason: SurveyDistribution
+  primary_reason_engineering: SurveyDistribution
+  branch: SurveyDistribution
+  branch_engineering: SurveyDistribution
+  year: SurveyDistribution
+  year_engineering: SurveyDistribution
+  discussed_elective_with_friends: SurveyDistribution
+  discussed_elective_with_friends_engineering: SurveyDistribution
+  best_friend_same_elective: SurveyDistribution
+  best_friend_same_elective_engineering: SurveyDistribution
+  best_friend_choice_reason: SurveyDistribution
+  best_friend_choice_reason_engineering: SurveyDistribution
+  best_friend_marks_range: SurveyDistribution
+  best_friend_marks_range_engineering: SurveyDistribution
+  outside_interest_requirements: SurveyDistribution
+  faculty_recommended_programming: SurveyDistribution
+  study_hours_per_week: SurveyDistribution
+  final_score_range: SurveyDistribution
+  score_met_expectations: SurveyDistribution
+  course_difficulty: SurveyDistribution
+  academic_outcome: SurveyDistribution
+  branch_by_preferred_subject: SurveyCrosstab
+  year_by_preferred_subject: SurveyCrosstab
+  preferred_subject_by_primary_reason: SurveyCrosstab
+}
+
+// ─── Co-selection Network ────────────────────────────────────────────────────
+
+export interface CoselectionNode {
+  id: string
+  branch: string | null
+  year: string | null
+  preferred_subject_category: string
+  degree: number
+}
+
+export interface CoselectionEdge {
+  source: string
+  target: string
+  shared_category: string
+}
+
+export interface CoselectionNetworkResponse {
+  network_type: string
+  network_name: string
+  data_limitation: string
+  construction_note: string
+  node_count: number
+  edge_count: number
+  excluded_missing_category: number
+  category_sizes: Record<string, number>
+  metrics: {
+    degree_distribution: Record<string, number>
+    density: number
+    average_degree: number
+    connected_component_count: number
+    largest_component_size: number
+    isolated_node_count: number
+    average_clustering: number
+    largest_component_average_shortest_path: number
+    largest_component_diameter: number
+    maximum_k_core: number
+    eigenvector_centrality: Record<string, number | null>
+    k_core_by_node: Record<string, number>
+    category_clique_summary: { category: string; node_count: number; edge_count: number }[]
+  }
+  nodes: CoselectionNode[]
+  edges: CoselectionEdge[]
+}
+
+// ─── Affiliation Graphs (A, B, C) ────────────────────────────────────────────
+
+export type AffiliationNodeType = 'response_case' | 'preferred_subject_category' | 'primary_reason'
+
+export interface AffiliationNode {
+  id: string
+  type: AffiliationNodeType
+  label: string
+  degree: number
+  branch: string | null
+  year: string | null
+  preferred_subject_category: string | null
+  primary_reason: string | null
+}
+
+export interface AffiliationEdge {
+  id: string
+  source: string
+  target: string
+  type: 'case_category' | 'case_reason'
+  label: string
+}
+
+export interface AffiliationSize {
+  id: string
+  label: string
+  count: number
+}
+
+export interface AffiliationCohort {
+  total_records: number
+  engineering_records: number
+  excluded_non_engineering_records: number
+}
+
+export interface AffiliationExclusions {
+  total_records: number
+  engineering_records: number
+  excluded_non_engineering_records: number
+  excluded_missing_response_case_id: number
+  excluded_duplicate_response_case_id_records: number
+  duplicate_response_case_id_count: number
+  missing_preferred_subject_category_count: number
+  missing_primary_reason_count: number
+  excluded_from_this_graph_missing_preferred_subject_category: number
+  excluded_from_this_graph_missing_primary_reason: number
+}
+
+export interface AffiliationMetrics {
+  density: number | null
+  possible_edge_count: number
+  density_definition: string
+  connected_component_count: number
+  largest_component_size: number
+  isolated_node_count: number
+  isolated_by_type: Record<string, number>
+  degree_distribution_by_type: Record<string, Record<string, number>>
+  affiliation_sizes: {
+    preferred_subject_category: AffiliationSize[]
+    primary_reason: AffiliationSize[]
+  }
+}
+
+export interface AffiliationGraphResponse {
+  graph_key: 'case_category_bipartite' | 'case_reason_bipartite' | 'case_category_reason_tripartite'
+  graph_name: string
+  graph_type: 'bipartite' | 'tripartite'
+  population_unit: 'response_case'
+  distinct_person_count_verified: boolean
+  data_limitation: string
+  construction_note: string
+  cohort: AffiliationCohort
+  engineering_record_count: number
+  valid_case_count: number
+  exclusions: AffiliationExclusions
+  node_count: number
+  edge_count: number
+  node_counts_by_type: Record<string, number>
+  edge_counts_by_type: Record<string, number>
+  metrics: AffiliationMetrics
+  metric_explanations: Record<string, string>
+  nodes: AffiliationNode[]
+  edges: AffiliationEdge[]
+}
+
 // ─── API functions ────────────────────────────────────────────────────────────
 
 export const api = {
@@ -568,6 +747,11 @@ export const api = {
     peerDiscussion: () =>
       request<PeerDiscussionResponse>('/analytics/peer-discussion'),
     academic: () => request<AcademicResponse>('/analytics/academic'),
+    surveyDistributions: () => request<SurveyDistributionsResponse>('/analytics/survey-distributions'),
+    coselectionNetwork: () => request<CoselectionNetworkResponse>('/analytics/coselection-network'),
+    affiliationCaseCategory: () => request<AffiliationGraphResponse>('/analytics/affiliation/case-category'),
+    affiliationCaseReason: () => request<AffiliationGraphResponse>('/analytics/affiliation/case-reason'),
+    affiliationTripartite: () => request<AffiliationGraphResponse>('/analytics/affiliation/tripartite'),
   },
 
   electives: {
@@ -594,30 +778,11 @@ export const api = {
         method: 'PATCH',
         body: JSON.stringify(profile),
       }),
-    delete: (token: string) =>
-      request<{ deleted: boolean; token: string }>(`/planner/profile/${token}`, {
-        method: 'DELETE',
-      }),
-    getShortlist: (token: string) =>
-      request<{ token: string; shortlisted_electives: string[] }>(`/planner/profile/${token}/shortlist`),
     updateShortlist: (token: string, elective_ids: string[]) =>
       request<{ token: string; shortlisted_electives: string[] }>(`/planner/profile/${token}/shortlist`, {
         method: 'PUT',
         body: JSON.stringify({ elective_ids }),
       }),
-    setShortlistCategory: (token: string, electiveId: string, category: 'first_preference' | 'preferred' | 'backup') =>
-      request<{ token: string; elective_id: string; category: string; choice_categories: Record<string, string> }>(`/planner/profile/${token}/shortlist/${encodeURIComponent(electiveId)}/category`, { method: 'PUT', body: JSON.stringify({ category }) }),
-    addComparison: (token: string, elective_ids: string[]) =>
-      request<{ token: string; comparison_index: number; elective_ids: string[] }>(
-        `/planner/profile/${token}/comparisons`,
-        { method: 'POST', body: JSON.stringify({ elective_ids }) }
-      ),
-    getComparisons: (token: string) =>
-      request<{ token: string; saved_comparisons: string[][] }>(`/planner/profile/${token}/comparisons`),
-    removeComparison: (token: string, index: number) =>
-      request<{ token: string; removed_comparison: string[]; saved_comparisons: string[][] }>(
-        `/planner/profile/${token}/comparisons/${index}`, { method: 'DELETE' }
-      ),
   },
 
   recommendations: (body: RecommendationRequest) =>

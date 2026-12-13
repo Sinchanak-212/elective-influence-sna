@@ -23,7 +23,3 @@ export function getOrCreateToken(): string {
   }
   return token
 }
-
-export function clearToken(): void {
-  localStorage.removeItem(KEY)
-}

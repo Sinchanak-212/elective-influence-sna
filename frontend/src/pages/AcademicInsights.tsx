@@ -3,21 +3,12 @@ import { api } from '../lib/api'
 import { PageHeader } from '../components/layout/PageHeader'
 import { Card, CardHeader, CardTitle } from '../components/ui/Card'
 import { BarChart } from '../components/charts/BarChart'
-import { OrdinalBoxPlot } from '../components/charts/OrdinalBoxPlot'
-import { OrdinalScatterPlot } from '../components/charts/OrdinalScatterPlot'
 import { LoadingState, ErrorState, DataUnavailableState, EmptyState, InterpretationNote } from '../components/ui/States'
-import type { OrdinalAssociation, OrdinalPairData } from '../lib/api'
+import type { OrdinalAssociation } from '../lib/api'
 import { distToChartData, formatFloat } from '../lib/utils'
 
 export function AcademicInsights() {
   const { data, status, error } = useApi(() => api.analytics.academic())
-  const finalScoreOutcome = data?.ordinal_pair_data.find(
-    association => association.analysis === 'final_score_by_ordered_academic_outcome',
-  )
-  const studyHoursOutcome = data?.ordinal_pair_data.find(
-    association => association.analysis === 'study_hours_by_ordered_academic_outcome',
-  )
-
   return (
     <div>
       <PageHeader
@@ -56,35 +47,6 @@ export function AcademicInsights() {
             <Card>
               <CardHeader><CardTitle>Score Met Expectations</CardTitle></CardHeader>
               <BarChart data={distToChartData(data!.score_met_expectations)} color="#f59e0b" height={180} />
-            </Card>
-          </div>
-
-          <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-            <Card>
-              <CardHeader><CardTitle>Final Score Range vs Academic Outcome</CardTitle></CardHeader>
-              {finalScoreOutcome ? (
-                <OrdinalAssociationPlot
-                  association={finalScoreOutcome}
-                  xLabel="Self-reported final score range"
-                  yLabel="Self-reported academic outcome"
-                  color="#22d3ee"
-                />
-              ) : (
-                <EmptyState message="No rankable final-score and academic-outcome pairs are available." />
-              )}
-            </Card>
-            <Card>
-              <CardHeader><CardTitle>Study Hours vs Academic Outcome</CardTitle></CardHeader>
-              {studyHoursOutcome ? (
-                <OrdinalAssociationPlot
-                  association={studyHoursOutcome}
-                  xLabel="Self-reported study hours per week"
-                  yLabel="Self-reported academic outcome"
-                  color="#34d399"
-                />
-              ) : (
-                <EmptyState message="No rankable study-hour and academic-outcome pairs are available." />
-              )}
             </Card>
           </div>
 
@@ -145,64 +107,6 @@ export function AcademicInsights() {
             </p>
           </Card>
 
-          <Card className="mt-4">
-            <CardHeader><CardTitle>Final-Score Distributions Across Preference Communities</CardTitle></CardHeader>
-            <p className="mb-3 text-xs text-[#8892a4]">
-              Uses the existing 0.50 manual-primary Louvain and Greedy Modularity assignments. Boxplots are shown only for communities with at least five valid score responses; smaller communities remain separate and are listed with their observed score-category counts. Score positions are ordinal ranges, not exact numeric marks.
-            </p>
-            {data!.community_score_distributions.length > 0 ? (
-              <>
-                <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-                  {['Louvain', 'Greedy modularity'].map(algorithm => (
-                    <div key={algorithm} className="rounded-lg border border-[#2d3748] p-3">
-                      <h4 className="mb-2 text-xs font-semibold text-[#e2e8f0]">
-                        {algorithm} · threshold 0.50
-                      </h4>
-                      <OrdinalBoxPlot
-                        data={data!.community_score_distributions}
-                        algorithm={algorithm}
-                      />
-                    </div>
-                  ))}
-                </div>
-                <p className="mt-3 text-xs text-amber-200/80">
-                  Groups below the display minimum are not merged or used to imply stable between-community differences. If only one group meets the minimum, this is a distribution summary, not a community comparison.
-                </p>
-                <div className="mt-3 overflow-x-auto">
-                  <table className="w-full min-w-[780px] text-xs">
-                    <thead>
-                      <tr className="border-b border-[#2d3748] text-[#8892a4]">
-                        <th className="pb-2 text-left">Algorithm / community</th>
-                        <th className="pb-2 text-right">Group size</th>
-                        <th className="pb-2 text-right">Valid score n</th>
-                        <th className="pb-2 text-right">Missing / unranked</th>
-                        <th className="pb-2 text-left">Observed final-score categories (count)</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {data!.community_score_distributions.map(group => (
-                        <tr key={`${group.algorithm}-${group.community_id}`} className="border-b border-[#2d3748]/50">
-                          <td className="py-2 text-[#e2e8f0]">{group.algorithm} · {group.community_id}</td>
-                          <td className="py-2 text-right text-[#8892a4]">{group.community_size}</td>
-                          <td className="py-2 text-right text-[#8892a4]">{group.valid_score_count}</td>
-                          <td className="py-2 text-right text-[#8892a4]">{group.missing_score_count} / {group.unranked_score_count}</td>
-                          <td className="py-2 text-[#8892a4]">
-                            {group.score_distribution.map(score => `${score.label}: ${score.count}`).join(' · ') || 'No rankable score responses'}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </>
-            ) : (
-              <EmptyState message="Community score distributions are unavailable." />
-            )}
-            <p className="mt-3 text-xs text-[#8892a4]">
-              These are profile-similarity communities, not verified friendship groups. Self-reported score patterns are descriptive and do not show community effects.
-            </p>
-          </Card>
-
           {/* Ordinal associations */}
           {data!.ordinal_associations.length > 0 && (
             <Card className="mt-4">
@@ -246,40 +150,6 @@ export function AcademicInsights() {
         </>
       )}
     </div>
-  )
-}
-
-function OrdinalAssociationPlot({
-  association,
-  xLabel,
-  yLabel,
-  color,
-}: {
-  association: OrdinalPairData
-  xLabel: string
-  yLabel: string
-  color: string
-}) {
-  return (
-    <>
-      <div className="mb-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-4">
-        <Metric label="Spearman ρ" value={formatFloat(association.spearman_rho)} />
-        <Metric label="95% bootstrap CI" value={formatInterval(association.spearman_ci_lower, association.spearman_ci_upper)} />
-        <Metric label="Holm-adjusted p" value={formatPValue(association.p_value_holm)} />
-        <Metric label="Valid sample" value={`${association.sample_size} / ${association.denominator}`} />
-        <Metric label="Excluded" value={association.excluded_count} />
-      </div>
-      <OrdinalScatterPlot
-        data={association}
-        xLabel={xLabel}
-        yLabel={yLabel}
-        color={color}
-      />
-      <p className="mt-2 text-xs text-[#8892a4]">
-        Spearman uses the existing ordinal rank mappings; category spacing is not treated as an exact score difference. This self-reported cross-sectional association is descriptive, not causal or predictive.
-      </p>
-      <p className="mt-1 text-xs text-[#8892a4]">Raw permutation p={formatPValue(association.p_value_raw)}; valid paired-bootstrap resamples={association.bootstrap_valid_resamples} / 5000.</p>
-    </>
   )
 }
 
@@ -355,15 +225,6 @@ function OrdinalAssociationHeatmap({
         <span><span className="mr-1 inline-block h-2 w-2 rounded-sm bg-red-400" />Negative rho</span>
         <span>Stronger color indicates larger absolute rho</span>
       </div>
-    </div>
-  )
-}
-
-function Metric({ label, value }: { label: string; value: string | number }) {
-  return (
-    <div className="rounded-lg border border-[#2d3748] px-3 py-2">
-      <p className="text-[#8892a4]">{label}</p>
-      <p className="mt-1 font-semibold text-[#e2e8f0]">{value}</p>
     </div>
   )
 }

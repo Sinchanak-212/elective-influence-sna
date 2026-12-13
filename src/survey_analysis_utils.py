@@ -330,7 +330,12 @@ def categorical_association(
 
     if len(reduced) == 2 and len(column_indices) == 2:
         odds_ratio, p_value = _fisher_exact_2x2(reduced)
-        odds_ci_lower, odds_ci_upper, odds_ci_method = _scipy_fisher_or_confidence_interval(reduced)
+        if analysis == "no_scipy":
+            odds_ci_lower = float("nan")
+            odds_ci_upper = float("nan")
+            odds_ci_method = "not available: SciPy is not installed"
+        else:
+            odds_ci_lower, odds_ci_upper, odds_ci_method = _scipy_fisher_or_confidence_interval(reduced)
         result.update(
             {
                 "test_used": "Fisher exact (two-sided)",
