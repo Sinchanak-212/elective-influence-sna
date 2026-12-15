@@ -34,6 +34,7 @@ const sections = [
       { to: '/threshold', icon: SlidersHorizontal, label: 'Threshold Sensitivity' },
       { to: '/peer-discussion', icon: MessageSquare, label: 'Peer Discussion' },
       { to: '/academic', icon: GraduationCap, label: 'Academic Insights' },
+      { to: '/friendship', icon: Users, label: 'Friendship Network' },
     ],
   },
   {

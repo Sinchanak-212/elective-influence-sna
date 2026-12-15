@@ -1450,3 +1450,25 @@ async def get_affiliation_tripartite():
         return _load_affiliation_graph("case_category_reason_tripartite")
     except DataUnavailableError as exc:
         raise _503(str(exc)) from exc
+
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/friendship
+# ---------------------------------------------------------------------------
+
+@router.get("/friendship")
+async def get_friendship_analytics():
+    """
+    Friendship-network, individual influence, and academic performance analysis
+    from the recreated friendship survey dataset.
+    """
+    import json
+    from pathlib import Path
+    from src.analyze_friendship_network import REPORTS_DIR, run_friendship_analysis
+
+    summary_path = Path(REPORTS_DIR) / "friendship_analysis_summary.json"
+    if not summary_path.exists():
+        return run_friendship_analysis()
+    with open(summary_path, "r", encoding="utf-8") as f:
+        return json.load(f)

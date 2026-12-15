@@ -7,6 +7,7 @@ import { CommunityAnalysis } from './pages/CommunityAnalysis'
 import { ThresholdSensitivity } from './pages/ThresholdSensitivity'
 import { PeerDiscussion } from './pages/PeerDiscussion'
 import { AcademicInsights } from './pages/AcademicInsights'
+import { FriendshipAnalysis } from './pages/FriendshipAnalysis'
 import { ExploreElectives } from './pages/ExploreElectives'
 import { ElectiveDetail } from './pages/ElectiveDetail'
 import { ElectiveFinder } from './pages/ElectiveFinder'
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="/threshold" element={<ThresholdSensitivity />} />
           <Route path="/peer-discussion" element={<PeerDiscussion />} />
           <Route path="/academic" element={<AcademicInsights />} />
+          <Route path="/friendship" element={<FriendshipAnalysis />} />
           <Route path="/electives" element={<ExploreElectives />} />
           <Route path="/electives/:id" element={<ElectiveDetail />} />
           <Route path="/finder" element={<ElectiveFinder />} />

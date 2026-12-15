@@ -176,3 +176,23 @@ statistical uncertainty (`robustness_v3`) as separate analyses. These
 summaries describe constructed profile-similarity graphs; they do not infer
 friendships or actual social influence. They do not change the 0.60
 recommendation, production weights, or threshold-selection method.
+
+
+---
+
+## Friendship Network & Influence Analysis Extension
+
+The project has been extended with the newly collected friendship survey dataset (`data/raw/friendship_survey_responses.csv`, `n = 26` responses) while preserving the original similarity-network pipeline (`data/raw/survey_responses_anonymized.csv`).
+
+- **Pipeline:** `src/analyze_friendship_network.py` builds a directed friendship nomination graph, detects reciprocal friendships and communities, computes degree/betweenness/closeness centrality, generates `outputs/graphs/friendship_network.png`, and exports `data/processed/friendship_nodes.csv`, `data/processed/friendship_edges.csv`, `data/processed/friendship_individual_influence.csv`, and `outputs/reports/friendship_analysis_summary.json`.
+- **API:** `GET /api/analytics/friendship` in `api/routers/analytics.py`.
+- **Frontend:** `Friendship Network` page (`/friendship`) in `frontend/src/pages/FriendshipAnalysis.tsx` with interactive network graph, individual influence table, influence vs. academic performance comparison, and positive/negative influence limitation note.
+- **Limitations:** The recreated survey does not include a direct positive/negative influence valence question, so responses are not artificially classified as positive or negative. Academic performance comparisons are descriptive associations (`n = 26`) and do not establish causation.
+
+### Running the Friendship Extension
+
+```bash
+python src/analyze_friendship_network.py
+uvicorn main:app --reload --port 8000
+cd frontend && npm run dev
+```
