@@ -200,23 +200,28 @@ def run_friendship_analysis(
     tot_deg = dict(G.degree())
     betw = nx.betweenness_centrality(G) if G.number_of_nodes() > 0 else {}
     close = nx.closeness_centrality(G_undir) if G_undir.number_of_nodes() > 0 else {}
+    harmonic = nx.harmonic_centrality(G_undir) if G_undir.number_of_nodes() > 0 else {}
 
     # Connected components
     wcc_map: dict[str, int] = {}
     for cid, comp in enumerate(nx.weakly_connected_components(G)):
         for n in comp:
             wcc_map[n] = cid
+    scc_count = nx.number_strongly_connected_components(G) if G.number_of_nodes() > 0 else 0
 
     # Community detection on undirected projection
     comm_map: dict[str, int] = {}
+    comm_sizes: dict[int, int] = {}
     if G_undir.number_of_edges() > 0:
         communities = list(nx.community.greedy_modularity_communities(G_undir))
         for cid, comm in enumerate(communities):
+            comm_sizes[cid] = len(comm)
             for n in comm:
                 comm_map[n] = cid
     else:
         for idx_n, n in enumerate(G.nodes()):
             comm_map[n] = idx_n
+            comm_sizes[idx_n] = 1
 
     # Build node list
     nodes_out: list[dict[str, Any]] = []
@@ -250,8 +255,10 @@ def run_friendship_analysis(
             "total_degree": tot_deg.get(n, 0),
             "betweenness_centrality": round(betw.get(n, 0.0), 4),
             "closeness_centrality": round(close.get(n, 0.0), 4),
+            "harmonic_centrality": round(harmonic.get(n, 0.0), 4),
             "component_id": wcc_map.get(n, -1),
             "community_id": comm_map.get(n, -1),
+            "community_size": comm_sizes.get(comm_map.get(n, -1), 1),
             "role": role,
         })
 
@@ -331,8 +338,18 @@ def run_friendship_analysis(
             "external_nominated_nodes": int(sum(1 for n in nodes_out if not n["is_respondent"])),
             "directed_edges": int(G.number_of_edges()),
             "reciprocal_pairs": int(len(reciprocal_pairs)),
+            "reciprocity": round(float(nx.reciprocity(G)), 4) if G.number_of_edges() > 0 else 0.0,
             "weakly_connected_components": int(nx.number_weakly_connected_components(G)),
+            "strongly_connected_components": int(scc_count),
             "communities_detected": int(len(set(comm_map.values()))),
+            "non_singleton_communities": int(sum(1 for s in comm_sizes.values() if s > 1)),
+            "community_sizes": [
+                {"community_id": cid, "size": sz}
+                for cid, sz in sorted(comm_sizes.items(), key=lambda x: -x[1])
+            ],
+            "average_in_degree": round(sum(in_deg.values()) / max(G.number_of_nodes(), 1), 3),
+            "average_out_degree": round(sum(out_deg.values()) / max(G.number_of_nodes(), 1), 3),
+            "average_clustering": round(float(nx.average_clustering(G_undir)), 4) if G_undir.number_of_nodes() > 0 else 0.0,
             "density": round(float(nx.density(G)), 4) if G.number_of_nodes() > 1 else 0.0,
         },
         "influence_distribution": inf_dist_list,

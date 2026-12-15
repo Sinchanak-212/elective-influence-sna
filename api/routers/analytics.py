@@ -1472,3 +1472,29 @@ async def get_friendship_analytics():
         return run_friendship_analysis()
     with open(summary_path, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/advanced-sna
+# ---------------------------------------------------------------------------
+
+@router.get("/advanced-sna")
+async def get_advanced_sna():
+    """Return the 6-module Advanced Social Network Analysis results."""
+    import json
+    from pathlib import Path
+    from src.analyze_friendship_network import REPORTS_DIR
+    from src.analyze_advanced_sna import run_advanced_sna
+
+    summary_path = Path(REPORTS_DIR) / "advanced_sna_summary.json"
+    if not summary_path.exists():
+        return run_advanced_sna()
+    with open(summary_path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+@router.get("/advanced-sna/path")
+async def get_advanced_sna_path(source: str, target: str):
+    """Compute directed and undirected shortest path between two students."""
+    from src.analyze_advanced_sna import find_shortest_path
+    return find_shortest_path(source=source, target=target)

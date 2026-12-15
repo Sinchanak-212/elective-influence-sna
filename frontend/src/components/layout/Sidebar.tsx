@@ -35,6 +35,7 @@ const sections = [
       { to: '/peer-discussion', icon: MessageSquare, label: 'Peer Discussion' },
       { to: '/academic', icon: GraduationCap, label: 'Academic Insights' },
       { to: '/friendship', icon: Users, label: 'Friendship Network' },
+      { to: '/advanced-sna', icon: Network, label: 'Advanced SNA' },
     ],
   },
   {

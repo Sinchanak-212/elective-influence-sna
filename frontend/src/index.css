@@ -36,3 +36,46 @@ body {
   border-radius: 8px !important;
   color: #e2e8f0 !important;
 }
+
+
+/* Light Mode Theme Overrides (preserves dark mode as default) */
+html.light body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+html.light .bg-\[\#0d1117\],
+html.light .bg-\[\#0f1117\] {
+  background-color: #f8fafc !important;
+}
+
+html.light .bg-\[\#161b27\],
+html.light .bg-\[\#1c2333\],
+html.light .bg-\[\#1e2433\] {
+  background-color: #ffffff !important;
+}
+
+html.light .border-\[\#2d3748\],
+html.light .border-\[\#1e2433\] {
+  border-color: #e2e8f0 !important;
+}
+
+html.light .text-\[\#e2e8f0\],
+html.light .text-\[\#cbd5e1\],
+html.light .text-white {
+  color: #0f172a !important;
+}
+
+html.light .text-\[\#94a3b8\],
+html.light .text-\[\#8892a4\] {
+  color: #475569 !important;
+}
+
+html.light .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
