@@ -1498,3 +1498,49 @@ async def get_advanced_sna_path(source: str, target: str):
     """Compute directed and undirected shortest path between two students."""
     from src.analyze_advanced_sna import find_shortest_path
     return find_shortest_path(source=source, target=target)
+
+
+@router.get("/advanced-sna/k-core")
+async def get_advanced_sna_k_core(
+    k: Optional[int] = Query(default=None, ge=0, description="Optional k-core level to highlight."),
+):
+    """Compute k-core decomposition on the undirected friendship projection."""
+    from src.analyze_advanced_sna_ext import compute_k_core
+    return compute_k_core(k=k)
+
+
+@router.get("/advanced-sna/link-prediction")
+async def get_advanced_sna_link_prediction(
+    algorithm: Literal[
+        "common_neighbors", "jaccard", "adamic_adar", "preferential_attachment"
+    ] = Query(default="common_neighbors"),
+    top_n: int = Query(default=15, ge=1, le=100),
+):
+    """Compute structural link prediction scores on unconnected node pairs."""
+    from src.analyze_advanced_sna_ext import compute_link_prediction
+    return compute_link_prediction(algorithm=algorithm, top_n=top_n)
+
+
+@router.get("/advanced-sna/motifs")
+async def get_advanced_sna_motifs():
+    """Compute directed triad census and dyad census on the friendship network."""
+    from src.analyze_advanced_sna_ext import compute_network_motifs
+    return compute_network_motifs()
+
+
+@router.get("/advanced-sna/structural-equivalence")
+async def get_advanced_sna_structural_equivalence(
+    n_clusters: int = Query(default=4, ge=2, le=20),
+):
+    """Compute structural equivalence clusters and similarity matrix."""
+    from src.analyze_advanced_sna_ext import compute_structural_equivalence
+    return compute_structural_equivalence(n_clusters=n_clusters)
+
+
+@router.get("/advanced-sna/robustness")
+async def get_advanced_sna_robustness(
+    seed: int = Query(default=42, ge=0),
+):
+    """Simulate random and adaptive targeted node/edge removal."""
+    from src.analyze_advanced_sna_ext import compute_network_robustness
+    return compute_network_robustness(seed=seed)

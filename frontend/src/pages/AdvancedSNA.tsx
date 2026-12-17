@@ -14,6 +14,7 @@ import { PageHeader } from '../components/layout/PageHeader'
 import { Card, CardHeader, CardTitle } from '../components/ui/Card'
 import { Badge } from '../components/ui/Badge'
 import { SimpleCyGraph } from '../components/network/SimpleCyGraph'
+import { AdvancedSNAExtensions } from '../components/network/AdvancedSNAExtensions'
 
 interface AdvNode {
   id: string
@@ -842,6 +843,8 @@ export function AdvancedSNA() {
           </Card>
         </div>
       )}
+
+      <AdvancedSNAExtensions />
     </div>
   )
 }
