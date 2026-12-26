@@ -14,6 +14,8 @@ import { catalogueValue } from '../lib/electivePresentation'
 
 const BRANCHES = ['CSE', 'ECE', 'ME', 'EE', 'IT', 'CE', 'Other']
 const YEARS = ['1', '2', '3', '4']
+const LEARNING_PREFERENCES = ['Hands-on / Practical', 'Theoretical / Conceptual', 'Balanced']
+const DIFFICULTY_PREFERENCES = ['Beginner-friendly', 'Intermediate', 'Advanced']
 
 export function ElectiveFinder() {
   const catalogue = useApi(() => api.electives.list())
@@ -24,6 +26,8 @@ export function ElectiveFinder() {
   const [preferredAreas, setPreferredAreas] = useState<string[]>([])
   const [preferredTopics, setPreferredTopics] = useState<string[]>([])
   const [preferredSkills, setPreferredSkills] = useState<string[]>([])
+  const [learningPreference, setLearningPreference] = useState('')
+  const [difficultyPreference, setDifficultyPreference] = useState('')
   const [topicInput, setTopicInput] = useState('')
   const [skillInput, setSkillInput] = useState('')
   const [completed, setCompleted] = useState<string[]>([])
@@ -107,6 +111,8 @@ export function ElectiveFinder() {
         preferred_subject_areas: preferredAreas,
         preferred_topics: preferredTopics,
         preferred_skills: preferredSkills,
+        learning_preference: learningPreference || undefined,
+        difficulty_preference: difficultyPreference || undefined,
         completed_electives: completed,
         max_results: 8,
       })
@@ -210,6 +216,22 @@ export function ElectiveFinder() {
           <TagEntry title="Preferred topics" value={topicInput} values={preferredTopics} onChange={setTopicInput} onAdd={() => addTags(topicInput, setPreferredTopics, () => setTopicInput(''))} onRemove={tag => setPreferredTopics(current => current.filter(item => item !== tag))} />
           <TagEntry title="Preferred skills" value={skillInput} values={preferredSkills} onChange={setSkillInput} onAdd={() => addTags(skillInput, setPreferredSkills, () => setSkillInput(''))} onRemove={tag => setPreferredSkills(current => current.filter(item => item !== tag))} />
         </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="finder-learning" className="mb-1 block text-xs text-[#8892a4]">Learning preference</label>
+            <select id="finder-learning" value={learningPreference} onChange={event => setLearningPreference(event.target.value)} className="w-full rounded-lg border border-[#2d3748] bg-[#0d1117] px-3 py-2 text-sm text-[#e2e8f0] outline-none focus:border-[#8b5cf6]">
+              <option value="">Any style</option>
+              {LEARNING_PREFERENCES.map(value => <option key={value} value={value}>{value}</option>)}
+            </select>
+          </div>
+          <div>
+            <label htmlFor="finder-difficulty" className="mb-1 block text-xs text-[#8892a4]">Difficulty preference</label>
+            <select id="finder-difficulty" value={difficultyPreference} onChange={event => setDifficultyPreference(event.target.value)} className="w-full rounded-lg border border-[#2d3748] bg-[#0d1117] px-3 py-2 text-sm text-[#e2e8f0] outline-none focus:border-[#8b5cf6]">
+              <option value="">Any difficulty</option>
+              {DIFFICULTY_PREFERENCES.map(value => <option key={value} value={value}>{value}</option>)}
+            </select>
+          </div>
+        </div>
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-[#8892a4]">Topics and skills only match when catalogue records contain them. Branch and year are context only in the current matcher.</p>
           <Button onClick={search} disabled={loading || !canSearch}><Search className="h-4 w-4" />{loading ? 'Searching…' : 'Find Electives'}</Button>
@@ -231,7 +253,21 @@ export function ElectiveFinder() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2"><Link to={`/electives/${item.elective_id}`} className="font-semibold text-[#e2e8f0] hover:text-cyan-300">{item.elective_name}<ExternalLink className="ml-1 inline h-3 w-3" /></Link>{item.code && <Badge variant="indigo" size="xs">{item.code}</Badge>}{!item.data_verified && <Badge variant="amber" size="xs">Provisional catalogue data</Badge>}<Badge variant="purple" size="xs">Tag score {item.score}</Badge></div>
                   <p className="mt-2 text-xs text-[#aab4c5]">{catalogueValue(item.description, item.data_verified)}</p>
-                  <ul className="mt-2 space-y-1">{item.match_reasons.map((reason, index) => <li key={`${item.elective_id}-reason-${index}`} className="flex items-start gap-1.5 text-xs text-[#aab4c5]"><span className="text-[#22d3ee]">✓</span>{reason}</li>)}</ul>
+                  <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                    <div className="rounded-lg border border-[#2d3748]/70 bg-[#0d1117]/60 p-2.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-[#22d3ee]">Why it's recommended</p>
+                      <ul className="mt-1.5 space-y-1">{item.match_reasons.map((reason, index) => <li key={`${item.elective_id}-reason-${index}`} className="flex items-start gap-1.5 text-xs text-[#cbd5e1]"><span className="text-[#22d3ee]">✓</span>{reason}</li>)}</ul>
+                    </div>
+                    <div className="rounded-lg border border-[#2d3748]/70 bg-[#0d1117]/60 p-2.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-emerald-300">Strengths &amp; potential challenges</p>
+                      {item.strengths && item.strengths.length > 0 && (
+                        <ul className="mt-1.5 space-y-1">{item.strengths.map((s, idx) => <li key={`${item.elective_id}-str-${idx}`} className="flex items-start gap-1.5 text-xs text-emerald-200/90"><span>+</span>{s}</li>)}</ul>
+                      )}
+                      {item.challenges && item.challenges.length > 0 && (
+                        <ul className="mt-1.5 space-y-1">{item.challenges.map((c, idx) => <li key={`${item.elective_id}-chl-${idx}`} className="flex items-start gap-1.5 text-xs text-amber-200/90"><span>!</span>{c}</li>)}</ul>
+                      )}
+                    </div>
+                  </div>
                   {item.warnings.map((warning, index) => <p key={`${item.elective_id}-warning-${index}`} className="mt-2 flex items-start gap-1.5 text-xs text-amber-300"><AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />{warning}</p>)}
                   <div className="mt-2 grid gap-1 text-xs text-[#8892a4] sm:grid-cols-3"><p><strong className="text-[#aab4c5]">Topics:</strong> {catalogueValue(item.topics, item.data_verified)}</p><p><strong className="text-[#aab4c5]">Skills:</strong> {catalogueValue(item.skills_gained, item.data_verified)}</p><p><strong className="text-[#aab4c5]">Prerequisites:</strong> {catalogueValue(item.prerequisites, item.data_verified)}</p></div>
                   <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant={saved ? 'secondary' : 'primary'} disabled={saved || savingId === item.elective_id} onClick={() => saveToShortlist(item.elective_id)}>{saved ? <><Check className="h-3.5 w-3.5" />Saved to planner</> : <><BookmarkPlus className="h-3.5 w-3.5" />{savingId === item.elective_id ? 'Saving…' : 'Add to shortlist'}</>}</Button><Link to={`/materials?electiveId=${encodeURIComponent(item.elective_id)}`} className="inline-flex items-center rounded-lg px-2 text-xs text-cyan-300 hover:text-white">Learning materials</Link><Link to={`/electives/${item.elective_id}`} className="inline-flex items-center rounded-lg px-2 text-xs text-cyan-300 hover:text-white">View details</Link></div>

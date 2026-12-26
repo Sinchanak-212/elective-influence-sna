@@ -48,6 +48,59 @@ async function request<T>(
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
+export interface PeerInfluenceGroupStats {
+  group: 'Influenced' | 'Not Influenced'
+  count: number
+  valid_score_count: number
+  missing_score_count: number
+  mean_score: number | null
+  median_score: number | null
+  std_score: number | null
+  min_score: number | null
+  max_score: number | null
+  valid_grade_count: number
+  missing_grade_count: number
+}
+
+export interface PeerInfluenceGradeDistItem {
+  grade: string
+  influenced_count: number
+  not_influenced_count: number
+  influenced_pct: number
+  not_influenced_pct: number
+}
+
+export interface PeerInfluencePatternItem {
+  pattern: string
+  total_count: number
+  influenced_count: number
+  not_influenced_count: number
+}
+
+export interface PeerInfluencePerformanceResponse {
+  filters: {
+    branch: string
+    year: string
+    available_branches: string[]
+    available_years: string[]
+  }
+  data_quality: {
+    total_respondents: number
+    compared_respondents: number
+    excluded_not_sure_count: number
+    excluded_unanswered_count: number
+    missing_score_total: number
+    missing_grade_total: number
+  }
+  group_stats: PeerInfluenceGroupStats[]
+  grade_distribution: PeerInfluenceGradeDistItem[]
+  influence_patterns: PeerInfluencePatternItem[]
+  interpretation: {
+    summary: string
+    limitations: string[]
+  }
+}
+
 export interface HealthResponse {
   status: string
   version: string
@@ -441,6 +494,7 @@ export interface Elective {
   skills_gained: string[]
   suitable_interests: string[]
   career_areas: string[]
+  indicative_difficulty_note?: string | null
   materials: unknown[]
   data_verified: boolean
 }
@@ -495,6 +549,58 @@ export interface PlannerProfile {
   choice_categories?: Record<string, 'first_preference' | 'preferred' | 'backup'>
 }
 
+export type RoadmapTopicStatus = 'not_started' | 'in_progress' | 'completed'
+
+export interface RoadmapResourceRef {
+  id: string
+  title: string
+  provider: string
+  url: string
+  resource_type: string
+  cost_label: string
+  source_kind: string
+}
+
+export interface RoadmapTopic {
+  id: string
+  title: string
+  explanation: string
+  objectives: string[]
+  estimated_time: string | null
+  source: 'catalogue' | 'provisional_catalogue' | 'supplementary'
+  resources: RoadmapResourceRef[]
+  status: RoadmapTopicStatus
+}
+
+export interface RoadmapStage {
+  stage_number: number
+  key: string
+  title: string
+  description: string
+  topics: RoadmapTopic[]
+}
+
+export interface ElectiveRoadmap {
+  elective_id: string
+  elective_name: string
+  data_verified: boolean
+  subject_category: string | null
+  indicative_difficulty_note: string | null
+  readiness_summary: {
+    prerequisites: string[]
+    skills_to_strengthen: string[]
+    note: string
+  }
+  progress: {
+    total_topics: number
+    completed: number
+    in_progress: number
+    not_started: number
+    completion_percentage: number
+  }
+  stages: RoadmapStage[]
+}
+
 export interface RecommendationItem {
   elective_id: string
   elective_name: string
@@ -503,11 +609,14 @@ export interface RecommendationItem {
   score: number
   data_verified: boolean
   match_reasons: string[]
+  strengths?: string[]
+  challenges?: string[]
   warnings: string[]
   topics: string[]
   skills_gained: string[]
   career_areas: string[]
   difficulty_level: string | null
+  indicative_difficulty_note?: string | null
   expected_workload_hours_per_week: number | null
   prerequisites: string[]
   materials_available: boolean
@@ -529,6 +638,8 @@ export interface RecommendationRequest {
   preferred_subject_areas?: string[]
   preferred_topics?: string[]
   preferred_skills?: string[]
+  learning_preference?: string
+  difficulty_preference?: string
   completed_electives?: string[]
   max_results?: number
 }
@@ -752,6 +863,15 @@ export const api = {
     affiliationCaseCategory: () => request<AffiliationGraphResponse>('/analytics/affiliation/case-category'),
     affiliationCaseReason: () => request<AffiliationGraphResponse>('/analytics/affiliation/case-reason'),
     affiliationTripartite: () => request<AffiliationGraphResponse>('/analytics/affiliation/tripartite'),
+    peerInfluencePerformance: (branch?: string, year?: string) => {
+      const params = new URLSearchParams()
+      if (branch && branch !== 'All') params.set('branch', branch)
+      if (year && year !== 'All') params.set('year', year)
+      const qs = params.toString()
+      return request<PeerInfluencePerformanceResponse>(
+        `/analytics/peer-influence-performance${qs ? `?${qs}` : ''}`
+      )
+    },
   },
 
   electives: {
@@ -782,6 +902,23 @@ export const api = {
       request<{ token: string; shortlisted_electives: string[] }>(`/planner/profile/${token}/shortlist`, {
         method: 'PUT',
         body: JSON.stringify({ elective_ids }),
+      }),
+    updateChoiceCategory: (token: string, electiveId: string, category: 'first_preference' | 'preferred' | 'backup') =>
+      request<{ token: string; elective_id: string; category: string }>(`/planner/profile/${token}/shortlist/${encodeURIComponent(electiveId)}/category`, {
+        method: 'PUT',
+        body: JSON.stringify({ category }),
+      }),
+    updateComparison: (token: string, elective_ids: string[]) =>
+      request<{ token: string; saved_comparisons: string[][] }>(`/planner/profile/${token}/comparison`, {
+        method: 'POST',
+        body: JSON.stringify({ elective_ids }),
+      }),
+    getRoadmap: (token: string, electiveId: string) =>
+      request<ElectiveRoadmap>(`/planner/profile/${token}/roadmap/${encodeURIComponent(electiveId)}`),
+    updateRoadmapProgress: (token: string, electiveId: string, topicId: string, status: RoadmapTopicStatus) =>
+      request<ElectiveRoadmap>(`/planner/profile/${token}/roadmap/${encodeURIComponent(electiveId)}/progress`, {
+        method: 'PUT',
+        body: JSON.stringify({ topic_id: topicId, status }),
       }),
   },
 

@@ -51,6 +51,8 @@ class RecommendationRequest(BaseModel):
     preferred_subject_areas: List[str] = Field(default_factory=list)
     preferred_topics: List[str] = Field(default_factory=list)
     preferred_skills: List[str] = Field(default_factory=list)
+    learning_preference: Optional[str] = None
+    difficulty_preference: Optional[str] = None
     completed_electives: List[str] = Field(default_factory=list)
     max_results: int = Field(default=5, ge=1, le=20)
 
@@ -142,6 +144,36 @@ def _score_elective(elective: dict, req: RecommendationRequest) -> dict | None:
     if score == 0:
         return None
 
+    strengths: list[str] = []
+    challenges: list[str] = []
+
+    if skill_match:
+        strengths.append(f"Directly builds your target skill(s): {', '.join(sorted(skill_match))}.")
+    elif elective.get("skills_gained"):
+        strengths.append(f"Develops practical skills in {', '.join(elective['skills_gained'][:3])}.")
+
+    if elective.get("career_areas"):
+        strengths.append(f"Relevant to career paths in {', '.join(elective['career_areas'][:3])}.")
+
+    if req.learning_preference:
+        strengths.append(
+            f"Learning preference noted ({req.learning_preference}); review the syllabus topics and official course format."
+        )
+
+    if prereqs:
+        challenges.append(f"Requires familiarity with: {', '.join(prereqs)}.")
+    if elective.get("indicative_difficulty_note"):
+        challenges.append(elective["indicative_difficulty_note"])
+    if req.difficulty_preference:
+        if elective.get("difficulty_level") and elective.get("data_verified"):
+            reasons.append(
+                f"Official difficulty is {elective['difficulty_level']} (your preference: {req.difficulty_preference})."
+            )
+        else:
+            challenges.append(
+                f"You preferred '{req.difficulty_preference}' difficulty, but official institution difficulty is unverified."
+            )
+
     return {
         "elective_id": eid,
         "elective_name": elective["name"],
@@ -150,11 +182,14 @@ def _score_elective(elective: dict, req: RecommendationRequest) -> dict | None:
         "score": score,
         "data_verified": elective.get("data_verified", False),
         "match_reasons": reasons,
+        "strengths": strengths,
+        "challenges": challenges,
         "warnings": warnings,
         "topics": elective.get("topics", []),
         "skills_gained": elective.get("skills_gained", []),
         "career_areas": elective.get("career_areas", []),
         "difficulty_level": elective.get("difficulty_level"),
+        "indicative_difficulty_note": elective.get("indicative_difficulty_note"),
         "expected_workload_hours_per_week": elective.get("expected_workload_hours_per_week"),
         "prerequisites": prereqs,
         "materials_available": len(elective.get("materials", [])) > 0,

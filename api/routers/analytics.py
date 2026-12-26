@@ -1544,3 +1544,172 @@ async def get_advanced_sna_robustness(
     """Simulate random and adaptive targeted node/edge removal."""
     from src.analyze_advanced_sna_ext import compute_network_robustness
     return compute_network_robustness(seed=seed)
+
+
+# ---------------------------------------------------------------------------
+# GET /api/analytics/peer-influence-performance
+# ---------------------------------------------------------------------------
+
+@router.get("/peer-influence-performance")
+async def get_peer_influence_performance(
+    branch: Optional[str] = Query(default=None),
+    year: Optional[str] = Query(default=None),
+):
+    """
+    Peer Influence and Academic Performance Analysis from the actual
+    friendship survey dataset (data/processed/friendship_individual_influence.csv).
+    Compares Influenced vs Not Influenced students without fabricating data
+    or treating missing values as zero.
+    """
+    from pathlib import Path
+    import pandas as pd
+
+    csv_path = Path("data/processed/friendship_individual_influence.csv")
+    if not csv_path.exists():
+        raise HTTPException(
+            status_code=404,
+            detail={
+                "error": "dataset_not_found",
+                "message": "friendship_individual_influence.csv not found.",
+            },
+        )
+
+    df_all = pd.read_csv(csv_path)
+    available_branches = sorted(df_all["branch"].dropna().astype(str).unique().tolist())
+    available_years = sorted(df_all["year"].dropna().astype(str).unique().tolist())
+
+    df = df_all.copy()
+    if branch and branch != "All":
+        df = df[df["branch"].astype(str) == branch]
+    if year and year != "All":
+        df = df[df["year"].astype(str) == year]
+
+    total_respondents = int(len(df))
+
+    # Clean numeric scores and valid grades without treating missing as 0
+    df["score_num"] = pd.to_numeric(df["score_midpoint"], errors="coerce")
+    invalid_grades = {"- Prefer not to say", "Prefer not to say", "nan", "None", ""}
+    df["grade_clean"] = df["academic_outcome"].astype(str).str.strip()
+    df.loc[df["academic_outcome"].isna() | df["grade_clean"].isin(invalid_grades), "grade_clean"] = None
+
+    influenced_df = df[df["influence_group"] == "Influenced"]
+    not_influenced_df = df[df["influence_group"] == "Not Influenced"]
+    not_sure_df = df[df["influence_group"] == "Not Sure"]
+    unanswered_df = df[~df["influence_group"].isin(["Influenced", "Not Influenced", "Not Sure"])]
+
+    def _group_stats(sub: pd.DataFrame, label: str) -> dict:
+        n_total = int(len(sub))
+        valid_scores = sub["score_num"].dropna()
+        n_scores = int(len(valid_scores))
+        n_missing_scores = n_total - n_scores
+        valid_grades = sub["grade_clean"].dropna()
+        n_grades = int(len(valid_grades))
+        n_missing_grades = n_total - n_grades
+
+        return {
+            "group": label,
+            "count": n_total,
+            "valid_score_count": n_scores,
+            "missing_score_count": n_missing_scores,
+            "mean_score": round(float(valid_scores.mean()), 2) if n_scores > 0 else None,
+            "median_score": round(float(valid_scores.median()), 2) if n_scores > 0 else None,
+            "std_score": round(float(valid_scores.std(ddof=1)), 2) if n_scores > 1 else None,
+            "min_score": round(float(valid_scores.min()), 2) if n_scores > 0 else None,
+            "max_score": round(float(valid_scores.max()), 2) if n_scores > 0 else None,
+            "valid_grade_count": n_grades,
+            "missing_grade_count": n_missing_grades,
+        }
+
+    group_stats = [
+        _group_stats(influenced_df, "Influenced"),
+        _group_stats(not_influenced_df, "Not Influenced"),
+    ]
+
+    # Grade distribution comparison across Influenced and Not Influenced
+    grade_order = [
+        "S — Outstanding",
+        "A — Excellent",
+        "B — Very Good",
+        "C — Good",
+        "D — Average / Above Average*",
+    ]
+    observed_grades = set(
+        pd.concat([influenced_df["grade_clean"], not_influenced_df["grade_clean"]])
+        .dropna()
+        .unique()
+        .tolist()
+    )
+    ordered_grades = [g for g in grade_order if g in observed_grades] + sorted(
+        [g for g in observed_grades if g not in grade_order]
+    )
+
+    inf_grade_counts = influenced_df["grade_clean"].value_counts().to_dict()
+    not_inf_grade_counts = not_influenced_df["grade_clean"].value_counts().to_dict()
+    inf_valid_n = int(influenced_df["grade_clean"].dropna().shape[0])
+    not_inf_valid_n = int(not_influenced_df["grade_clean"].dropna().shape[0])
+
+    grade_distribution = []
+    for g in ordered_grades:
+        ic = int(inf_grade_counts.get(g, 0))
+        nic = int(not_inf_grade_counts.get(g, 0))
+        grade_distribution.append({
+            "grade": g,
+            "influenced_count": ic,
+            "not_influenced_count": nic,
+            "influenced_pct": round((ic / inf_valid_n) * 100, 1) if inf_valid_n > 0 else 0.0,
+            "not_influenced_pct": round((nic / not_inf_valid_n) * 100, 1) if not_inf_valid_n > 0 else 0.0,
+        })
+
+    # Reported influence patterns (using only actual recorded categories in influence_way)
+    two_group_df = df[df["influence_group"].isin(["Influenced", "Not Influenced"])]
+    way_counts_all = (
+        two_group_df["influence_way"]
+        .dropna()
+        .astype(str)
+        .str.strip()
+    )
+    way_counts_all = way_counts_all[way_counts_all != ""]
+    unique_ways = way_counts_all.value_counts().index.tolist()
+
+    influence_patterns = []
+    for way in unique_ways:
+        inf_c = int((influenced_df["influence_way"].astype(str).str.strip() == way).sum())
+        not_inf_c = int((not_influenced_df["influence_way"].astype(str).str.strip() == way).sum())
+        influence_patterns.append({
+            "pattern": way,
+            "total_count": inf_c + not_inf_c,
+            "influenced_count": inf_c,
+            "not_influenced_count": not_inf_c,
+        })
+
+    return {
+        "filters": {
+            "branch": branch or "All",
+            "year": year or "All",
+            "available_branches": available_branches,
+            "available_years": available_years,
+        },
+        "data_quality": {
+            "total_respondents": total_respondents,
+            "compared_respondents": int(len(influenced_df) + len(not_influenced_df)),
+            "excluded_not_sure_count": int(len(not_sure_df)),
+            "excluded_unanswered_count": int(len(unanswered_df)),
+            "missing_score_total": int(df["score_num"].isna().sum()),
+            "missing_grade_total": int(df["grade_clean"].isna().sum()),
+        },
+        "group_stats": group_stats,
+        "grade_distribution": grade_distribution,
+        "influence_patterns": influence_patterns,
+        "interpretation": {
+            "summary": (
+                "This analysis compares observed academic scores (score_midpoint) and "
+                "self-reported grades between students who reported being influenced by "
+                "friends and those who reported not being influenced."
+            ),
+            "limitations": [
+                "Association vs. Causation: Any observed difference in mean scores or grade distributions reflects an observational association in this sample, not a causal effect of peer influence.",
+                "Sample Size: The friendship survey dataset is small (n=26 total respondents; 'Not Sure' responses are excluded from the two-group comparison).",
+                "Self-Reported Data: Both peer influence status and academic outcomes/score ranges are self-reported, and missing/undeclared scores are excluded rather than imputed as zero.",
+            ],
+        },
+    }

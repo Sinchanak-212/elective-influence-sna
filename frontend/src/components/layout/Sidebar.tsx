@@ -10,6 +10,8 @@ import {
   BookOpen,
   Search,
   FileText,
+  GitCompare,
+  Bookmark,
   Info,
   ChevronLeft,
   ChevronRight,
@@ -44,6 +46,8 @@ const sections = [
     items: [
       { to: '/electives', icon: BookOpen, label: 'Explore Electives' },
       { to: '/finder', icon: Search, label: 'Elective Finder' },
+      { to: '/compare', icon: GitCompare, label: 'Compare Electives' },
+      { to: '/planner', icon: Bookmark, label: 'My Planner' },
       { to: '/materials', icon: FileText, label: 'Learning Materials' },
     ],
   },

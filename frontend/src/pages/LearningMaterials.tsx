@@ -59,7 +59,17 @@ export function LearningMaterials() {
     </div>
     {selected && elective && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#2d3748] bg-[#1c2333] p-3 text-sm"><span className="text-[#cbd5e1]">Showing resources for <strong>{elective.name}</strong></span><Link to={`/electives/${elective.id}`} className="text-cyan-300 hover:text-white">View elective details</Link></div>}
     {bookmarks.length > 0 && <p className="mb-3 text-xs text-[#8892a4]">{bookmarks.length} saved in this browser. Bookmarks are local to this browser and are not part of the planner profile.</p>}
-    {resources.length === 0 ? <EmptyState message={selected ? 'No resources match these filters for this elective.' : 'No resources match these filters.'} /> : <div className="grid gap-3 lg:grid-cols-2">{resources.map(resource => <ResourceCard key={resource.id} resource={resource} saved={bookmarks.includes(resource.id)} onToggle={() => toggleBookmark(resource.id)} />)}</div>}
+    {resources.length === 0 ? <EmptyState message={selected ? 'No resources match these filters for this elective.' : 'No resources match these filters.'} /> : selected ? <div className="grid gap-3 lg:grid-cols-2">{resources.map(resource => <ResourceCard key={resource.id} resource={resource} saved={bookmarks.includes(resource.id)} onToggle={() => toggleBookmark(resource.id)} />)}</div> : <div className="space-y-6">{catalogue!.electives.map(item => {
+      const group = resources.filter(r => r.elective_ids.includes(item.id))
+      if (group.length === 0) return null
+      return <section key={item.id}>
+        <div className="mb-2.5 flex items-center justify-between border-b border-[#2d3748] pb-1.5">
+          <h2 className="text-sm font-semibold text-[#e2e8f0]">{item.name}</h2>
+          <Link to={`/electives/${item.id}`} className="text-xs text-cyan-300 hover:text-white">Elective details</Link>
+        </div>
+        <div className="grid gap-3 lg:grid-cols-2">{group.map(resource => <ResourceCard key={`${item.id}-${resource.id}`} resource={resource} saved={bookmarks.includes(resource.id)} onToggle={() => toggleBookmark(resource.id)} />)}</div>
+      </section>
+    })}</div>}
     {!selected && <p className="mt-4 text-xs text-[#8892a4]">A learning path is not shown yet: each placeholder elective currently has one curated external resource, which is not enough to assert a beginner-to-advanced sequence.</p>}
   </div>
 }

@@ -43,6 +43,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PROFILES_PATH = Path(os.environ.get("EIA_PLANNER_PROFILES_PATH", ROOT / "data" / "planner" / "profiles.json"))
 PROFILES_PATH.parent.mkdir(parents=True, exist_ok=True)
 
+CATALOGUE_PATH = ROOT / "data" / "catalogue" / "electives.json"
+RESOURCES_PATH = ROOT / "data" / "catalogue" / "learning_resources.json"
+
 router = APIRouter(prefix="/api/planner", tags=["planner"])
 
 # ---------------------------------------------------------------------------
@@ -91,6 +94,18 @@ class ShortlistChoiceCategoryUpdate(BaseModel):
     def validate_category(cls, value: str) -> str:
         if value not in {"first_preference", "preferred", "backup"}:
             raise ValueError("category must be first_preference, preferred, or backup")
+        return value
+
+
+class RoadmapProgressUpdate(BaseModel):
+    topic_id: str = Field(min_length=1, max_length=120)
+    status: str
+
+    @field_validator("status")
+    @classmethod
+    def validate_status(cls, value: str) -> str:
+        if value not in {"not_started", "in_progress", "completed"}:
+            raise ValueError("status must be not_started, in_progress, or completed")
         return value
 
 
@@ -169,6 +184,7 @@ async def create_profile(body: ProfileCreate):
         "shortlisted_electives": [],
         "choice_categories": {},
         "saved_comparisons": [],
+        "roadmap_progress": {},
     }
     profiles[body.token] = profile
     _save_profiles(profiles)
@@ -307,3 +323,272 @@ async def delete_comparison(token: str, comparison_index: int):
     removed = comparisons.pop(comparison_index)
     _save_profiles(profiles)
     return {"token": token, "removed_comparison": removed, "saved_comparisons": comparisons}
+
+
+# ---------------------------------------------------------------------------
+# Personalised Elective Learning Roadmap
+# ---------------------------------------------------------------------------
+
+def _load_elective(elective_id: str) -> dict[str, Any]:
+    if not CATALOGUE_PATH.exists():
+        raise HTTPException(status_code=404, detail={"error": "elective_not_found"})
+    with CATALOGUE_PATH.open(encoding="utf-8") as fh:
+        electives = json.load(fh).get("electives", [])
+    match = next((e for e in electives if e["id"] == elective_id), None)
+    if match is None:
+        raise HTTPException(status_code=404, detail={"error": "elective_not_found", "elective_id": elective_id})
+    return match
+
+
+def _load_elective_resources(elective_id: str) -> list[dict[str, Any]]:
+    if not RESOURCES_PATH.exists():
+        return []
+    with RESOURCES_PATH.open(encoding="utf-8") as fh:
+        resources = json.load(fh).get("resources", [])
+    return [r for r in resources if elective_id in r.get("elective_ids", [])]
+
+
+def _build_roadmap(elective: dict[str, Any], resources: list[dict[str, Any]], saved_progress: dict[str, str]) -> dict[str, Any]:
+    eid = elective["id"]
+    prereqs = elective.get("prerequisites", [])
+    topics = elective.get("topics", [])
+    skills = elective.get("skills_gained", [])
+    career_areas = elective.get("career_areas", [])
+    data_verified = bool(elective.get("data_verified", False))
+
+    resource_refs = [
+        {
+            "id": r["id"],
+            "title": r["title"],
+            "provider": r["provider"],
+            "url": r["url"],
+            "resource_type": r["resource_type"],
+            "cost_label": r["cost_label"],
+            "source_kind": "curated_external",
+        }
+        for r in resources
+    ]
+
+    def make_topic(
+        topic_id: str,
+        title: str,
+        explanation: str,
+        objectives: list[str],
+        source: str,
+        estimated_time: str | None = None,
+        attached_resources: list[dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        return {
+            "id": topic_id,
+            "title": title,
+            "explanation": explanation,
+            "objectives": objectives,
+            "estimated_time": estimated_time,
+            "source": source,
+            "resources": attached_resources or [],
+            "status": saved_progress.get(topic_id, "not_started"),
+        }
+
+    # Split syllabus topics across Foundational (first 2), Core (middle), Advanced (last 2)
+    foundational_topics = topics[:2]
+    remaining = topics[2:]
+    if len(remaining) > 2:
+        core_topics = remaining[:-2]
+        advanced_topics = remaining[-2:]
+    else:
+        core_topics = remaining
+        advanced_topics = []
+
+    stages: list[dict[str, Any]] = []
+
+    # Stage 1: Prerequisites
+    prereq_items = [
+        make_topic(
+            f"{eid}-pre-{idx}",
+            p,
+            "Prerequisite knowledge listed for this elective. Review before starting core syllabus topics.",
+            [f"Confirm comfort with {p.lower()}"],
+            source="catalogue" if data_verified else "provisional_catalogue",
+            attached_resources=resource_refs[:1],
+        )
+        for idx, p in enumerate(prereqs, start=1)
+    ]
+    if not prereq_items:
+        prereq_items.append(
+            make_topic(
+                f"{eid}-pre-1",
+                "General programming & analytical readiness",
+                "No specific prerequisites are listed in the catalogue; confirm departmental requirements.",
+                ["Review foundational programming and problem-solving skills"],
+                source="supplementary",
+                attached_resources=resource_refs[:1],
+            )
+        )
+    stages.append({
+        "stage_number": 1,
+        "key": "prerequisites",
+        "title": "Prerequisites",
+        "description": "Foundational background to review before diving into the elective.",
+        "topics": prereq_items,
+    })
+
+    # Stage 2: Foundational concepts
+    found_items = [
+        make_topic(
+            f"{eid}-found-{idx}",
+            t,
+            "Introductory syllabus topic establishing the core vocabulary and mental models.",
+            [f"Understand the core principles of {t.lower()}"],
+            source="catalogue" if data_verified else "provisional_catalogue",
+            attached_resources=resource_refs,
+        )
+        for idx, t in enumerate(foundational_topics, start=1)
+    ]
+    stages.append({
+        "stage_number": 2,
+        "key": "foundational",
+        "title": "Foundational Concepts",
+        "description": "Initial syllabus topics that build your base.",
+        "topics": found_items,
+    })
+
+    # Stage 3: Core topics
+    core_items = [
+        make_topic(
+            f"{eid}-core-{idx}",
+            t,
+            "Core syllabus topic central to mastering this elective.",
+            [f"Explain and apply {t.lower()} to standard problems"],
+            source="catalogue" if data_verified else "provisional_catalogue",
+            attached_resources=resource_refs,
+        )
+        for idx, t in enumerate(core_topics, start=1)
+    ]
+    stages.append({
+        "stage_number": 3,
+        "key": "core",
+        "title": "Core Topics",
+        "description": "Main body of the elective syllabus.",
+        "topics": core_items,
+    })
+
+    # Stage 4: Advanced concepts
+    adv_items = [
+        make_topic(
+            f"{eid}-adv-{idx}",
+            t,
+            "Later-stage syllabus topic that synthesises earlier concepts.",
+            [f"Analyse trade-offs and edge cases in {t.lower()}"],
+            source="catalogue" if data_verified else "provisional_catalogue",
+            attached_resources=resource_refs,
+        )
+        for idx, t in enumerate(advanced_topics, start=1)
+    ]
+    stages.append({
+        "stage_number": 4,
+        "key": "advanced",
+        "title": "Advanced Concepts",
+        "description": "Deeper topics and synthesis.",
+        "topics": adv_items,
+    })
+
+    # Stage 5: Practical implementation
+    prac_items = [
+        make_topic(
+            f"{eid}-prac-{idx}",
+            s,
+            "Hands-on skill associated with this elective.",
+            [f"Practise {s.lower()} through guided exercises or lab tasks"],
+            source="supplementary",
+            attached_resources=resource_refs,
+        )
+        for idx, s in enumerate(skills, start=1)
+    ]
+    stages.append({
+        "stage_number": 5,
+        "key": "practical",
+        "title": "Practical Implementation",
+        "description": "Applied skills and tools to practise alongside theory.",
+        "topics": prac_items,
+    })
+
+    # Stage 6: Mini-project / application
+    project_title = f"Applied {elective['name']} Mini-Project"
+    project_concepts = topics[:3] if topics else [elective["name"]]
+    project_objectives = [
+        f"Apply {', '.join(project_concepts[:2])} in a small end-to-end prototype",
+        "Document design choices, assumptions, and results clearly",
+    ]
+    if career_areas:
+        project_objectives.append(f"Connect the outcome to a real-world use case in {career_areas[0].lower()}")
+    stages.append({
+        "stage_number": 6,
+        "key": "mini_project",
+        "title": "Mini-Project / Application",
+        "description": "Realistic undergraduate capstone to consolidate your learning.",
+        "topics": [
+            make_topic(
+                f"{eid}-proj-1",
+                project_title,
+                f"Build a scoped undergraduate project applying {elective['name']} concepts.",
+                project_objectives,
+                source="supplementary",
+                estimated_time="1–2 weeks (self-paced)",
+                attached_resources=resource_refs,
+            )
+        ],
+    })
+
+    all_topics = [t for s in stages for t in s["topics"]]
+    total = len(all_topics)
+    completed = sum(1 for t in all_topics if t["status"] == "completed")
+    in_progress = sum(1 for t in all_topics if t["status"] == "in_progress")
+    not_started = total - completed - in_progress
+    pct = round((completed / total) * 100) if total else 0
+
+    return {
+        "elective_id": eid,
+        "elective_name": elective["name"],
+        "data_verified": data_verified,
+        "subject_category": elective.get("subject_category"),
+        "indicative_difficulty_note": elective.get("indicative_difficulty_note"),
+        "readiness_summary": {
+            "prerequisites": prereqs,
+            "skills_to_strengthen": skills,
+            "note": "Readiness is self-assessed; review the prerequisites above before starting core topics.",
+        },
+        "progress": {
+            "total_topics": total,
+            "completed": completed,
+            "in_progress": in_progress,
+            "not_started": not_started,
+            "completion_percentage": pct,
+        },
+        "stages": stages,
+    }
+
+
+@router.get("/profile/{token}/roadmap/{elective_id}")
+async def get_elective_roadmap(token: str, elective_id: str):
+    """Return a 6-stage learning roadmap with persisted topic progress for one elective."""
+    profile = _get_or_404(token)
+    elective = _load_elective(elective_id)
+    resources = _load_elective_resources(elective_id)
+    saved_progress = profile.get("roadmap_progress", {}).get(elective_id, {})
+    return _build_roadmap(elective, resources, saved_progress)
+
+
+@router.put("/profile/{token}/roadmap/{elective_id}/progress")
+async def update_roadmap_progress(token: str, elective_id: str, body: RoadmapProgressUpdate):
+    """Persist topic completion status for a student's elective roadmap."""
+    profiles = _load_profiles()
+    profile = _get_or_404(token)
+    elective = _load_elective(elective_id)
+    resources = _load_elective_resources(elective_id)
+
+    roadmap_progress = profile.setdefault("roadmap_progress", {})
+    elective_progress = roadmap_progress.setdefault(elective_id, {})
+    elective_progress[body.topic_id] = body.status
+    _save_profiles(profiles)
+
+    return _build_roadmap(elective, resources, elective_progress)

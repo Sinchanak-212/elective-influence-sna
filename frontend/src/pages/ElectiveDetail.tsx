@@ -39,7 +39,7 @@ export function ElectiveDetail() {
           <dl className="space-y-2 text-sm">
             <div className="flex gap-2"><dt className="w-28 shrink-0 text-[#8892a4]">Subject category</dt><dd className="italic text-[#8892a4]">{catalogueValue(e.subject_category, e.data_verified)}</dd></div>
             {[
-              { label: 'Difficulty', value: e.difficulty_level },
+              { label: 'Difficulty', value: e.difficulty_level ?? e.indicative_difficulty_note },
               { label: 'Workload', value: e.expected_workload_hours_per_week ? `~${e.expected_workload_hours_per_week} hrs/week` : null },
               { label: 'Assessment', value: e.assessment_pattern },
             ].map(({ label, value }) => (
