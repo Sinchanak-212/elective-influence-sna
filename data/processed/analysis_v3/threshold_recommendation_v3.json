@@ -1,0 +1,1189 @@
+{
+  "recommended_threshold": 0.7,
+  "target_average_degree": 4.0,
+  "manual_primary_threshold": 0.5,
+  "is_fallback": false,
+  "selection_method": "target_average_degree",
+  "explanation": "Selected 0.70 from 10 distinct positive observed-score candidates to target an average degree of 4.0. The selected graph's average degree is 4.152 (density 0.064; 137 edges), an absolute difference of 0.152. Selection minimizes distance to the target; exact ties prefer the higher, sparser threshold. It does not force the graph to be connected or retain edges below the selected threshold. Stability, density balance, connected-pair fraction, community-pair cohesion, and modularity are reported as diagnostics, not used to select the threshold. This is an exploratory graph-sparsification heuristic, not a statistically validated optimum; edges represent profile similarity, not observed friendships or peer influence.",
+  "recommended_metrics": {
+    "threshold": 0.7,
+    "node_count": 66,
+    "edge_count": 137,
+    "density": 0.06386946386946386,
+    "density_balance_score": 0.3426174793805013,
+    "average_degree": 4.151515151515151,
+    "connected_component_count": 13,
+    "component_sizes": [
+      18,
+      14,
+      7,
+      6,
+      5,
+      3,
+      3,
+      2,
+      2,
+      2,
+      2,
+      1,
+      1
+    ],
+    "isolated_node_count": 2,
+    "connected_pair_fraction": 0.13986013986013987,
+    "community_pair_fraction": 0.08135198135198135,
+    "community_methods": [
+      {
+        "algorithm": "Louvain",
+        "community_count": 15,
+        "community_sizes": [
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          5,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "singleton_community_count": 2,
+        "community_pair_fraction": 0.08158508158508158,
+        "weighted_modularity": 0.7469537190082647
+      },
+      {
+        "algorithm": "Greedy modularity",
+        "community_count": 15,
+        "community_sizes": [
+          9,
+          9,
+          9,
+          7,
+          6,
+          5,
+          5,
+          3,
+          3,
+          2,
+          2,
+          2,
+          2,
+          1,
+          1
+        ],
+        "singleton_community_count": 2,
+        "community_pair_fraction": 0.08111888111888112,
+        "weighted_modularity": 0.7333673553719008
+      }
+    ],
+    "neighbor_comparisons": [
+      {
+        "neighbor_threshold": 0.6,
+        "edge_jaccard": 0.48928571428571427,
+        "louvain_nmi": 0.8920373432454073,
+        "greedy_modularity_nmi": 0.8917355702744806
+      },
+      {
+        "neighbor_threshold": 0.8,
+        "edge_jaccard": 0.7518248175182481,
+        "louvain_nmi": 0.9278814246443139,
+        "greedy_modularity_nmi": 0.9455018098274476
+      }
+    ],
+    "stability_score": 0.8163777799659354,
+    "robustness_score": 0.23751481069417557
+  },
+  "candidate_evaluations": [
+    {
+      "threshold": 0.1,
+      "node_count": 66,
+      "edge_count": 1802,
+      "density": 0.84009324009324,
+      "density_balance_score": 0.6340864480730287,
+      "average_degree": 54.60606060606061,
+      "connected_component_count": 1,
+      "component_sizes": [
+        66
+      ],
+      "isolated_node_count": 0,
+      "connected_pair_fraction": 1.0,
+      "community_pair_fraction": 0.248018648018648,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 4,
+          "community_sizes": [
+            21,
+            18,
+            14,
+            13
+          ],
+          "singleton_community_count": 0,
+          "community_pair_fraction": 0.248018648018648,
+          "weighted_modularity": 0.2472329786343676
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 4,
+          "community_sizes": [
+            21,
+            18,
+            14,
+            13
+          ],
+          "singleton_community_count": 0,
+          "community_pair_fraction": 0.248018648018648,
+          "weighted_modularity": 0.2472329786343677
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.2,
+          "edge_jaccard": 0.5771365149833518,
+          "louvain_nmi": 0.9369198227069366,
+          "greedy_modularity_nmi": 1.0
+        }
+      ],
+      "stability_score": 0.838018779230096,
+      "robustness_score": 0.602520238746823
+    },
+    {
+      "threshold": 0.2,
+      "node_count": 66,
+      "edge_count": 1040,
+      "density": 0.48484848484848486,
+      "density_balance_score": 0.9993375041688846,
+      "average_degree": 31.515151515151516,
+      "connected_component_count": 1,
+      "component_sizes": [
+        66
+      ],
+      "isolated_node_count": 0,
+      "connected_pair_fraction": 1.0,
+      "community_pair_fraction": 0.22703962703962705,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 5,
+          "community_sizes": [
+            18,
+            15,
+            14,
+            13,
+            6
+          ],
+          "singleton_community_count": 0,
+          "community_pair_fraction": 0.20606060606060606,
+          "weighted_modularity": 0.31761100494841044
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 4,
+          "community_sizes": [
+            21,
+            18,
+            14,
+            13
+          ],
+          "singleton_community_count": 0,
+          "community_pair_fraction": 0.248018648018648,
+          "weighted_modularity": 0.3171820883214643
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.1,
+          "edge_jaccard": 0.5771365149833518,
+          "louvain_nmi": 0.9369198227069366,
+          "greedy_modularity_nmi": 1.0
+        },
+        {
+          "neighbor_threshold": 0.3,
+          "edge_jaccard": 0.8240384615384615,
+          "louvain_nmi": 0.9676312520695676,
+          "greedy_modularity_nmi": 0.9015949099196889
+        }
+      ],
+      "stability_score": 0.8678868268696678,
+      "robustness_score": 0.6661457123447344
+    },
+    {
+      "threshold": 0.3,
+      "node_count": 66,
+      "edge_count": 857,
+      "density": 0.3995337995337995,
+      "density_balance_score": 0.9706772313304795,
+      "average_degree": 25.96969696969697,
+      "connected_component_count": 1,
+      "component_sizes": [
+        66
+      ],
+      "isolated_node_count": 0,
+      "connected_pair_fraction": 1.0,
+      "community_pair_fraction": 0.21212121212121213,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 5,
+          "community_sizes": [
+            19,
+            15,
+            14,
+            13,
+            5
+          ],
+          "singleton_community_count": 0,
+          "community_pair_fraction": 0.21212121212121213,
+          "weighted_modularity": 0.35852141146149896
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 5,
+          "community_sizes": [
+            19,
+            15,
+            14,
+            13,
+            5
+          ],
+          "singleton_community_count": 0,
+          "community_pair_fraction": 0.21212121212121213,
+          "weighted_modularity": 0.35852141146149896
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.2,
+          "edge_jaccard": 0.8240384615384615,
+          "louvain_nmi": 0.9676312520695676,
+          "greedy_modularity_nmi": 0.9015949099196889
+        },
+        {
+          "neighbor_threshold": 0.4,
+          "edge_jaccard": 0.49008168028004667,
+          "louvain_nmi": 0.8904665793632291,
+          "greedy_modularity_nmi": 0.9812629350479366
+        }
+      ],
+      "stability_score": 0.8425126363698218,
+      "robustness_score": 0.6453701013063183
+    },
+    {
+      "threshold": 0.4,
+      "node_count": 66,
+      "edge_count": 420,
+      "density": 0.1958041958041958,
+      "density_balance_score": 0.7134566956859695,
+      "average_degree": 12.727272727272727,
+      "connected_component_count": 2,
+      "component_sizes": [
+        65,
+        1
+      ],
+      "isolated_node_count": 1,
+      "connected_pair_fraction": 0.9696969696969697,
+      "community_pair_fraction": 0.2,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 6,
+          "community_sizes": [
+            18,
+            14,
+            13,
+            13,
+            7,
+            1
+          ],
+          "singleton_community_count": 1,
+          "community_pair_fraction": 0.19627039627039627,
+          "weighted_modularity": 0.6036419593663911
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 6,
+          "community_sizes": [
+            18,
+            15,
+            14,
+            13,
+            5,
+            1
+          ],
+          "singleton_community_count": 1,
+          "community_pair_fraction": 0.20372960372960372,
+          "weighted_modularity": 0.5991450728879706
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.3,
+          "edge_jaccard": 0.49008168028004667,
+          "louvain_nmi": 0.8904665793632291,
+          "greedy_modularity_nmi": 0.9812629350479366
+        },
+        {
+          "neighbor_threshold": 0.5,
+          "edge_jaccard": 0.9571428571428572,
+          "louvain_nmi": 0.961906127312704,
+          "greedy_modularity_nmi": 0.9542409251804044
+        }
+      ],
+      "stability_score": 0.8725168507211963,
+      "robustness_score": 0.5894566462662589
+    },
+    {
+      "threshold": 0.5,
+      "node_count": 66,
+      "edge_count": 402,
+      "density": 0.1874125874125874,
+      "density_balance_score": 0.6960273046036919,
+      "average_degree": 12.181818181818182,
+      "connected_component_count": 2,
+      "component_sizes": [
+        65,
+        1
+      ],
+      "isolated_node_count": 1,
+      "connected_pair_fraction": 0.9696969696969697,
+      "community_pair_fraction": 0.17762237762237762,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 7,
+          "community_sizes": [
+            18,
+            14,
+            13,
+            8,
+            7,
+            5,
+            1
+          ],
+          "singleton_community_count": 1,
+          "community_pair_fraction": 0.17762237762237762,
+          "weighted_modularity": 0.6211738531264251
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 7,
+          "community_sizes": [
+            18,
+            14,
+            13,
+            8,
+            7,
+            5,
+            1
+          ],
+          "singleton_community_count": 1,
+          "community_pair_fraction": 0.17762237762237762,
+          "weighted_modularity": 0.6211738531264251
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.4,
+          "edge_jaccard": 0.9571428571428572,
+          "louvain_nmi": 0.961906127312704,
+          "greedy_modularity_nmi": 0.9542409251804044
+        },
+        {
+          "neighbor_threshold": 0.6,
+          "edge_jaccard": 0.6965174129353234,
+          "louvain_nmi": 0.9410146833036858,
+          "greedy_modularity_nmi": 0.9410146833036858
+        }
+      ],
+      "stability_score": 0.9086394481964434,
+      "robustness_score": 0.5744971724713525
+    },
+    {
+      "threshold": 0.6,
+      "node_count": 66,
+      "edge_count": 280,
+      "density": 0.13053613053613053,
+      "density_balance_score": 0.5589066939321109,
+      "average_degree": 8.484848484848484,
+      "connected_component_count": 10,
+      "component_sizes": [
+        18,
+        14,
+        9,
+        8,
+        5,
+        5,
+        2,
+        2,
+        2,
+        1
+      ],
+      "isolated_node_count": 1,
+      "connected_pair_fraction": 0.15431235431235432,
+      "community_pair_fraction": 0.15431235431235432,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 10,
+          "community_sizes": [
+            18,
+            14,
+            9,
+            8,
+            5,
+            5,
+            2,
+            2,
+            2,
+            1
+          ],
+          "singleton_community_count": 1,
+          "community_pair_fraction": 0.15431235431235432,
+          "weighted_modularity": 0.710334282444094
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 10,
+          "community_sizes": [
+            18,
+            14,
+            9,
+            8,
+            5,
+            5,
+            2,
+            2,
+            2,
+            1
+          ],
+          "singleton_community_count": 1,
+          "community_pair_fraction": 0.15431235431235432,
+          "weighted_modularity": 0.710334282444094
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.5,
+          "edge_jaccard": 0.6965174129353234,
+          "louvain_nmi": 0.9410146833036858,
+          "greedy_modularity_nmi": 0.9410146833036858
+        },
+        {
+          "neighbor_threshold": 0.7,
+          "edge_jaccard": 0.48928571428571427,
+          "louvain_nmi": 0.8920373432454073,
+          "greedy_modularity_nmi": 0.8917355702744806
+        }
+      ],
+      "stability_score": 0.8086009012247163,
+      "robustness_score": 0.32208368891320316
+    },
+    {
+      "threshold": 0.7,
+      "node_count": 66,
+      "edge_count": 137,
+      "density": 0.06386946386946386,
+      "density_balance_score": 0.3426174793805013,
+      "average_degree": 4.151515151515151,
+      "connected_component_count": 13,
+      "component_sizes": [
+        18,
+        14,
+        7,
+        6,
+        5,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "isolated_node_count": 2,
+      "connected_pair_fraction": 0.13986013986013987,
+      "community_pair_fraction": 0.08135198135198135,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 15,
+          "community_sizes": [
+            10,
+            9,
+            8,
+            7,
+            6,
+            5,
+            5,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "singleton_community_count": 2,
+          "community_pair_fraction": 0.08158508158508158,
+          "weighted_modularity": 0.7469537190082647
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 15,
+          "community_sizes": [
+            9,
+            9,
+            9,
+            7,
+            6,
+            5,
+            5,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1
+          ],
+          "singleton_community_count": 2,
+          "community_pair_fraction": 0.08111888111888112,
+          "weighted_modularity": 0.7333673553719008
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.6,
+          "edge_jaccard": 0.48928571428571427,
+          "louvain_nmi": 0.8920373432454073,
+          "greedy_modularity_nmi": 0.8917355702744806
+        },
+        {
+          "neighbor_threshold": 0.8,
+          "edge_jaccard": 0.7518248175182481,
+          "louvain_nmi": 0.9278814246443139,
+          "greedy_modularity_nmi": 0.9455018098274476
+        }
+      ],
+      "stability_score": 0.8163777799659354,
+      "robustness_score": 0.23751481069417557
+    },
+    {
+      "threshold": 0.8,
+      "node_count": 66,
+      "edge_count": 103,
+      "density": 0.04801864801864802,
+      "density_balance_score": 0.27791993873080434,
+      "average_degree": 3.121212121212121,
+      "connected_component_count": 19,
+      "component_sizes": [
+        15,
+        12,
+        7,
+        5,
+        4,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "isolated_node_count": 6,
+      "connected_pair_fraction": 0.10163170163170163,
+      "community_pair_fraction": 0.061072261072261075,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 21,
+          "community_sizes": [
+            10,
+            7,
+            7,
+            5,
+            5,
+            5,
+            4,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "singleton_community_count": 6,
+          "community_pair_fraction": 0.062004662004662,
+          "weighted_modularity": 0.7643585036686927
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 21,
+          "community_sizes": [
+            9,
+            7,
+            7,
+            6,
+            5,
+            5,
+            4,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "singleton_community_count": 6,
+          "community_pair_fraction": 0.06013986013986014,
+          "weighted_modularity": 0.7607840181738902
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.7,
+          "edge_jaccard": 0.7518248175182481,
+          "louvain_nmi": 0.9278814246443139,
+          "greedy_modularity_nmi": 0.9455018098274476
+        },
+        {
+          "neighbor_threshold": 0.9,
+          "edge_jaccard": 0.1941747572815534,
+          "louvain_nmi": 0.853063502565461,
+          "greedy_modularity_nmi": 0.8543346606064114
+        }
+      ],
+      "stability_score": 0.7544634954072391,
+      "robustness_score": 0.18993621674388844
+    },
+    {
+      "threshold": 0.9,
+      "node_count": 66,
+      "edge_count": 20,
+      "density": 0.009324009324009324,
+      "density_balance_score": 0.07627768788264064,
+      "average_degree": 0.6060606060606061,
+      "connected_component_count": 50,
+      "component_sizes": [
+        3,
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "isolated_node_count": 38,
+      "connected_pair_fraction": 0.009324009324009324,
+      "community_pair_fraction": 0.009324009324009324,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 50,
+          "community_sizes": [
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "singleton_community_count": 38,
+          "community_pair_fraction": 0.009324009324009324,
+          "weighted_modularity": 0.8907254361799818
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 50,
+          "community_sizes": [
+            3,
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "singleton_community_count": 38,
+          "community_pair_fraction": 0.009324009324009324,
+          "weighted_modularity": 0.8907254361799819
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.8,
+          "edge_jaccard": 0.1941747572815534,
+          "louvain_nmi": 0.853063502565461,
+          "greedy_modularity_nmi": 0.8543346606064114
+        },
+        {
+          "neighbor_threshold": 1.0,
+          "edge_jaccard": 0.9,
+          "louvain_nmi": 0.9962362387787242,
+          "greedy_modularity_nmi": 0.9962362387787242
+        }
+      ],
+      "stability_score": 0.7990075663351458,
+      "robustness_score": 0.04797759263423504
+    },
+    {
+      "threshold": 1.0,
+      "node_count": 66,
+      "edge_count": 18,
+      "density": 0.008391608391608392,
+      "density_balance_score": 0.0699311471522638,
+      "average_degree": 0.5454545454545454,
+      "connected_component_count": 51,
+      "component_sizes": [
+        3,
+        3,
+        3,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "isolated_node_count": 39,
+      "connected_pair_fraction": 0.008391608391608392,
+      "community_pair_fraction": 0.008391608391608392,
+      "community_methods": [
+        {
+          "algorithm": "Louvain",
+          "community_count": 51,
+          "community_sizes": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "singleton_community_count": 39,
+          "community_pair_fraction": 0.008391608391608392,
+          "weighted_modularity": 0.8888888888888888
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "community_count": 51,
+          "community_sizes": [
+            3,
+            3,
+            3,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            2,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "singleton_community_count": 39,
+          "community_pair_fraction": 0.008391608391608392,
+          "weighted_modularity": 0.888888888888889
+        }
+      ],
+      "neighbor_comparisons": [
+        {
+          "neighbor_threshold": 0.9,
+          "edge_jaccard": 0.9,
+          "louvain_nmi": 0.9962362387787242,
+          "greedy_modularity_nmi": 0.9962362387787242
+        }
+      ],
+      "stability_score": 0.9641574925191495,
+      "robustness_score": 0.046679614687166186
+    }
+  ],
+  "pareto_thresholds": [
+    0.1,
+    0.2,
+    0.4,
+    0.5,
+    1.0
+  ],
+  "comparison_evaluations": [
+    {
+      "threshold": 0.3,
+      "is_recommended": false,
+      "is_manual": true,
+      "edge_count": 857,
+      "density": 0.3995337995337995,
+      "average_degree": 25.96969696969697,
+      "stability_score": 0.8425126363698218,
+      "density_balance_score": 0.9706772313304795,
+      "connected_pair_fraction": 1.0,
+      "community_pair_fraction": 0.21212121212121213,
+      "robustness_score": 0.6453701013063183,
+      "modularity_by_method": [
+        {
+          "algorithm": "Louvain",
+          "weighted_modularity": 0.35852141146149896
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "weighted_modularity": 0.35852141146149896
+        }
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "is_recommended": false,
+      "is_manual": true,
+      "edge_count": 402,
+      "density": 0.1874125874125874,
+      "average_degree": 12.181818181818182,
+      "stability_score": 0.9086394481964434,
+      "density_balance_score": 0.6960273046036919,
+      "connected_pair_fraction": 0.9696969696969697,
+      "community_pair_fraction": 0.17762237762237762,
+      "robustness_score": 0.5744971724713525,
+      "modularity_by_method": [
+        {
+          "algorithm": "Louvain",
+          "weighted_modularity": 0.6211738531264251
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "weighted_modularity": 0.6211738531264251
+        }
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "is_recommended": false,
+      "is_manual": true,
+      "edge_count": 280,
+      "density": 0.13053613053613053,
+      "average_degree": 8.484848484848484,
+      "stability_score": 0.8086009012247163,
+      "density_balance_score": 0.5589066939321109,
+      "connected_pair_fraction": 0.15431235431235432,
+      "community_pair_fraction": 0.15431235431235432,
+      "robustness_score": 0.32208368891320316,
+      "modularity_by_method": [
+        {
+          "algorithm": "Louvain",
+          "weighted_modularity": 0.710334282444094
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "weighted_modularity": 0.710334282444094
+        }
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "is_recommended": true,
+      "is_manual": false,
+      "edge_count": 137,
+      "density": 0.06386946386946386,
+      "average_degree": 4.151515151515151,
+      "stability_score": 0.8163777799659354,
+      "density_balance_score": 0.3426174793805013,
+      "connected_pair_fraction": 0.13986013986013987,
+      "community_pair_fraction": 0.08135198135198135,
+      "robustness_score": 0.23751481069417557,
+      "modularity_by_method": [
+        {
+          "algorithm": "Louvain",
+          "weighted_modularity": 0.7469537190082647
+        },
+        {
+          "algorithm": "Greedy modularity",
+          "weighted_modularity": 0.7333673553719008
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,529 @@
+threshold,is_primary_threshold,algorithm,community_id,community_size,respondent_id,preferred_subject_category,branch
+0.3,False,Louvain,C01,14,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.3,False,Louvain,C01,14,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Louvain,C01,14,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.3,False,Louvain,C01,14,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.3,False,Louvain,C01,14,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.3,False,Louvain,C01,14,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.3,False,Louvain,C01,14,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.3,False,Louvain,C01,14,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.3,False,Louvain,C01,14,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Louvain,C01,14,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.3,False,Louvain,C01,14,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.3,False,Louvain,C01,14,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.3,False,Louvain,C01,14,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Louvain,C01,14,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.3,False,Louvain,C02,15,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.3,False,Louvain,C02,15,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.3,False,Louvain,C02,15,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Louvain,C02,15,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.3,False,Louvain,C02,15,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering
+0.3,False,Louvain,C02,15,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.3,False,Louvain,C02,15,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Louvain,C03,19,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.3,False,Louvain,C03,19,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.3,False,Louvain,C03,19,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.3,False,Louvain,C03,19,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.3,False,Louvain,C03,19,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.3,False,Louvain,C03,19,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.3,False,Louvain,C03,19,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.3,False,Louvain,C03,19,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.3,False,Louvain,C03,19,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.3,False,Louvain,C03,19,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.3,False,Louvain,C03,19,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.3,False,Louvain,C03,19,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.3,False,Louvain,C04,13,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.3,False,Louvain,C04,13,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.3,False,Louvain,C04,13,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.3,False,Louvain,C04,13,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Louvain,C04,13,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.3,False,Louvain,C04,13,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Louvain,C05,5,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.3,False,Louvain,C05,5,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.3,False,Louvain,C05,5,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.3,False,Louvain,C05,5,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.3,False,Louvain,C05,5,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.3,False,Greedy modularity,C01,14,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.3,False,Greedy modularity,C01,14,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Greedy modularity,C01,14,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.3,False,Greedy modularity,C01,14,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.3,False,Greedy modularity,C01,14,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.3,False,Greedy modularity,C01,14,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.3,False,Greedy modularity,C01,14,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.3,False,Greedy modularity,C01,14,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C01,14,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Greedy modularity,C01,14,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C01,14,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.3,False,Greedy modularity,C01,14,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C01,14,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Greedy modularity,C01,14,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.3,False,Greedy modularity,C02,15,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.3,False,Greedy modularity,C02,15,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.3,False,Greedy modularity,C02,15,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.3,False,Greedy modularity,C02,15,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering
+0.3,False,Greedy modularity,C02,15,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C02,15,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.3,False,Greedy modularity,C03,19,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.3,False,Greedy modularity,C03,19,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C03,19,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C03,19,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.3,False,Greedy modularity,C03,19,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C03,19,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.3,False,Greedy modularity,C03,19,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C03,19,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C03,19,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.3,False,Greedy modularity,C03,19,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.3,False,Greedy modularity,C03,19,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C03,19,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.3,False,Greedy modularity,C04,13,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.3,False,Greedy modularity,C04,13,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.3,False,Greedy modularity,C04,13,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.3,False,Greedy modularity,C04,13,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C04,13,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.3,False,Greedy modularity,C04,13,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.3,False,Greedy modularity,C05,5,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.3,False,Greedy modularity,C05,5,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.3,False,Greedy modularity,C05,5,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.3,False,Greedy modularity,C05,5,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.3,False,Greedy modularity,C05,5,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.5,True,Louvain,C01,14,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.5,True,Louvain,C01,14,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Louvain,C01,14,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.5,True,Louvain,C01,14,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.5,True,Louvain,C01,14,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.5,True,Louvain,C01,14,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.5,True,Louvain,C01,14,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.5,True,Louvain,C01,14,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.5,True,Louvain,C01,14,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Louvain,C01,14,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.5,True,Louvain,C01,14,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.5,True,Louvain,C01,14,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.5,True,Louvain,C01,14,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Louvain,C01,14,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Louvain,C02,7,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Louvain,C02,7,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Louvain,C02,7,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.5,True,Louvain,C02,7,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.5,True,Louvain,C02,7,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Louvain,C02,7,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.5,True,Louvain,C02,7,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Louvain,C03,18,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.5,True,Louvain,C03,18,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.5,True,Louvain,C03,18,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.5,True,Louvain,C03,18,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.5,True,Louvain,C03,18,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.5,True,Louvain,C03,18,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.5,True,Louvain,C03,18,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.5,True,Louvain,C03,18,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.5,True,Louvain,C03,18,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.5,True,Louvain,C03,18,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.5,True,Louvain,C03,18,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.5,True,Louvain,C04,13,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.5,True,Louvain,C04,13,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.5,True,Louvain,C04,13,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.5,True,Louvain,C04,13,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Louvain,C04,13,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.5,True,Louvain,C04,13,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Louvain,C05,8,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.5,True,Louvain,C05,8,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Louvain,C05,8,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Louvain,C05,8,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Louvain,C05,8,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Louvain,C05,8,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Louvain,C05,8,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.5,True,Louvain,C05,8,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering
+0.5,True,Louvain,C06,5,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.5,True,Louvain,C06,5,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.5,True,Louvain,C06,5,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.5,True,Louvain,C06,5,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.5,True,Louvain,C06,5,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.5,True,Louvain,C07,1,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.5,True,Greedy modularity,C01,14,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.5,True,Greedy modularity,C01,14,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Greedy modularity,C01,14,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.5,True,Greedy modularity,C01,14,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.5,True,Greedy modularity,C01,14,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.5,True,Greedy modularity,C01,14,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.5,True,Greedy modularity,C01,14,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.5,True,Greedy modularity,C01,14,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C01,14,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Greedy modularity,C01,14,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C01,14,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.5,True,Greedy modularity,C01,14,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C01,14,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Greedy modularity,C01,14,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.5,True,Greedy modularity,C02,7,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Greedy modularity,C02,7,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Greedy modularity,C02,7,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.5,True,Greedy modularity,C02,7,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.5,True,Greedy modularity,C02,7,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Greedy modularity,C02,7,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C02,7,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.5,True,Greedy modularity,C03,18,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.5,True,Greedy modularity,C03,18,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C03,18,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C03,18,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.5,True,Greedy modularity,C03,18,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C03,18,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C03,18,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C03,18,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.5,True,Greedy modularity,C03,18,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.5,True,Greedy modularity,C03,18,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C03,18,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C04,13,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.5,True,Greedy modularity,C04,13,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.5,True,Greedy modularity,C04,13,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.5,True,Greedy modularity,C04,13,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C04,13,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.5,True,Greedy modularity,C04,13,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.5,True,Greedy modularity,C05,8,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.5,True,Greedy modularity,C05,8,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C05,8,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C05,8,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C05,8,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C05,8,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.5,True,Greedy modularity,C05,8,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.5,True,Greedy modularity,C05,8,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering
+0.5,True,Greedy modularity,C06,5,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.5,True,Greedy modularity,C06,5,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.5,True,Greedy modularity,C06,5,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.5,True,Greedy modularity,C06,5,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.5,True,Greedy modularity,C06,5,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.5,True,Greedy modularity,C07,1,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.6,False,Louvain,C01,14,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.6,False,Louvain,C01,14,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Louvain,C01,14,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.6,False,Louvain,C01,14,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.6,False,Louvain,C01,14,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.6,False,Louvain,C01,14,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.6,False,Louvain,C01,14,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.6,False,Louvain,C01,14,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.6,False,Louvain,C01,14,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Louvain,C01,14,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.6,False,Louvain,C01,14,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.6,False,Louvain,C01,14,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.6,False,Louvain,C01,14,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Louvain,C01,14,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Louvain,C02,5,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Louvain,C02,5,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Louvain,C02,5,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Louvain,C02,5,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.6,False,Louvain,C02,5,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Louvain,C03,18,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.6,False,Louvain,C03,18,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.6,False,Louvain,C03,18,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.6,False,Louvain,C03,18,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.6,False,Louvain,C03,18,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.6,False,Louvain,C03,18,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.6,False,Louvain,C03,18,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.6,False,Louvain,C03,18,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.6,False,Louvain,C03,18,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.6,False,Louvain,C03,18,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.6,False,Louvain,C03,18,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.6,False,Louvain,C04,2,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.6,False,Louvain,C04,2,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.6,False,Louvain,C05,2,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.6,False,Louvain,C05,2,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.6,False,Louvain,C06,2,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.6,False,Louvain,C06,2,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.6,False,Louvain,C07,9,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Louvain,C07,9,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Louvain,C07,9,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.6,False,Louvain,C07,9,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Louvain,C07,9,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.6,False,Louvain,C07,9,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.6,False,Louvain,C07,9,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Louvain,C07,9,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.6,False,Louvain,C07,9,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Louvain,C08,8,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.6,False,Louvain,C08,8,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Louvain,C08,8,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Louvain,C08,8,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Louvain,C08,8,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Louvain,C08,8,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Louvain,C08,8,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.6,False,Louvain,C08,8,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering
+0.6,False,Louvain,C09,5,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.6,False,Louvain,C09,5,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.6,False,Louvain,C09,5,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.6,False,Louvain,C09,5,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.6,False,Louvain,C09,5,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.6,False,Louvain,C10,1,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.6,False,Greedy modularity,C01,14,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.6,False,Greedy modularity,C01,14,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Greedy modularity,C01,14,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.6,False,Greedy modularity,C01,14,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.6,False,Greedy modularity,C01,14,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.6,False,Greedy modularity,C01,14,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.6,False,Greedy modularity,C01,14,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.6,False,Greedy modularity,C01,14,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C01,14,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Greedy modularity,C01,14,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C01,14,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.6,False,Greedy modularity,C01,14,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C01,14,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Greedy modularity,C01,14,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.6,False,Greedy modularity,C02,5,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Greedy modularity,C02,5,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Greedy modularity,C02,5,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Greedy modularity,C02,5,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C02,5,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.6,False,Greedy modularity,C03,18,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.6,False,Greedy modularity,C03,18,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C03,18,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C03,18,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.6,False,Greedy modularity,C03,18,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C03,18,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C03,18,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C03,18,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.6,False,Greedy modularity,C03,18,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.6,False,Greedy modularity,C03,18,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C03,18,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C04,2,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C04,2,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C05,2,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C05,2,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C06,2,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.6,False,Greedy modularity,C06,2,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.6,False,Greedy modularity,C07,9,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C07,9,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C07,9,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.6,False,Greedy modularity,C07,9,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C07,9,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.6,False,Greedy modularity,C07,9,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.6,False,Greedy modularity,C07,9,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C07,9,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.6,False,Greedy modularity,C07,9,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.6,False,Greedy modularity,C08,8,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.6,False,Greedy modularity,C08,8,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C08,8,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C08,8,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C08,8,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C08,8,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.6,False,Greedy modularity,C08,8,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.6,False,Greedy modularity,C08,8,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering
+0.6,False,Greedy modularity,C09,5,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.6,False,Greedy modularity,C09,5,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.6,False,Greedy modularity,C09,5,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.6,False,Greedy modularity,C09,5,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.6,False,Greedy modularity,C09,5,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.6,False,Greedy modularity,C10,1,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.7,False,Louvain,C01,9,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.7,False,Louvain,C01,9,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.7,False,Louvain,C01,9,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.7,False,Louvain,C01,9,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.7,False,Louvain,C01,9,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.7,False,Louvain,C01,9,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.7,False,Louvain,C01,9,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.7,False,Louvain,C01,9,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.7,False,Louvain,C01,9,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.7,False,Louvain,C02,5,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Louvain,C02,5,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Louvain,C02,5,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Louvain,C02,5,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.7,False,Louvain,C02,5,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Louvain,C03,8,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.7,False,Louvain,C03,8,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.7,False,Louvain,C03,8,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.7,False,Louvain,C03,8,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.7,False,Louvain,C03,8,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.7,False,Louvain,C03,8,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.7,False,Louvain,C03,8,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.7,False,Louvain,C03,8,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.7,False,Louvain,C04,2,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.7,False,Louvain,C04,2,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.7,False,Louvain,C05,10,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C05,10,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.7,False,Louvain,C05,10,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.7,False,Louvain,C06,2,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.7,False,Louvain,C06,2,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.7,False,Louvain,C07,5,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Louvain,C07,5,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.7,False,Louvain,C07,5,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Louvain,C07,5,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Louvain,C07,5,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Louvain,C08,2,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.7,False,Louvain,C08,2,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.7,False,Louvain,C09,6,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Louvain,C09,6,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Louvain,C09,6,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Louvain,C09,6,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.7,False,Louvain,C09,6,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Louvain,C09,6,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Louvain,C10,7,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.7,False,Louvain,C10,7,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Louvain,C10,7,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Louvain,C10,7,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Louvain,C10,7,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Louvain,C10,7,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Louvain,C10,7,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.7,False,Louvain,C11,3,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.7,False,Louvain,C11,3,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.7,False,Louvain,C11,3,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.7,False,Louvain,C12,3,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.7,False,Louvain,C12,3,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.7,False,Louvain,C12,3,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.7,False,Louvain,C13,2,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.7,False,Louvain,C13,2,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.7,False,Louvain,C14,1,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.7,False,Louvain,C15,1,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering
+0.7,False,Greedy modularity,C01,9,CASE-015425471c0daf64,Artificial Intelligence and Machine Learning,cs ai
+0.7,False,Greedy modularity,C01,9,CASE-2b30245442c73e1b,Artificial Intelligence and Machine Learning,Computer Science and Artificial Intelligence
+0.7,False,Greedy modularity,C01,9,CASE-36143d8668e790d1,Artificial Intelligence and Machine Learning,AI ML
+0.7,False,Greedy modularity,C01,9,CASE-398833c77e85961d,Artificial Intelligence and Machine Learning,Civil Engineering
+0.7,False,Greedy modularity,C01,9,CASE-5e7d86f28e8c1905,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.7,False,Greedy modularity,C01,9,CASE-5f42068e00ff7509,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C01,9,CASE-702350cfcdb33988,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C01,9,CASE-8dd5647c3f34ba98,Artificial Intelligence and Machine Learning,Artificial Intelligence and Machine Learning
+0.7,False,Greedy modularity,C01,9,CASE-a586373e3028aa67,Artificial Intelligence and Machine Learning,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C02,5,CASE-02301af222e8307e,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Greedy modularity,C02,5,CASE-15474036ccf4ad10,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Greedy modularity,C02,5,CASE-4f10244d8bc713f9,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Greedy modularity,C02,5,CASE-e7d3b6ea1f24bd0d,Humanities and Social Sciences,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C02,5,CASE-f96426d5679c359e,Humanities and Social Sciences,Computer Science and Engineering
+0.7,False,Greedy modularity,C03,9,CASE-02faf96b07d450fe,Data Science,Computer science and business studies
+0.7,False,Greedy modularity,C03,9,CASE-34d91f428e5e2287,Data Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C03,9,CASE-614e3128a49b8c8f,Data Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C03,9,CASE-662795047ee973e5,Data Science,Computer Science and Business System
+0.7,False,Greedy modularity,C03,9,CASE-89b3a0bd0822f9e1,Data Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C03,9,CASE-d04117a420b9030e,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C03,9,CASE-d70b4bfd0c0bfae1,Data Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C03,9,CASE-e6a6216cdeba3d6a,Data Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C03,9,CASE-fd597b19cabcf082,Data Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C04,2,CASE-0c23ba8e1d9e228a,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C04,2,CASE-595a1bde416b8694,Mathematics and Statistics,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C05,9,CASE-0c2fe4a85fcb7211,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C05,9,CASE-5ccaac3273b7c8be,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C05,9,CASE-c7191fd541b95a35,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C05,9,CASE-ce3566da036d68e4,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C05,9,CASE-e4d5740f778829cc,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C05,9,CASE-e8330003d8c0866a,Data Science,Information Science and Engineering
+0.7,False,Greedy modularity,C05,9,CASE-ee61db308ea87039,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C05,9,CASE-f2910ffa3b2eb827,Data Science,cs ds
+0.7,False,Greedy modularity,C05,9,CASE-f50812654e73c68d,Data Science,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C06,2,CASE-11dbe3d44e3f0b6a,Foreign Languages,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C06,2,CASE-4764177422a48bf3,Foreign Languages,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C07,5,CASE-16263cabbcbf5417,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Greedy modularity,C07,5,CASE-5ed80771208e2a11,Artificial Intelligence and Machine Learning,Civil Engineering
+0.7,False,Greedy modularity,C07,5,CASE-5fac8af6f73218f1,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Greedy modularity,C07,5,CASE-de0fa0282ded1079,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Greedy modularity,C07,5,CASE-ed4967ab4c0d315e,Artificial Intelligence and Machine Learning,Computer Science and Engineering
+0.7,False,Greedy modularity,C08,2,CASE-1ed2f6410a03f9b8,Humanities and Social Sciences,Electronics and Communication Engineering
+0.7,False,Greedy modularity,C08,2,CASE-383e5a86d7bc260b,Humanities and Social Sciences,Electronics and Communication Engineering
+0.7,False,Greedy modularity,C09,6,CASE-26fa53f130f50108,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C09,6,CASE-2cbf55c8c883b7c5,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C09,6,CASE-760e870bb8c16a95,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C09,6,CASE-c2eacf5b2408678c,Soft skills,IoT and Cyber Security including Blockchain Technology
+0.7,False,Greedy modularity,C09,6,CASE-ecee15bdfcad6f71,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C09,6,CASE-f3697fec72235c99,Soft skills,Artificial Intelligence and Data Science
+0.7,False,Greedy modularity,C10,7,CASE-2ae5ae17df24692f,Programming and Computer Science,Computer Science and Business System
+0.7,False,Greedy modularity,C10,7,CASE-31994812c5d040be,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C10,7,CASE-5f29744cb847ff96,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C10,7,CASE-606f8be9e9626a2a,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C10,7,CASE-76f1eff218d28827,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C10,7,CASE-94f4c38176016fbf,Programming and Computer Science,Computer Science and Engineering
+0.7,False,Greedy modularity,C10,7,CASE-d0e01d5d8a0dcba9,Programming and Computer Science,Computer science and business studies
+0.7,False,Greedy modularity,C11,3,CASE-50da9b969655beb9,Soft skills,Computer Science and Engineering
+0.7,False,Greedy modularity,C11,3,CASE-94514ca8e8fc1f85,Soft skills,Computer Science and Engineering
+0.7,False,Greedy modularity,C11,3,CASE-f1b0234c2f9a5a2f,Soft skills,Artificial Intelligence and Machine Learning
+0.7,False,Greedy modularity,C12,3,CASE-540cf2692713b04a,Management and Business,Electronics and Communication Engineering
+0.7,False,Greedy modularity,C12,3,CASE-8a1cc4c5ca58c68c,Management and Business,Electronics and Communication Engineering
+0.7,False,Greedy modularity,C12,3,CASE-ffedf5876eeac65f,Management and Business,Computer Science and Engineering
+0.7,False,Greedy modularity,C13,2,CASE-5a49541b613ddd09,Management and Business,Information Science and Engineering
+0.7,False,Greedy modularity,C13,2,CASE-f7b204ec59354c09,Management and Business,Information Science and Engineering
+0.7,False,Greedy modularity,C14,1,CASE-a6bb53b3b52f4adf,Physics and Chemistry,Civil Engineering
+0.7,False,Greedy modularity,C15,1,CASE-d6c15a7d92ebb7dd,Programming and Computer Science,Information Science and Engineering

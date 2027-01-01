@@ -1,0 +1,151 @@
+analysis,row_variable,row_category,column_variable,column_category,respondent_count,row_denominator,percent_within_row,column_denominator,percent_within_column,total_denominator,missing_row_count,missing_column_count,row_response_class,column_response_class
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Artificial Intelligence and Machine Learning,3,18,16.666666666666668,14,21.428571428571427,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Data Science,8,18,44.44444444444444,18,44.44444444444444,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Foreign Languages,0,18,0.0,2,0.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Humanities and Social Sciences,3,18,16.666666666666668,7,42.857142857142854,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Management and Business,1,18,5.555555555555555,5,20.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Mathematics and Statistics,0,18,0.0,2,0.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Physics and Chemistry,1,18,5.555555555555555,1,100.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Programming and Computer Science,0,18,0.0,8,0.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,No,preferred_subject_category,Soft skills,2,18,11.11111111111111,9,22.22222222222222,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Artificial Intelligence and Machine Learning,11,48,22.916666666666668,14,78.57142857142857,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Data Science,10,48,20.833333333333332,18,55.55555555555556,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Foreign Languages,2,48,4.166666666666667,2,100.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Humanities and Social Sciences,4,48,8.333333333333334,7,57.142857142857146,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Management and Business,4,48,8.333333333333334,5,80.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Mathematics and Statistics,2,48,4.166666666666667,2,100.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Physics and Chemistry,0,48,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Programming and Computer Science,8,48,16.666666666666668,8,100.0,66,0,0,answered,answered
+discussion_by_preferred_subject,discussed_elective_with_friends,Yes,preferred_subject_category,Soft skills,7,48,14.583333333333334,9,77.77777777777777,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,"Career opportunities, future studies, or expected workload",7,18,38.888888888888886,19,36.8421052631579,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,Chosen by college,1,18,5.555555555555555,1,100.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,Faculty recommendation,1,18,5.555555555555555,12,8.333333333333334,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,Go with the Flow,0,18,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,Go with the flow,0,18,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,It was already choosen by the college,1,18,5.555555555555555,1,100.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,Peer influence or suggestions from friends and seniors,3,18,16.666666666666668,12,25.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,No,primary_reason,Personal interest in the subject,5,18,27.77777777777778,19,26.31578947368421,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,"Career opportunities, future studies, or expected workload",12,48,25.0,19,63.1578947368421,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,Chosen by college,0,48,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,Faculty recommendation,11,48,22.916666666666668,12,91.66666666666667,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,Go with the Flow,1,48,2.0833333333333335,1,100.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,Go with the flow,1,48,2.0833333333333335,1,100.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,It was already choosen by the college,0,48,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,Peer influence or suggestions from friends and seniors,9,48,18.75,12,75.0,66,0,0,answered,answered
+discussion_by_primary_reason,discussed_elective_with_friends,Yes,primary_reason,Personal interest in the subject,14,48,29.166666666666668,19,73.6842105263158,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,No,academic_outcome,A - Excellent,4,18,22.22222222222222,13,30.76923076923077,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,No,academic_outcome,B - Very Good,3,18,16.666666666666668,18,16.666666666666668,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,No,academic_outcome,C - Good,3,18,16.666666666666668,15,20.0,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,No,academic_outcome,D - Average / Above Average,3,18,16.666666666666668,7,42.857142857142854,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,No,academic_outcome,Prefer not to say,3,18,16.666666666666668,5,60.0,66,0,0,answered,unknown_or_withheld
+discussion_by_academic_outcome,discussed_elective_with_friends,No,academic_outcome,S - Outstanding,2,18,11.11111111111111,8,25.0,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,Yes,academic_outcome,A - Excellent,9,48,18.75,13,69.23076923076923,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,Yes,academic_outcome,B - Very Good,15,48,31.25,18,83.33333333333333,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,Yes,academic_outcome,C - Good,12,48,25.0,15,80.0,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,Yes,academic_outcome,D - Average / Above Average,4,48,8.333333333333334,7,57.142857142857146,66,0,0,answered,answered
+discussion_by_academic_outcome,discussed_elective_with_friends,Yes,academic_outcome,Prefer not to say,2,48,4.166666666666667,5,40.0,66,0,0,answered,unknown_or_withheld
+discussion_by_academic_outcome,discussed_elective_with_friends,Yes,academic_outcome,S - Outstanding,6,48,12.5,8,75.0,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,40-49,0,18,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,50-59,1,18,5.555555555555555,6,16.666666666666668,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,60-69,4,18,22.22222222222222,11,36.36363636363637,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,70-79,3,18,16.666666666666668,11,27.272727272727273,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,80-89,2,18,11.11111111111111,14,14.285714285714286,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,90-100,3,18,16.666666666666668,10,30.0,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,Below 40,0,18,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,Did not appear for the examination,1,18,5.555555555555555,2,50.0,66,0,0,answered,inapplicable
+discussion_by_final_score_range,discussed_elective_with_friends,No,final_score_range,Result not declared,4,18,22.22222222222222,10,40.0,66,0,0,answered,inapplicable
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,40-49,1,48,2.0833333333333335,1,100.0,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,50-59,5,48,10.416666666666666,6,83.33333333333333,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,60-69,7,48,14.583333333333334,11,63.63636363636363,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,70-79,8,48,16.666666666666668,11,72.72727272727273,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,80-89,12,48,25.0,14,85.71428571428571,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,90-100,7,48,14.583333333333334,10,70.0,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,Below 40,1,48,2.0833333333333335,1,100.0,66,0,0,answered,answered
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,Did not appear for the examination,1,48,2.0833333333333335,2,50.0,66,0,0,answered,inapplicable
+discussion_by_final_score_range,discussed_elective_with_friends,Yes,final_score_range,Result not declared,6,48,12.5,10,60.0,66,0,0,answered,inapplicable
+discussion_by_best_friend_same_elective,discussed_elective_with_friends,No,best_friend_same_elective,No,14,18,77.77777777777777,27,51.851851851851855,66,0,0,answered,answered
+discussion_by_best_friend_same_elective,discussed_elective_with_friends,No,best_friend_same_elective,Yes,4,18,22.22222222222222,39,10.256410256410257,66,0,0,answered,answered
+discussion_by_best_friend_same_elective,discussed_elective_with_friends,Yes,best_friend_same_elective,No,13,48,27.083333333333332,27,48.148148148148145,66,0,0,answered,answered
+discussion_by_best_friend_same_elective,discussed_elective_with_friends,Yes,best_friend_same_elective,Yes,35,48,72.91666666666667,39,89.74358974358974,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,No,best_friend_choice_reason,Career opportunities and future scope,3,18,16.666666666666668,19,15.789473684210526,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,No,best_friend_choice_reason,Easier subject / scoring potential,3,18,16.666666666666668,15,20.0,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,No,best_friend_choice_reason,Faculty recommendation,7,18,38.888888888888886,14,50.0,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,No,best_friend_choice_reason,Friends' recommendations,1,18,5.555555555555555,9,11.11111111111111,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,No,best_friend_choice_reason,Idk,0,18,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,No,best_friend_choice_reason,Previous subject knowledge,2,18,11.11111111111111,6,33.333333333333336,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,No,best_friend_choice_reason,na,2,18,11.11111111111111,2,100.0,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,Yes,best_friend_choice_reason,Career opportunities and future scope,16,48,33.333333333333336,19,84.21052631578948,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,Yes,best_friend_choice_reason,Easier subject / scoring potential,12,48,25.0,15,80.0,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,Yes,best_friend_choice_reason,Faculty recommendation,7,48,14.583333333333334,14,50.0,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,Yes,best_friend_choice_reason,Friends' recommendations,8,48,16.666666666666668,9,88.88888888888889,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,Yes,best_friend_choice_reason,Idk,1,48,2.0833333333333335,1,100.0,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,Yes,best_friend_choice_reason,Previous subject knowledge,4,48,8.333333333333334,6,66.66666666666667,66,0,0,answered,answered
+discussion_by_best_friend_reason,discussed_elective_with_friends,Yes,best_friend_choice_reason,na,0,48,0.0,2,0.0,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,No,best_friend_marks_range,50-59 marks,1,18,5.555555555555555,1,100.0,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,No,best_friend_marks_range,60-69 marks,1,18,5.555555555555555,4,25.0,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,No,best_friend_marks_range,70-79 marks,6,18,33.333333333333336,14,42.857142857142854,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,No,best_friend_marks_range,80-89 marks,6,18,33.333333333333336,24,25.0,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,No,best_friend_marks_range,90-100 marks,1,18,5.555555555555555,13,7.6923076923076925,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,No,best_friend_marks_range,I don't know,3,18,16.666666666666668,10,30.0,66,0,0,answered,unknown_or_withheld
+discussion_by_best_friend_marks,discussed_elective_with_friends,Yes,best_friend_marks_range,50-59 marks,0,48,0.0,1,0.0,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,Yes,best_friend_marks_range,60-69 marks,3,48,6.25,4,75.0,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,Yes,best_friend_marks_range,70-79 marks,8,48,16.666666666666668,14,57.142857142857146,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,Yes,best_friend_marks_range,80-89 marks,18,48,37.5,24,75.0,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,Yes,best_friend_marks_range,90-100 marks,12,48,25.0,13,92.3076923076923,66,0,0,answered,answered
+discussion_by_best_friend_marks,discussed_elective_with_friends,Yes,best_friend_marks_range,I don't know,7,48,14.583333333333334,10,70.0,66,0,0,answered,unknown_or_withheld
+student_reason_by_friend_reason,primary_reason,"Career opportunities, future studies, or expected workload",best_friend_choice_reason,Career opportunities and future scope,7,19,36.8421052631579,19,36.8421052631579,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,"Career opportunities, future studies, or expected workload",best_friend_choice_reason,Easier subject / scoring potential,3,19,15.789473684210526,15,20.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,"Career opportunities, future studies, or expected workload",best_friend_choice_reason,Faculty recommendation,3,19,15.789473684210526,14,21.428571428571427,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,"Career opportunities, future studies, or expected workload",best_friend_choice_reason,Friends' recommendations,2,19,10.526315789473685,9,22.22222222222222,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,"Career opportunities, future studies, or expected workload",best_friend_choice_reason,Idk,0,19,0.0,1,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,"Career opportunities, future studies, or expected workload",best_friend_choice_reason,Previous subject knowledge,3,19,15.789473684210526,6,50.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,"Career opportunities, future studies, or expected workload",best_friend_choice_reason,na,1,19,5.2631578947368425,2,50.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Chosen by college,best_friend_choice_reason,Career opportunities and future scope,0,1,0.0,19,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Chosen by college,best_friend_choice_reason,Easier subject / scoring potential,0,1,0.0,15,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Chosen by college,best_friend_choice_reason,Faculty recommendation,1,1,100.0,14,7.142857142857143,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Chosen by college,best_friend_choice_reason,Friends' recommendations,0,1,0.0,9,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Chosen by college,best_friend_choice_reason,Idk,0,1,0.0,1,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Chosen by college,best_friend_choice_reason,Previous subject knowledge,0,1,0.0,6,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Chosen by college,best_friend_choice_reason,na,0,1,0.0,2,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Faculty recommendation,best_friend_choice_reason,Career opportunities and future scope,0,12,0.0,19,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Faculty recommendation,best_friend_choice_reason,Easier subject / scoring potential,3,12,25.0,15,20.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Faculty recommendation,best_friend_choice_reason,Faculty recommendation,7,12,58.333333333333336,14,50.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Faculty recommendation,best_friend_choice_reason,Friends' recommendations,1,12,8.333333333333334,9,11.11111111111111,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Faculty recommendation,best_friend_choice_reason,Idk,1,12,8.333333333333334,1,100.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Faculty recommendation,best_friend_choice_reason,Previous subject knowledge,0,12,0.0,6,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Faculty recommendation,best_friend_choice_reason,na,0,12,0.0,2,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the Flow,best_friend_choice_reason,Career opportunities and future scope,0,1,0.0,19,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the Flow,best_friend_choice_reason,Easier subject / scoring potential,1,1,100.0,15,6.666666666666667,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the Flow,best_friend_choice_reason,Faculty recommendation,0,1,0.0,14,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the Flow,best_friend_choice_reason,Friends' recommendations,0,1,0.0,9,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the Flow,best_friend_choice_reason,Idk,0,1,0.0,1,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the Flow,best_friend_choice_reason,Previous subject knowledge,0,1,0.0,6,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the Flow,best_friend_choice_reason,na,0,1,0.0,2,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the flow,best_friend_choice_reason,Career opportunities and future scope,0,1,0.0,19,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the flow,best_friend_choice_reason,Easier subject / scoring potential,0,1,0.0,15,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the flow,best_friend_choice_reason,Faculty recommendation,0,1,0.0,14,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the flow,best_friend_choice_reason,Friends' recommendations,1,1,100.0,9,11.11111111111111,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the flow,best_friend_choice_reason,Idk,0,1,0.0,1,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the flow,best_friend_choice_reason,Previous subject knowledge,0,1,0.0,6,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Go with the flow,best_friend_choice_reason,na,0,1,0.0,2,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,It was already choosen by the college,best_friend_choice_reason,Career opportunities and future scope,0,1,0.0,19,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,It was already choosen by the college,best_friend_choice_reason,Easier subject / scoring potential,0,1,0.0,15,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,It was already choosen by the college,best_friend_choice_reason,Faculty recommendation,1,1,100.0,14,7.142857142857143,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,It was already choosen by the college,best_friend_choice_reason,Friends' recommendations,0,1,0.0,9,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,It was already choosen by the college,best_friend_choice_reason,Idk,0,1,0.0,1,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,It was already choosen by the college,best_friend_choice_reason,Previous subject knowledge,0,1,0.0,6,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,It was already choosen by the college,best_friend_choice_reason,na,0,1,0.0,2,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Peer influence or suggestions from friends and seniors,best_friend_choice_reason,Career opportunities and future scope,4,12,33.333333333333336,19,21.05263157894737,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Peer influence or suggestions from friends and seniors,best_friend_choice_reason,Easier subject / scoring potential,4,12,33.333333333333336,15,26.666666666666668,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Peer influence or suggestions from friends and seniors,best_friend_choice_reason,Faculty recommendation,1,12,8.333333333333334,14,7.142857142857143,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Peer influence or suggestions from friends and seniors,best_friend_choice_reason,Friends' recommendations,2,12,16.666666666666668,9,22.22222222222222,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Peer influence or suggestions from friends and seniors,best_friend_choice_reason,Idk,0,12,0.0,1,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Peer influence or suggestions from friends and seniors,best_friend_choice_reason,Previous subject knowledge,1,12,8.333333333333334,6,16.666666666666668,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Peer influence or suggestions from friends and seniors,best_friend_choice_reason,na,0,12,0.0,2,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Personal interest in the subject,best_friend_choice_reason,Career opportunities and future scope,8,19,42.10526315789474,19,42.10526315789474,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Personal interest in the subject,best_friend_choice_reason,Easier subject / scoring potential,4,19,21.05263157894737,15,26.666666666666668,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Personal interest in the subject,best_friend_choice_reason,Faculty recommendation,1,19,5.2631578947368425,14,7.142857142857143,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Personal interest in the subject,best_friend_choice_reason,Friends' recommendations,3,19,15.789473684210526,9,33.333333333333336,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Personal interest in the subject,best_friend_choice_reason,Idk,0,19,0.0,1,0.0,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Personal interest in the subject,best_friend_choice_reason,Previous subject knowledge,2,19,10.526315789473685,6,33.333333333333336,66,0,0,answered,answered
+student_reason_by_friend_reason,primary_reason,Personal interest in the subject,best_friend_choice_reason,na,1,19,5.2631578947368425,2,50.0,66,0,0,answered,answered

@@ -1,0 +1,46 @@
+analysis,variable,category,response_class,respondent_count,denominator,percent_of_denominator,missing_count
+academic:preferred_subject_category,preferred_subject_category,Mathematics and Statistics,answered,2,66,3.0303030303030303,0
+academic:preferred_subject_category,preferred_subject_category,Data Science,answered,18,66,27.272727272727273,0
+academic:preferred_subject_category,preferred_subject_category,Programming and Computer Science,answered,8,66,12.121212121212121,0
+academic:preferred_subject_category,preferred_subject_category,Artificial Intelligence and Machine Learning,answered,14,66,21.21212121212121,0
+academic:preferred_subject_category,preferred_subject_category,Soft skills,answered,9,66,13.636363636363637,0
+academic:preferred_subject_category,preferred_subject_category,Management and Business,answered,5,66,7.575757575757576,0
+academic:preferred_subject_category,preferred_subject_category,Humanities and Social Sciences,answered,7,66,10.606060606060606,0
+academic:preferred_subject_category,preferred_subject_category,Physics and Chemistry,answered,1,66,1.5151515151515151,0
+academic:preferred_subject_category,preferred_subject_category,Foreign Languages,answered,2,66,3.0303030303030303,0
+academic:primary_reason,primary_reason,Peer influence or suggestions from friends and seniors,answered,12,66,18.181818181818183,0
+academic:primary_reason,primary_reason,It was already choosen by the college,answered,1,66,1.5151515151515151,0
+academic:primary_reason,primary_reason,"Career opportunities, future studies, or expected workload",answered,19,66,28.78787878787879,0
+academic:primary_reason,primary_reason,Personal interest in the subject,answered,19,66,28.78787878787879,0
+academic:primary_reason,primary_reason,Go with the Flow,answered,1,66,1.5151515151515151,0
+academic:primary_reason,primary_reason,Faculty recommendation,answered,12,66,18.181818181818183,0
+academic:primary_reason,primary_reason,Chosen by college,answered,1,66,1.5151515151515151,0
+academic:primary_reason,primary_reason,Go with the flow,answered,1,66,1.5151515151515151,0
+academic:academic_outcome,academic_outcome,C - Good,answered,15,66,22.727272727272727,0
+academic:academic_outcome,academic_outcome,D - Average / Above Average,answered,7,66,10.606060606060606,0
+academic:academic_outcome,academic_outcome,A - Excellent,answered,13,66,19.696969696969695,0
+academic:academic_outcome,academic_outcome,S - Outstanding,answered,8,66,12.121212121212121,0
+academic:academic_outcome,academic_outcome,Prefer not to say,unknown_or_withheld,5,66,7.575757575757576,0
+academic:academic_outcome,academic_outcome,B - Very Good,answered,18,66,27.272727272727273,0
+academic:course_difficulty,course_difficulty,Moderate,answered,45,66,68.18181818181819,0
+academic:course_difficulty,course_difficulty,Easy,answered,6,66,9.090909090909092,0
+academic:course_difficulty,course_difficulty,Not completed yet,inapplicable,5,66,7.575757575757576,0
+academic:course_difficulty,course_difficulty,Difficult,answered,10,66,15.151515151515152,0
+academic:final_score_range,final_score_range,60-69,answered,11,66,16.666666666666668,0
+academic:final_score_range,final_score_range,70-79,answered,11,66,16.666666666666668,0
+academic:final_score_range,final_score_range,80-89,answered,14,66,21.21212121212121,0
+academic:final_score_range,final_score_range,90-100,answered,10,66,15.151515151515152,0
+academic:final_score_range,final_score_range,Result not declared,inapplicable,10,66,15.151515151515152,0
+academic:final_score_range,final_score_range,50-59,answered,6,66,9.090909090909092,0
+academic:final_score_range,final_score_range,Did not appear for the examination,inapplicable,2,66,3.0303030303030303,0
+academic:final_score_range,final_score_range,Below 40,answered,1,66,1.5151515151515151,0
+academic:final_score_range,final_score_range,40-49,answered,1,66,1.5151515151515151,0
+academic:score_met_expectations,score_met_expectations,No,answered,25,66,37.878787878787875,0
+academic:score_met_expectations,score_met_expectations,Yes,answered,18,66,27.272727272727273,0
+academic:score_met_expectations,score_met_expectations,Maybe,answered,23,66,34.84848484848485,0
+academic:study_hours_per_week,study_hours_per_week,2-4 hours,answered,25,66,37.878787878787875,0
+academic:study_hours_per_week,study_hours_per_week,Irregular preparation,answered,10,66,15.151515151515152,0
+academic:study_hours_per_week,study_hours_per_week,Less than 2 hours,answered,17,66,25.757575757575758,0
+academic:study_hours_per_week,study_hours_per_week,4-6 hours,answered,11,66,16.666666666666668,0
+academic:study_hours_per_week,study_hours_per_week,More than 8 hours,answered,1,66,1.5151515151515151,0
+academic:study_hours_per_week,study_hours_per_week,6-8 hours,answered,2,66,3.0303030303030303,0

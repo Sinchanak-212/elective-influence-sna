@@ -1,0 +1,190 @@
+analysis,row_variable,row_category,column_variable,column_category,respondent_count,row_denominator,percent_within_row,column_denominator,percent_within_column,total_denominator,missing_row_count,missing_column_count,row_response_class,column_response_class
+preferred_subject_by_academic_outcome,preferred_subject_category,Artificial Intelligence and Machine Learning,academic_outcome,A - Excellent,3,14,21.428571428571427,13,23.076923076923077,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Artificial Intelligence and Machine Learning,academic_outcome,B - Very Good,6,14,42.857142857142854,18,33.333333333333336,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Artificial Intelligence and Machine Learning,academic_outcome,C - Good,1,14,7.142857142857143,15,6.666666666666667,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Artificial Intelligence and Machine Learning,academic_outcome,D - Average / Above Average,0,14,0.0,7,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Artificial Intelligence and Machine Learning,academic_outcome,Prefer not to say,1,14,7.142857142857143,5,20.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Artificial Intelligence and Machine Learning,academic_outcome,S - Outstanding,3,14,21.428571428571427,8,37.5,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Data Science,academic_outcome,A - Excellent,4,18,22.22222222222222,13,30.76923076923077,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Data Science,academic_outcome,B - Very Good,4,18,22.22222222222222,18,22.22222222222222,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Data Science,academic_outcome,C - Good,3,18,16.666666666666668,15,20.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Data Science,academic_outcome,D - Average / Above Average,5,18,27.77777777777778,7,71.42857142857143,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Data Science,academic_outcome,Prefer not to say,2,18,11.11111111111111,5,40.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Data Science,academic_outcome,S - Outstanding,0,18,0.0,8,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Foreign Languages,academic_outcome,A - Excellent,0,2,0.0,13,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Foreign Languages,academic_outcome,B - Very Good,1,2,50.0,18,5.555555555555555,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Foreign Languages,academic_outcome,C - Good,0,2,0.0,15,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Foreign Languages,academic_outcome,D - Average / Above Average,0,2,0.0,7,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Foreign Languages,academic_outcome,Prefer not to say,0,2,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Foreign Languages,academic_outcome,S - Outstanding,1,2,50.0,8,12.5,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Humanities and Social Sciences,academic_outcome,A - Excellent,2,7,28.571428571428573,13,15.384615384615385,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Humanities and Social Sciences,academic_outcome,B - Very Good,0,7,0.0,18,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Humanities and Social Sciences,academic_outcome,C - Good,3,7,42.857142857142854,15,20.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Humanities and Social Sciences,academic_outcome,D - Average / Above Average,2,7,28.571428571428573,7,28.571428571428573,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Humanities and Social Sciences,academic_outcome,Prefer not to say,0,7,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Humanities and Social Sciences,academic_outcome,S - Outstanding,0,7,0.0,8,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Management and Business,academic_outcome,A - Excellent,0,5,0.0,13,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Management and Business,academic_outcome,B - Very Good,0,5,0.0,18,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Management and Business,academic_outcome,C - Good,5,5,100.0,15,33.333333333333336,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Management and Business,academic_outcome,D - Average / Above Average,0,5,0.0,7,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Management and Business,academic_outcome,Prefer not to say,0,5,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Management and Business,academic_outcome,S - Outstanding,0,5,0.0,8,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Mathematics and Statistics,academic_outcome,A - Excellent,0,2,0.0,13,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Mathematics and Statistics,academic_outcome,B - Very Good,1,2,50.0,18,5.555555555555555,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Mathematics and Statistics,academic_outcome,C - Good,1,2,50.0,15,6.666666666666667,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Mathematics and Statistics,academic_outcome,D - Average / Above Average,0,2,0.0,7,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Mathematics and Statistics,academic_outcome,Prefer not to say,0,2,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Mathematics and Statistics,academic_outcome,S - Outstanding,0,2,0.0,8,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Physics and Chemistry,academic_outcome,A - Excellent,0,1,0.0,13,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Physics and Chemistry,academic_outcome,B - Very Good,1,1,100.0,18,5.555555555555555,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Physics and Chemistry,academic_outcome,C - Good,0,1,0.0,15,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Physics and Chemistry,academic_outcome,D - Average / Above Average,0,1,0.0,7,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Physics and Chemistry,academic_outcome,Prefer not to say,0,1,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Physics and Chemistry,academic_outcome,S - Outstanding,0,1,0.0,8,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Programming and Computer Science,academic_outcome,A - Excellent,3,8,37.5,13,23.076923076923077,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Programming and Computer Science,academic_outcome,B - Very Good,1,8,12.5,18,5.555555555555555,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Programming and Computer Science,academic_outcome,C - Good,2,8,25.0,15,13.333333333333334,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Programming and Computer Science,academic_outcome,D - Average / Above Average,0,8,0.0,7,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Programming and Computer Science,academic_outcome,Prefer not to say,0,8,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Programming and Computer Science,academic_outcome,S - Outstanding,2,8,25.0,8,25.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Soft skills,academic_outcome,A - Excellent,1,9,11.11111111111111,13,7.6923076923076925,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Soft skills,academic_outcome,B - Very Good,4,9,44.44444444444444,18,22.22222222222222,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Soft skills,academic_outcome,C - Good,0,9,0.0,15,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Soft skills,academic_outcome,D - Average / Above Average,0,9,0.0,7,0.0,66,0,0,answered,answered
+preferred_subject_by_academic_outcome,preferred_subject_category,Soft skills,academic_outcome,Prefer not to say,2,9,22.22222222222222,5,40.0,66,0,0,answered,unknown_or_withheld
+preferred_subject_by_academic_outcome,preferred_subject_category,Soft skills,academic_outcome,S - Outstanding,2,9,22.22222222222222,8,25.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,"Career opportunities, future studies, or expected workload",academic_outcome,A - Excellent,3,19,15.789473684210526,13,23.076923076923077,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,"Career opportunities, future studies, or expected workload",academic_outcome,B - Very Good,6,19,31.57894736842105,18,33.333333333333336,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,"Career opportunities, future studies, or expected workload",academic_outcome,C - Good,2,19,10.526315789473685,15,13.333333333333334,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,"Career opportunities, future studies, or expected workload",academic_outcome,D - Average / Above Average,2,19,10.526315789473685,7,28.571428571428573,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,"Career opportunities, future studies, or expected workload",academic_outcome,Prefer not to say,3,19,15.789473684210526,5,60.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,"Career opportunities, future studies, or expected workload",academic_outcome,S - Outstanding,3,19,15.789473684210526,8,37.5,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Chosen by college,academic_outcome,A - Excellent,0,1,0.0,13,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Chosen by college,academic_outcome,B - Very Good,0,1,0.0,18,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Chosen by college,academic_outcome,C - Good,0,1,0.0,15,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Chosen by college,academic_outcome,D - Average / Above Average,1,1,100.0,7,14.285714285714286,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Chosen by college,academic_outcome,Prefer not to say,0,1,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,Chosen by college,academic_outcome,S - Outstanding,0,1,0.0,8,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Faculty recommendation,academic_outcome,A - Excellent,1,12,8.333333333333334,13,7.6923076923076925,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Faculty recommendation,academic_outcome,B - Very Good,7,12,58.333333333333336,18,38.888888888888886,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Faculty recommendation,academic_outcome,C - Good,0,12,0.0,15,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Faculty recommendation,academic_outcome,D - Average / Above Average,2,12,16.666666666666668,7,28.571428571428573,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Faculty recommendation,academic_outcome,Prefer not to say,2,12,16.666666666666668,5,40.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,Faculty recommendation,academic_outcome,S - Outstanding,0,12,0.0,8,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the Flow,academic_outcome,A - Excellent,1,1,100.0,13,7.6923076923076925,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the Flow,academic_outcome,B - Very Good,0,1,0.0,18,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the Flow,academic_outcome,C - Good,0,1,0.0,15,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the Flow,academic_outcome,D - Average / Above Average,0,1,0.0,7,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the Flow,academic_outcome,Prefer not to say,0,1,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,Go with the Flow,academic_outcome,S - Outstanding,0,1,0.0,8,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the flow,academic_outcome,A - Excellent,1,1,100.0,13,7.6923076923076925,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the flow,academic_outcome,B - Very Good,0,1,0.0,18,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the flow,academic_outcome,C - Good,0,1,0.0,15,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the flow,academic_outcome,D - Average / Above Average,0,1,0.0,7,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Go with the flow,academic_outcome,Prefer not to say,0,1,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,Go with the flow,academic_outcome,S - Outstanding,0,1,0.0,8,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,It was already choosen by the college,academic_outcome,A - Excellent,0,1,0.0,13,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,It was already choosen by the college,academic_outcome,B - Very Good,0,1,0.0,18,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,It was already choosen by the college,academic_outcome,C - Good,0,1,0.0,15,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,It was already choosen by the college,academic_outcome,D - Average / Above Average,1,1,100.0,7,14.285714285714286,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,It was already choosen by the college,academic_outcome,Prefer not to say,0,1,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,It was already choosen by the college,academic_outcome,S - Outstanding,0,1,0.0,8,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Peer influence or suggestions from friends and seniors,academic_outcome,A - Excellent,0,12,0.0,13,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Peer influence or suggestions from friends and seniors,academic_outcome,B - Very Good,4,12,33.333333333333336,18,22.22222222222222,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Peer influence or suggestions from friends and seniors,academic_outcome,C - Good,8,12,66.66666666666667,15,53.333333333333336,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Peer influence or suggestions from friends and seniors,academic_outcome,D - Average / Above Average,0,12,0.0,7,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Peer influence or suggestions from friends and seniors,academic_outcome,Prefer not to say,0,12,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,Peer influence or suggestions from friends and seniors,academic_outcome,S - Outstanding,0,12,0.0,8,0.0,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Personal interest in the subject,academic_outcome,A - Excellent,7,19,36.8421052631579,13,53.84615384615385,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Personal interest in the subject,academic_outcome,B - Very Good,1,19,5.2631578947368425,18,5.555555555555555,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Personal interest in the subject,academic_outcome,C - Good,5,19,26.31578947368421,15,33.333333333333336,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Personal interest in the subject,academic_outcome,D - Average / Above Average,1,19,5.2631578947368425,7,14.285714285714286,66,0,0,answered,answered
+primary_reason_by_academic_outcome,primary_reason,Personal interest in the subject,academic_outcome,Prefer not to say,0,19,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+primary_reason_by_academic_outcome,primary_reason,Personal interest in the subject,academic_outcome,S - Outstanding,5,19,26.31578947368421,8,62.5,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Difficult,academic_outcome,A - Excellent,0,10,0.0,13,0.0,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Difficult,academic_outcome,B - Very Good,2,10,20.0,18,11.11111111111111,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Difficult,academic_outcome,C - Good,3,10,30.0,15,20.0,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Difficult,academic_outcome,D - Average / Above Average,3,10,30.0,7,42.857142857142854,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Difficult,academic_outcome,Prefer not to say,1,10,10.0,5,20.0,66,0,0,answered,unknown_or_withheld
+course_difficulty_by_academic_outcome,course_difficulty,Difficult,academic_outcome,S - Outstanding,1,10,10.0,8,12.5,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Easy,academic_outcome,A - Excellent,1,6,16.666666666666668,13,7.6923076923076925,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Easy,academic_outcome,B - Very Good,2,6,33.333333333333336,18,11.11111111111111,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Easy,academic_outcome,C - Good,2,6,33.333333333333336,15,13.333333333333334,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Easy,academic_outcome,D - Average / Above Average,0,6,0.0,7,0.0,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Easy,academic_outcome,Prefer not to say,0,6,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+course_difficulty_by_academic_outcome,course_difficulty,Easy,academic_outcome,S - Outstanding,1,6,16.666666666666668,8,12.5,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Moderate,academic_outcome,A - Excellent,12,45,26.666666666666668,13,92.3076923076923,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Moderate,academic_outcome,B - Very Good,11,45,24.444444444444443,18,61.111111111111114,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Moderate,academic_outcome,C - Good,9,45,20.0,15,60.0,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Moderate,academic_outcome,D - Average / Above Average,4,45,8.88888888888889,7,57.142857142857146,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Moderate,academic_outcome,Prefer not to say,4,45,8.88888888888889,5,80.0,66,0,0,answered,unknown_or_withheld
+course_difficulty_by_academic_outcome,course_difficulty,Moderate,academic_outcome,S - Outstanding,5,45,11.11111111111111,8,62.5,66,0,0,answered,answered
+course_difficulty_by_academic_outcome,course_difficulty,Not completed yet,academic_outcome,A - Excellent,0,5,0.0,13,0.0,66,0,0,inapplicable,answered
+course_difficulty_by_academic_outcome,course_difficulty,Not completed yet,academic_outcome,B - Very Good,3,5,60.0,18,16.666666666666668,66,0,0,inapplicable,answered
+course_difficulty_by_academic_outcome,course_difficulty,Not completed yet,academic_outcome,C - Good,1,5,20.0,15,6.666666666666667,66,0,0,inapplicable,answered
+course_difficulty_by_academic_outcome,course_difficulty,Not completed yet,academic_outcome,D - Average / Above Average,0,5,0.0,7,0.0,66,0,0,inapplicable,answered
+course_difficulty_by_academic_outcome,course_difficulty,Not completed yet,academic_outcome,Prefer not to say,0,5,0.0,5,0.0,66,0,0,inapplicable,unknown_or_withheld
+course_difficulty_by_academic_outcome,course_difficulty,Not completed yet,academic_outcome,S - Outstanding,1,5,20.0,8,12.5,66,0,0,inapplicable,answered
+final_score_by_expectations_met,final_score_range,40-49,score_met_expectations,Maybe,0,1,0.0,23,0.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,40-49,score_met_expectations,No,0,1,0.0,25,0.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,40-49,score_met_expectations,Yes,1,1,100.0,18,5.555555555555555,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,50-59,score_met_expectations,Maybe,0,6,0.0,23,0.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,50-59,score_met_expectations,No,4,6,66.66666666666667,25,16.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,50-59,score_met_expectations,Yes,2,6,33.333333333333336,18,11.11111111111111,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,60-69,score_met_expectations,Maybe,2,11,18.181818181818183,23,8.695652173913043,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,60-69,score_met_expectations,No,7,11,63.63636363636363,25,28.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,60-69,score_met_expectations,Yes,2,11,18.181818181818183,18,11.11111111111111,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,70-79,score_met_expectations,Maybe,3,11,27.272727272727273,23,13.043478260869565,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,70-79,score_met_expectations,No,6,11,54.54545454545455,25,24.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,70-79,score_met_expectations,Yes,2,11,18.181818181818183,18,11.11111111111111,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,80-89,score_met_expectations,Maybe,5,14,35.714285714285715,23,21.73913043478261,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,80-89,score_met_expectations,No,5,14,35.714285714285715,25,20.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,80-89,score_met_expectations,Yes,4,14,28.571428571428573,18,22.22222222222222,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,90-100,score_met_expectations,Maybe,4,10,40.0,23,17.391304347826086,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,90-100,score_met_expectations,No,1,10,10.0,25,4.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,90-100,score_met_expectations,Yes,5,10,50.0,18,27.77777777777778,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,Below 40,score_met_expectations,Maybe,1,1,100.0,23,4.3478260869565215,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,Below 40,score_met_expectations,No,0,1,0.0,25,0.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,Below 40,score_met_expectations,Yes,0,1,0.0,18,0.0,66,0,0,answered,answered
+final_score_by_expectations_met,final_score_range,Did not appear for the examination,score_met_expectations,Maybe,1,2,50.0,23,4.3478260869565215,66,0,0,inapplicable,answered
+final_score_by_expectations_met,final_score_range,Did not appear for the examination,score_met_expectations,No,1,2,50.0,25,4.0,66,0,0,inapplicable,answered
+final_score_by_expectations_met,final_score_range,Did not appear for the examination,score_met_expectations,Yes,0,2,0.0,18,0.0,66,0,0,inapplicable,answered
+final_score_by_expectations_met,final_score_range,Result not declared,score_met_expectations,Maybe,7,10,70.0,23,30.434782608695652,66,0,0,inapplicable,answered
+final_score_by_expectations_met,final_score_range,Result not declared,score_met_expectations,No,1,10,10.0,25,4.0,66,0,0,inapplicable,answered
+final_score_by_expectations_met,final_score_range,Result not declared,score_met_expectations,Yes,2,10,20.0,18,11.11111111111111,66,0,0,inapplicable,answered
+study_hours_by_academic_outcome,study_hours_per_week,2-4 hours,academic_outcome,A - Excellent,7,25,28.0,13,53.84615384615385,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,2-4 hours,academic_outcome,B - Very Good,2,25,8.0,18,11.11111111111111,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,2-4 hours,academic_outcome,C - Good,7,25,28.0,15,46.666666666666664,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,2-4 hours,academic_outcome,D - Average / Above Average,0,25,0.0,7,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,2-4 hours,academic_outcome,Prefer not to say,4,25,16.0,5,80.0,66,0,0,answered,unknown_or_withheld
+study_hours_by_academic_outcome,study_hours_per_week,2-4 hours,academic_outcome,S - Outstanding,5,25,20.0,8,62.5,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,4-6 hours,academic_outcome,A - Excellent,1,11,9.090909090909092,13,7.6923076923076925,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,4-6 hours,academic_outcome,B - Very Good,1,11,9.090909090909092,18,5.555555555555555,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,4-6 hours,academic_outcome,C - Good,2,11,18.181818181818183,15,13.333333333333334,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,4-6 hours,academic_outcome,D - Average / Above Average,3,11,27.272727272727273,7,42.857142857142854,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,4-6 hours,academic_outcome,Prefer not to say,1,11,9.090909090909092,5,20.0,66,0,0,answered,unknown_or_withheld
+study_hours_by_academic_outcome,study_hours_per_week,4-6 hours,academic_outcome,S - Outstanding,3,11,27.272727272727273,8,37.5,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,6-8 hours,academic_outcome,A - Excellent,0,2,0.0,13,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,6-8 hours,academic_outcome,B - Very Good,2,2,100.0,18,11.11111111111111,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,6-8 hours,academic_outcome,C - Good,0,2,0.0,15,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,6-8 hours,academic_outcome,D - Average / Above Average,0,2,0.0,7,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,6-8 hours,academic_outcome,Prefer not to say,0,2,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+study_hours_by_academic_outcome,study_hours_per_week,6-8 hours,academic_outcome,S - Outstanding,0,2,0.0,8,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Irregular preparation,academic_outcome,A - Excellent,2,10,20.0,13,15.384615384615385,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Irregular preparation,academic_outcome,B - Very Good,3,10,30.0,18,16.666666666666668,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Irregular preparation,academic_outcome,C - Good,3,10,30.0,15,20.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Irregular preparation,academic_outcome,D - Average / Above Average,2,10,20.0,7,28.571428571428573,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Irregular preparation,academic_outcome,Prefer not to say,0,10,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+study_hours_by_academic_outcome,study_hours_per_week,Irregular preparation,academic_outcome,S - Outstanding,0,10,0.0,8,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Less than 2 hours,academic_outcome,A - Excellent,3,17,17.647058823529413,13,23.076923076923077,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Less than 2 hours,academic_outcome,B - Very Good,9,17,52.94117647058823,18,50.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Less than 2 hours,academic_outcome,C - Good,3,17,17.647058823529413,15,20.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Less than 2 hours,academic_outcome,D - Average / Above Average,2,17,11.764705882352942,7,28.571428571428573,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,Less than 2 hours,academic_outcome,Prefer not to say,0,17,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+study_hours_by_academic_outcome,study_hours_per_week,Less than 2 hours,academic_outcome,S - Outstanding,0,17,0.0,8,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,More than 8 hours,academic_outcome,A - Excellent,0,1,0.0,13,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,More than 8 hours,academic_outcome,B - Very Good,1,1,100.0,18,5.555555555555555,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,More than 8 hours,academic_outcome,C - Good,0,1,0.0,15,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,More than 8 hours,academic_outcome,D - Average / Above Average,0,1,0.0,7,0.0,66,0,0,answered,answered
+study_hours_by_academic_outcome,study_hours_per_week,More than 8 hours,academic_outcome,Prefer not to say,0,1,0.0,5,0.0,66,0,0,answered,unknown_or_withheld
+study_hours_by_academic_outcome,study_hours_per_week,More than 8 hours,academic_outcome,S - Outstanding,0,1,0.0,8,0.0,66,0,0,answered,answered

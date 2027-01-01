@@ -1,0 +1,88 @@
+{
+  "dataset_version": 2,
+  "response_rows": 67,
+  "engineering_response_records": 66,
+  "excluded_non_engineering_records": 1,
+  "excluded_unclassifiable_branch_records": 0,
+  "total_excluded_from_engineering_analyses": 1,
+  "missing_source_student_id_count": 14,
+  "unique_populated_source_student_id_count": 43,
+  "duplicate_populated_source_id_rows_after_first": 10,
+  "missing_timestamp_count": 0,
+  "exact_duplicate_source_rows_after_first": 0,
+  "duplicate_answer_payload_rows_after_first": 0,
+  "missing_fields_by_analysis_column": {
+    "branch": 0,
+    "year": 0,
+    "primary_reason": 0,
+    "preferred_subject_category": 0,
+    "outside_interest_due_to_requirements_or_recommendations": 0,
+    "response_to_faculty_recommended_programming": 1,
+    "study_hours_per_week": 0,
+    "final_score_range": 0,
+    "score_met_expectations": 0,
+    "course_difficulty": 0,
+    "academic_outcome": 0,
+    "best_friend_same_elective": 0,
+    "discussed_elective_with_friends": 0,
+    "best_friend_choice_reason": 0,
+    "best_friend_marks_range": 0
+  },
+  "analysis_sample_sizes": {
+    "engineering_response_records": 66,
+    "similarity_network_profile_eligible": 66,
+    "valid_elective_preference": 66,
+    "discussion_frequency": 66,
+    "best_friend_choice_frequency": 66,
+    "discussion_by_best_friend_complete_binary_pair": 66,
+    "academic_outcome_available": 66,
+    "course_difficulty_available": 66,
+    "final_score_by_academic_outcome_rankable": 54,
+    "study_hours_by_academic_outcome_rankable": 51,
+    "final_score_by_study_hours_rankable": 46
+  },
+  "analysis_response_eligibility": {
+    "discussion_by_best_friend_same_elective": {
+      "denominator": 66,
+      "sample_size": 66,
+      "discussion_missing_count": 0,
+      "friend_choice_missing_count": 0,
+      "discussion_invalid_count": 0,
+      "friend_choice_invalid_count": 0
+    },
+    "final_score_by_academic_outcome": {
+      "denominator": 66,
+      "sample_size": 54,
+      "excluded_pair_count": 12,
+      "first_missing_count": 0,
+      "second_missing_count": 0,
+      "first_unranked_count": 12,
+      "second_unranked_count": 5
+    },
+    "study_hours_by_academic_outcome": {
+      "denominator": 66,
+      "sample_size": 51,
+      "excluded_pair_count": 15,
+      "first_missing_count": 0,
+      "second_missing_count": 0,
+      "first_unranked_count": 10,
+      "second_unranked_count": 5
+    },
+    "final_score_by_study_hours": {
+      "denominator": 66,
+      "sample_size": 46,
+      "excluded_pair_count": 20,
+      "first_missing_count": 0,
+      "second_missing_count": 0,
+      "first_unranked_count": 12,
+      "second_unranked_count": 10
+    }
+  },
+  "identity_and_exclusion_notes": [
+    "Random response-case codes are not student identifiers and have no stored identity crosswalk.",
+    "Rows with missing student IDs are retained; their distinct-person count cannot be established.",
+    "No records are merged with the previous anonymised dataset because there is no verified identity crosswalk.",
+    "The non-engineering Law response is retained in the anonymised dataset and excluded from engineering analyses.",
+    "No friendship network is produced because no source-target friendship nominations are present."
+  ]
+}

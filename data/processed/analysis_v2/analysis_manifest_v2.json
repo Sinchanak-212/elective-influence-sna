@@ -1,0 +1,58 @@
+{
+  "input_dataset_sha256": "cfd53b93dc2aa378e85c1c5a63215188d921c42defac185b743f10e2484608f1",
+  "code_revision": "bf94923fbe8d4f496ff87b8140608e5f73c998c4",
+  "code_worktree_dirty": true,
+  "python_version": "3.10.11",
+  "package_versions": {
+    "pandas": "2.2.2",
+    "networkx": "3.3",
+    "numpy": "1.26.4",
+    "scipy": null,
+    "matplotlib": "3.9.0",
+    "fastapi": "0.111.0",
+    "pydantic": "2.7.4"
+  },
+  "analysis_version": 2,
+  "generated_at_utc": "2027-01-01T11:16:54.839523+00:00",
+  "similarity_specification": {
+    "type": "weighted exact-match profile similarity",
+    "attribute_weights": {
+      "preferred_subject_category": 0.5,
+      "branch": 0.2,
+      "primary_reason": 0.2,
+      "year": 0.1
+    },
+    "manual_primary_threshold": 0.5,
+    "edge_rule": "positive score greater than or equal to selected threshold"
+  },
+  "threshold_selection": {
+    "method": "observed positive score nearest target average degree",
+    "target_average_degree": 4.0,
+    "tie_break": "higher threshold"
+  },
+  "dataset": "data\\processed\\survey_responses_anonymized_v2.csv",
+  "analysis_cohort": "engineering response records",
+  "distinct_person_count_verified": false,
+  "analysis_record_count": 66,
+  "profile_network_eligible_count": 66,
+  "recommended_threshold": 0.7,
+  "manual_comparison_thresholds": [
+    0.3,
+    0.5,
+    0.6
+  ],
+  "network_thresholds_written": [
+    0.3,
+    0.5,
+    0.6,
+    0.7
+  ],
+  "pareto_thresholds": [
+    0.1,
+    0.2,
+    0.4,
+    0.5,
+    1.0
+  ],
+  "outputs_directory": "data\\processed\\analysis_v2"
+}

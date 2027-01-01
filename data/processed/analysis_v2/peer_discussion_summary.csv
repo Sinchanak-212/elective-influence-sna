@@ -1,0 +1,18 @@
+analysis,variable,category,response_class,respondent_count,denominator,percent_of_denominator,missing_count
+peer_discussion:discussed_elective_with_friends,discussed_elective_with_friends,Yes,answered,48,66,72.72727272727273,0
+peer_discussion:discussed_elective_with_friends,discussed_elective_with_friends,No,answered,18,66,27.272727272727273,0
+peer_discussion:best_friend_same_elective,best_friend_same_elective,Yes,answered,39,66,59.09090909090909,0
+peer_discussion:best_friend_same_elective,best_friend_same_elective,No,answered,27,66,40.90909090909091,0
+peer_discussion:best_friend_choice_reason,best_friend_choice_reason,Career opportunities and future scope,answered,19,66,28.78787878787879,0
+peer_discussion:best_friend_choice_reason,best_friend_choice_reason,Faculty recommendation,answered,14,66,21.21212121212121,0
+peer_discussion:best_friend_choice_reason,best_friend_choice_reason,Friends' recommendations,answered,9,66,13.636363636363637,0
+peer_discussion:best_friend_choice_reason,best_friend_choice_reason,Easier subject / scoring potential,answered,15,66,22.727272727272727,0
+peer_discussion:best_friend_choice_reason,best_friend_choice_reason,Idk,answered,1,66,1.5151515151515151,0
+peer_discussion:best_friend_choice_reason,best_friend_choice_reason,Previous subject knowledge,answered,6,66,9.090909090909092,0
+peer_discussion:best_friend_choice_reason,best_friend_choice_reason,na,answered,2,66,3.0303030303030303,0
+peer_discussion:best_friend_marks_range,best_friend_marks_range,80-89 marks,answered,24,66,36.36363636363637,0
+peer_discussion:best_friend_marks_range,best_friend_marks_range,70-79 marks,answered,14,66,21.21212121212121,0
+peer_discussion:best_friend_marks_range,best_friend_marks_range,90-100 marks,answered,13,66,19.696969696969695,0
+peer_discussion:best_friend_marks_range,best_friend_marks_range,I don't know,unknown_or_withheld,10,66,15.151515151515152,0
+peer_discussion:best_friend_marks_range,best_friend_marks_range,60-69 marks,answered,4,66,6.0606060606060606,0
+peer_discussion:best_friend_marks_range,best_friend_marks_range,50-59 marks,answered,1,66,1.5151515151515151,0

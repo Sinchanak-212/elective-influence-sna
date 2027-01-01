@@ -1,0 +1,40 @@
+IEEE PAPER FIGURES REPORT
+=========================
+Project: Elective Influence Analytics - Exploratory Social Network Analysis
+Resolution: 300 DPI PNG
+Privacy: All node labels are anonymized; no student names, IDs, or PII are included.
+
+1. fig1_weighted_similarity_network.png
+   - Source: data/processed/analysis_v3/network_t050_nodes.csv, network_t050_edges.csv, communities_assignments.csv
+   - Sample Size: 60 engineering response cases, 213 edges
+   - Values: tau=0.50, 2 connected components, 9 Louvain communities, Q=0.7620
+
+2. fig2_community_comparison.png
+   - Source: data/processed/analysis_v3/communities_assignments.csv (threshold=0.5)
+   - Sample Size: 60 engineering response cases
+   - Values: 9 communities in both algorithms, sizes=[10, 10, 10, 6, 5, 5, 5, 5, 4], Q=0.7620
+
+3. fig3_academic_outcomes.png
+   - Source: data/processed/survey_responses_anonymized_v2.csv (engineering cohort)
+   - Sample Size: N = 60 engineering response cases
+   - Values: Unranked/undeclared categories (Prefer not to say=4, Result not declared=10, Did not appear=4) shown in grey.
+
+4. fig4_peer_discussion.png
+   - Source: data/processed/survey_responses_anonymized_v2.csv (engineering cohort)
+   - Sample Size: N = 60 engineering response cases
+   - Values: Discussed Yes=39 (65.0%), No=21 (35.0%); Best friend same Yes=30 (50.0%), No=30 (50.0%); Fisher exact p=0.2789.
+
+5. fig5_anonymized_friendship_network.png
+   - Source: data/processed/friendship_nodes.csv, data/processed/friendship_edges.csv
+   - Sample Size: 29 nodes (26 respondents, 3 external), 19 directed edges
+   - Privacy: All original IDs/labels replaced with R01..R26 and E01..E03.
+
+6. fig6_threshold_sensitivity.png
+   - Source: data/processed/robustness_v2/threshold_sensitivity_summary.csv
+   - Sample Size: N = 60 engineering response cases across 10 thresholds (0.10 to 1.00)
+   - Values: Edge count (1079 to 5), density (0.6096 to 0.0028), connected components (1 to 55).
+
+7. fig7_weight_sensitivity.png
+   - Source: data/processed/robustness_v2/weight_sensitivity_summary.csv (threshold=0.5)
+   - Sample Size: N = 60 engineering response cases across 5 weight configurations
+   - Values: Edge counts, Louvain community counts, and Louvain ARI vs. baseline.

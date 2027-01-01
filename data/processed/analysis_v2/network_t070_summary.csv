@@ -1,0 +1,2 @@
+population,similarity_threshold,node_count,edge_count,density,connected_component_count,largest_component_size,component_sizes,isolated_node_count,isolated_respondent_ids
+engineering_only,0.7,66,137,0.06386946386946386,13,18,14;5;18;2;2;2;6;7;3;3;2;1;1,2,CASE-a6bb53b3b52f4adf;CASE-d6c15a7d92ebb7dd

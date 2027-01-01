@@ -1,0 +1,283 @@
+\documentclass[twocolumn,10pt]{article}
+\usepackage[margin=0.7in]{geometry}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{url}
+\newcommand{\IEEEauthorblockN}[1]{\textbf{#1}\\}
+\newcommand{\IEEEauthorblockA}[1]{#1}
+\newenvironment{IEEEkeywords}{\noindent\textit{Index Terms}---}{}
+\renewenvironment{abstract}{\noindent\textit{Abstract}---}{}
+
+\begin{document}
+
+\title{An Exploratory Social Network Analysis of Student Elective Preferences, Profile Similarity, and Friendship Nominations}
+
+\author{
+\IEEEauthorblockN{Sinchana K}
+\IEEEauthorblockA{\textit{Department of Artificial Intelligence and Data Science} \\
+\textit{B.M.S. College of Engineering} \\
+Bengaluru, India}
+\and
+\IEEEauthorblockN{Impana B. N.}
+\IEEEauthorblockA{\textit{Department of Artificial Intelligence and Data Science} \\
+\textit{B.M.S. College of Engineering} \\
+Bengaluru, India}
+}
+
+\maketitle
+
+\begin{abstract}
+Student elective selection is influenced by academic preferences, individual considerations, and peer interactions. This study presents an exploratory social network analysis of student elective preferences, profile similarity, and friendship nominations using two separate self-reported survey datasets. The main dataset comprises 66 engineering response cases (from 67 total records after excluding one Law response) and is used to construct an undirected weighted elective-profile similarity network based on preferred subject category, branch, primary reason, and year of study. At a similarity threshold of 0.50, the network contains 402 edges and seven detected communities, with modularity of 0.6212. Threshold and attribute-weight sensitivity analyses demonstrate substantial changes in network structure under alternative configurations. A separate friendship survey comprising 26 responses produces a directed nomination network with 29 nodes and 19 edges. Statistical analysis identifies a strong positive association between final score range and ordered academic outcome ($\rho = 0.7178$, Holm-adjusted $p = 0.0003$, $n = 54$), as well as a significant association between discussing electives with friends and best-friend elective alignment (Fisher's exact $p = 0.0005$, Cram\'er's $V = 0.4592$, $n = 66$), whereas the examined study-hour associations are not statistically significant. The findings illustrate the value of separating profile similarity from reported friendship relationships and highlight the sensitivity of network structure to modelling choices. The exploratory and cross-sectional nature of the data limits causal interpretation and generalizability.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Social network analysis, elective selection, student preferences, profile similarity, friendship nominations, community detection, peer interactions.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Elective courses provide students with opportunities to explore academic interests, develop additional skills, and make choices that may influence their future studies and career paths. However, elective selection is not always based solely on individual academic interests. Students may also consider factors such as faculty recommendations, perceived workload, career opportunities, and discussions with friends. Understanding these factors can provide useful insights into how students make elective choices within an academic environment.
+
+Social Network Analysis (SNA) offers a way to examine relationships and structural patterns among individuals. In an educational context, network-based approaches can help identify groups of students with similar preferences and examine peer relationships that may be relevant to academic decision-making. Similarity-based networks and friendship nomination networks provide different perspectives: the former represents similarities between student profiles, while the latter captures reported friendship nominations.
+
+This study applies exploratory social network analysis to examine student elective preferences, profile similarity, and friendship nominations. An elective-profile similarity network is constructed using four attributes: preferred subject category, academic branch, primary reason for elective selection, and year of study. Different attribute weights and similarity thresholds are examined to understand how network structure and detected communities change under alternative configurations.
+
+A separate friendship nomination dataset is analysed to explore the structure of reported peer connections and self-reported peer influence. Academic outcomes and peer interaction responses are also examined using descriptive and statistical methods. Since no verified individual-level identity mapping is available between the two datasets, the elective-profile and friendship networks are analysed independently.
+
+The study aims to provide an exploratory understanding of the patterns associated with elective selection and peer interaction among engineering students. Rather than establishing causal relationships, it investigates network structures, community patterns, and statistical associations that can inform future research involving larger samples and linked longitudinal data.
+
+\section{Related Work}
+\subsection{Student Elective and Course Preferences}
+Understanding student preferences is important for effective academic planning and course allocation in higher education. Mares-Nasarre et al. \cite{mares2025} investigated student preferences for elective courses in engineering education using questionnaire-based data collected across multiple academic years. Their study employed probability-based analysis to estimate course demand and examine the relationship between students' preferences and academic backgrounds. The findings demonstrated that questionnaire-based preference data can provide useful estimates for course planning. However, understanding the factors underlying individual choices remains an important aspect of student decision-making research.
+
+Baker \cite{baker2018} examined college students' major choices using social network analysis, providing an example of how students' academic decisions can be studied through their social relationships. This perspective is relevant to elective selection, where individual preferences may be considered alongside students' peer environments.
+
+\subsection{Peer Influence and Academic Outcomes}
+Peer relationships can contribute to the information and experiences available to students when making academic decisions. Insler et al. \cite{insler2025} investigated peer influence on college major selection using data and natural experiments from the United States Naval Academy. By exploiting random reassignment of students into peer groups and courses, their study examined the mechanisms underlying similarities in academic choices. The findings suggested that social learning is an important driver of peer influence, indicating that information obtained through peer interactions can shape academic decisions.
+
+Wen et al. \cite{wen2025} examined the relationship between peer acceptance and academic performance among 3,355 first-year undergraduate students. Using campus transaction records, the authors introduced shared mealtimes as a behavioural indicator of peer relationships and investigated their association with academic outcomes. Their findings provide evidence of associations between peer acceptance and academic performance. However, behavioural co-occurrence does not necessarily establish the nature or direction of social influence.
+
+\subsection{Social Network Analysis in Higher Education}
+Social network analysis provides a framework for examining relationships among individuals through nodes and ties. Brown et al. \cite{brown2026} systematically reviewed the application of social network analysis in undergraduate higher education research. Their review highlighted the diversity of network contexts and analytical measures used in previous studies. The authors also identified the need for stronger alignment between research questions, theoretical frameworks, network definitions, and analytical measures. This emphasizes the importance of clearly defining the meaning of relationships represented in an educational network.
+
+Li et al. \cite{li2020} proposed a visual analytical approach for identifying student associations through behavioural similarity. Their method constructed weighted student association networks using similarity measures and applied the Louvain algorithm for community detection based on modularity optimization. The study demonstrates the applicability of similarity-based network construction and community detection in educational settings.
+
+\subsection{Research Gap and Motivation}
+Existing research has examined student course preferences, peer influence on academic choices, friendship relationships, and educational social networks from different perspectives. However, these studies employ different data sources, relationship definitions, and analytical approaches. In particular, similarity between students' academic preference profiles and explicitly reported friendship nominations represent distinct types of relationships and should not be interpreted interchangeably.
+
+Motivated by these considerations, the present study adopts an exploratory approach that examines elective-profile similarity and friendship nominations as two separate network structures. The study constructs a weighted similarity network using student elective preferences and selected profile attributes, while a separate directed network represents reported friendship nominations. Additionally, peer-interaction responses and self-reported academic outcomes are examined using statistical analysis. Sensitivity analysis is conducted to investigate how variations in similarity thresholds and attribute weights affect the structure and community organization of the similarity network.
+
+\section{Research Objectives}
+The primary objective of this study is to explore student elective preferences and peer relationships using social network analysis and statistical techniques. The specific objectives are:
+\begin{itemize}
+\item To construct a weighted elective-profile similarity network using students' elective preferences, academic branch, year of study, and primary reason for elective selection.
+\item To examine friendship nomination patterns and reported peer interactions using a separate friendship network.
+\item To investigate associations between peer-related factors, elective-selection patterns, and self-reported academic outcomes.
+\item To evaluate the sensitivity of the similarity network to different edge thresholds and attribute weights.
+\end{itemize}
+
+The study addresses the following research questions:
+\begin{itemize}
+\item \textbf{RQ1:} How can student elective profiles be represented through a weighted similarity network?
+\item \textbf{RQ2:} What friendship nomination patterns and peer interactions are reported during elective selection?
+\item \textbf{RQ3:} Are peer-related factors and elective-selection patterns associated with self-reported academic outcomes?
+\item \textbf{RQ4:} How sensitive are the structural properties and community organization of the similarity network to changes in thresholds and attribute weights?
+\end{itemize}
+
+\section{Dataset and Methodology}
+\subsection{Dataset Description}
+This study uses two separate self-reported survey datasets to investigate elective-profile similarity and friendship nomination patterns among undergraduate students. The datasets are analyzed independently because no verified identity crosswalk is available to link individual respondents across the two surveys.
+
+The main elective survey initially contained 67 response records. One response from a Law student was excluded because the analysis focused on engineering students. The resulting dataset consisted of 66 engineering response cases. The available attributes included preferred subject category, branch, year of study, primary reason for elective selection, peer discussion, best-friend elective alignment, study hours, final score range, and academic outcome.
+
+The main dataset contained 14 records without student identifiers in the source data. Consequently, the number of distinct individuals represented by all response cases could not be independently established. The analysis therefore treats the 66 observations as response cases rather than verified unique students.
+
+A second, separate friendship survey contained 26 response records. These responses were used to construct a directed friendship nomination network. The two datasets were not merged because a verified identity matching mechanism was unavailable.
+
+The main elective dataset was processed into an anonymized analysis-ready file using response-case identifiers. Friendship survey outputs, however, required additional anonymization before public dissemination because some processed files retained respondent-provided identifiers and labels.
+
+\subsection{Elective-Profile Similarity Network}
+An undirected weighted network was constructed to represent similarity between elective profiles. Each node represents one engineering response case. An edge between two nodes indicates that their elective profiles satisfy a specified similarity threshold.
+
+Four attributes were selected for similarity calculation: preferred subject category, branch, primary reason for elective selection, and year of study. The attributes were assigned weights of 0.50, 0.20, 0.20, and 0.10, respectively.
+
+The similarity between response cases $u$ and $v$ was calculated as
+\begin{equation}
+\begin{aligned}
+S(u, v) = \mathrm{round}\big(&0.50 I(c_u = c_v) + 0.20 I(b_u = b_v) \\
+&+ 0.20 I(r_u = r_v) + 0.10 I(y_u = y_v),\, 2\big),
+\end{aligned}
+\end{equation}
+where $c$, $b$, $r$, and $y$ denote preferred subject category, branch, primary reason, and year of study, respectively. The indicator function $I(\cdot)$ returns 1 when the corresponding attribute values are equal and 0 otherwise. Equality was evaluated using exact string matching after removing leading and trailing whitespace.
+
+An edge was included between two nodes when
+\begin{equation}
+S(u, v) \ge \tau,
+\end{equation}
+where $\tau$ denotes the similarity threshold. The primary analysis used a manually designated threshold of $\tau = 0.50$. An automated threshold selection procedure also recommended $\tau = 0.70$, based on the observed positive similarity scores and a target average degree of 4.0, with ties resolved in favour of the higher threshold.
+
+Network structure was examined across thresholds from 0.10 to 1.00. The analysis considered the number of edges, network density, average degree, connected components, largest component, isolates, and community structure.
+
+\subsection{Community Detection and Robustness}
+Community detection was performed using the Louvain algorithm and Greedy Modularity optimization. Louvain community detection used a random seed of 42. Modularity was used to evaluate the strength of the detected community structure.
+
+To examine algorithmic stability, Louvain community detection was repeated using 50 random seeds. Pairwise Adjusted Rand Index (ARI) and Normalized Mutual Information (NMI) were used to compare the resulting partitions.
+
+Sensitivity to attribute weights was also investigated at $\tau = 0.50$. The baseline weight configuration was compared with equal weights, higher branch emphasis, higher primary reason emphasis, and a subject-category-only configuration. Edge-set Jaccard similarity and community partition ARI were used to assess changes relative to the baseline network.
+
+A separate preferred-category projection was also examined. In this unweighted network, two response cases were connected when they reported the same preferred subject category. This projection represents category-based grouping and is distinct from both the weighted elective-profile similarity network and the friendship nomination network.
+
+\subsection{Friendship Nomination Network}
+The friendship survey was analyzed independently to construct a directed nomination network. Each survey response was represented as a respondent node, and a reported friendship nomination was represented as a directed edge from the respondent to the nominated individual.
+
+Respondents without a student identifier were assigned anonymous response labels. Nominated individuals who did not appear among the respondents were retained as external nodes. Self-loop nominations were excluded during network construction.
+
+The resulting directed graph was examined using network density, average in-degree, average out-degree, reciprocity, weakly connected components, and strongly connected components. An undirected projection was used for clustering, community detection, closeness centrality, and harmonic centrality. Betweenness centrality was calculated on the directed graph.
+
+Greedy Modularity community detection was applied to the undirected projection. The survey responses concerning perceived peer influence and reported mechanisms of influence were analyzed descriptively. Since the questionnaire did not record whether influence was positive or negative, no directional interpretation of influence was made.
+
+\subsection{Statistical Analysis}
+Statistical analyses were conducted to examine associations between peer-related responses and self-reported academic variables. Spearman's rank correlation was used to examine the relationships between final score range and academic outcome, study hours and academic outcome, and final score range and study hours. Unranked responses, including undeclared results and responses indicating irregular preparation, were excluded from the corresponding ordinal analyses.
+
+Permutation testing used 9,999 permutations with random seed 42. Confidence intervals for correlation coefficients were estimated using 5,000 paired bootstrap resamples. Holm correction was applied to the three academic correlation tests to account for multiple comparisons.
+
+Fisher's exact test was used to examine the association between discussing electives with friends and selecting the same elective as one's best friend. Cram\'er's $V$ was reported as an effect-size measure. Pearson's chi-square tests for additional nominal cross-tabulations were not performed because the expected cell counts were below the recommended threshold.
+
+All statistical results were interpreted as associations rather than evidence of causal relationships.
+
+\section{Results and Discussion}
+This section presents the findings from the elective-profile similarity analysis, friendship nomination network, peer interaction patterns, and academic outcome analysis. The results are discussed separately for the two datasets, as no verified individual-level link was available between them.
+
+\subsection{Elective-Profile Similarity Analysis}
+The main elective-profile similarity network contained 66 engineering response-case nodes. At the primary threshold of $\tau = 0.50$, the network contained 402 edges, with a density of 0.1874 and an average degree of 12.18. The graph consisted of two connected components, with the largest component containing 65 nodes and one isolated node.
+
+At $\tau = 0.60$, the network contained 280 edges, with a density of 0.1305 and an average degree of 8.48. The network fragmented into 10 connected components, and the largest component contained 18 nodes, with one isolated node. At the automatically recommended threshold of $\tau = 0.70$, the network contained 137 edges, with a density of 0.0639, an average degree of 4.15, 13 connected components, a largest component of 18 nodes, and two isolated nodes.
+
+These results indicate that increasing the similarity threshold produces a sparser network and changes its connectivity structure. The weighted similarity network at the primary threshold ($\tau = 0.50$) is illustrated in Fig.~\ref{fig:fig1}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig1_weighted_similarity_network.png}
+\caption{Weighted elective-profile similarity network of 66 engineering response cases at $\tau = 0.50$. Nodes represent anonymized response cases, and colours indicate detected Louvain communities.}
+\label{fig:fig1}
+\end{figure}
+
+\subsection{Community Detection Analysis}
+At $\tau = 0.50$, both Louvain and Greedy Modularity identified seven communities with a modularity value of 0.6212 (community sizes: 18, 14, 13, 8, 7, 5, and 1). At $\tau = 0.60$, both methods identified 10 communities, with modularity of 0.7103. At $\tau = 0.30$, both methods identified five communities, with modularity of 0.3585.
+
+The Louvain algorithm was also evaluated across 50 random seeds. All 1,225 pairwise partition comparisons produced a median ARI of 1.0 and a median NMI of 1.0 at thresholds 0.30, 0.50, and 0.60 (with exact ARI $= 1.0$ and NMI $= 1.0$ across all 50 seeds at $\tau = 0.50$ and $\tau = 0.60$). This indicates that the detected partitions were consistent across the tested random seeds for these configurations.
+
+The community-size comparison between Louvain and Greedy Modularity at $\tau = 0.50$ is presented in Fig.~\ref{fig:fig2}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig2_community_comparison.png}
+\caption{Community-size distribution obtained using Louvain and Greedy Modularity for the 66-node elective-profile similarity network at $\tau = 0.50$.}
+\label{fig:fig2}
+\end{figure}
+
+\subsection{Friendship Network Analysis}
+The separate friendship nomination network contained 29 nodes, comprising 26 respondent nodes and three external nominated individuals. After excluding one self-loop, the network contained 19 directed edges and had a density of 0.0234.
+
+The average in-degree and average out-degree were both 0.655. The network contained 15 weakly connected components and 24 strongly connected components. Five reciprocal pairs were identified, corresponding to a reciprocity value of 0.5263.
+
+Community detection on the undirected projection identified 15 communities, including nine non-singleton communities. The network was sparse, indicating that the recorded nominations formed a relatively fragmented structure.
+
+Regarding perceived peer influence, 12 of the 26 respondents (46.2\%) reported that friends had not influenced their elective selection. Six respondents (23.1\%) reported influence to some extent, while four (15.4\%) were unsure. Three respondents (11.5\%) selected not applicable, while one respondent (3.8\%) reported significant peer influence.
+
+The most frequently reported mechanism was discussion of subject difficulty or workload, reported by seven respondents (26.9\%). These findings describe reported experiences and nomination patterns; they do not establish the direction or causal effect of peer influence. The separate directed friendship nomination network is shown in Fig.~\ref{fig:fig3}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_anonymized_friendship_network.png}
+\caption{Separate directed friendship nomination network comprising 26 respondents and three external nominated individuals (29 nodes and 19 directed edges). Node labels are anonymized. This network is not linked at the individual level to the main elective survey.}
+\label{fig:fig3}
+\end{figure}
+
+\subsection{Peer Interaction and Academic Outcomes}
+The association between discussing electives with friends and selecting the same elective as one's best friend was examined using Fisher's exact test across the 66 engineering response cases. The analysis produced an odds ratio of 9.4231 and a two-sided $p$-value of 0.0005 ($p = 0.000476$), with Cram\'er's $V = 0.4592$, indicating a statistically significant association at the 0.05 level.
+
+Spearman's rank correlation indicated a strong positive association between final score range and ordered academic outcome ($n = 54$, $\rho = 0.7178$). The raw $p$-value was 0.0001, and the Holm-adjusted $p$-value was 0.0003. This association remained statistically significant after the multiple-comparison correction.
+
+The relationship between study hours and ordered academic outcome was not statistically significant ($n = 51$, $\rho = 0.0763$, $p_{\mathrm{adj}} = 0.7970$). Similarly, the relationship between final score range and study hours was not statistically significant ($n = 46$, $\rho = -0.1270$, $p_{\mathrm{adj}} = 0.7970$).
+
+The distributions of academic outcomes and final score ranges are presented in Fig.~\ref{fig:fig4}. The peer discussion and best-friend elective alignment distributions are shown in Fig.~\ref{fig:fig5}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig3_academic_outcomes.png}
+\caption{Distribution of self-reported academic outcomes and final score ranges among the 66 engineering response cases.}
+\label{fig:fig4}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig4_peer_discussion.png}
+\caption{Peer discussion and best-friend elective alignment among 66 engineering response cases. The figure also presents the cross-tabulation examined using Fisher's exact test.}
+\label{fig:fig5}
+\end{figure}
+
+\subsection{Sensitivity and Robustness Analysis}
+The similarity network was evaluated across thresholds ranging from 0.10 to 1.00. At lower thresholds, the network was denser and more connected; at higher thresholds, it became increasingly fragmented.
+
+At $\tau = 0.10$, the graph contained 1,802 edges, density 0.8401, and one connected component. At $\tau = 0.50$, it contained 402 edges, density 0.1874, and two components. At $\tau = 0.60$, it contained 280 edges, density 0.1305, and 10 components. At $\tau = 0.80$, the network contained 103 edges, density 0.0480, 19 components, and six isolated nodes. The variation in edge count, density, and connected components across the evaluated thresholds is illustrated in Fig.~\ref{fig:fig6}.
+
+Attribute-weight sensitivity analysis also revealed substantial changes. At $\tau = 0.50$, the equal-weight configuration produced 796 edges and five Louvain communities (modularity 0.2544), compared with 402 edges and seven communities under the baseline weights. The Louvain partition ARI between the equal-weight and baseline networks was 0.0379, with edge-set Jaccard similarity of 0.3979.
+
+The subject-category-only projection produced 341 edges and nine disconnected components. Its Louvain partition ARI relative to the baseline was 0.9334, with edge-set Jaccard similarity of 0.8483. The results of the five attribute-weight configurations are compared in Fig.~\ref{fig:fig7}.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_threshold_sensitivity.png}
+\caption{Similarity-threshold sensitivity of the 66-node elective-profile network, showing changes in edge count, density, and connected components across thresholds from 0.10 to 1.00.}
+\label{fig:fig6}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{fig7_weight_sensitivity.png}
+\caption{Attribute-weight sensitivity at $\tau = 0.50$, comparing edge counts, Louvain community counts, and partition ARI relative to the baseline configuration.}
+\label{fig:fig7}
+\end{figure}
+
+\section{Limitations}
+This study has several limitations. First, the main elective survey contains 66 engineering response cases (from 67 total records), while the separate friendship survey contains 26 responses. The relatively small, convenience-based samples limit the generalizability of the findings.
+
+Second, 14 records in the main survey lack student identifiers. Therefore, the number of distinct individuals represented in the dataset could not be verified, and repeated participation cannot be ruled out.
+
+Third, the two surveys could not be linked at the individual level because no verified identity crosswalk was available. Consequently, the elective-profile similarity network and friendship nomination network were analyzed as separate structures.
+
+Fourth, the data are cross-sectional and self-reported. The observed associations cannot establish causal relationships between peer interactions, elective selection, and academic outcomes.
+
+Fifth, the topology and community structure of the similarity network depend on the selected similarity threshold and attribute weights.
+
+\section{Conclusion}
+This study presented an exploratory social network analysis of student elective preferences, profile similarity, and friendship nominations. Two separate survey datasets were analyzed without assuming individual-level correspondence between them.
+
+The main analysis constructed a weighted elective-profile similarity network using 66 engineering response cases. At the primary threshold of $\tau = 0.50$, the network contained 402 edges and seven detected communities (modularity 0.6212). Threshold and attribute-weight sensitivity analyses demonstrated that network connectivity and community organization depend on the selected parameters.
+
+A separate friendship nomination network was constructed from 26 survey responses, resulting in 29 nodes and 19 directed edges. Statistical analysis identified a strong positive association between final score range and ordered academic outcome after Holm correction ($\rho = 0.7178$, $p_{\mathrm{adj}} = 0.0003$, $n = 54$) and a significant association between peer discussion and best-friend elective alignment ($p = 0.0005$, $n = 66$), whereas study-hour associations were not statistically significant.
+
+\begin{thebibliography}{6}
+\bibitem{mares2025}
+P. Mares-Nasarre, N. van Boldrik, E. Bakker, R. Lanzafame, and O. Morales-N\'apoles, ``Unlocking student choices: Assessing student preferences in courses in engineering education,'' \textit{Education Sciences}, vol. 15, no. 7, Art. no. 859, 2025, doi: 10.3390/educsci15070859.
+
+\bibitem{baker2018}
+R. Baker, ``Understanding college students' major choices using social network analysis,'' \textit{Research in Higher Education}, vol. 59, pp. 198--225, 2018, doi: 10.1007/s11162-017-9463-1.
+
+\bibitem{insler2025}
+M. A. Insler, A. S. Rahman, and K. A. Smith, ``Why do peers influence college major selection?'' \textit{Economic Inquiry}, vol. 63, no. 3, pp. 715--739, 2025, doi: 10.1111/ecin.13294.
+
+\bibitem{wen2025}
+J. Wen, W. Lyu, J. Liu, and L. Yang, ``Commensality and academic performance: Measuring peer acceptance among college students,'' \textit{npj Science of Learning}, vol. 10, Art. no. 69, 2025, doi: 10.1038/s41539-025-00357-8.
+
+\bibitem{brown2026}
+M. G. Brown, R. A. Smith, J. Tipton, and G. Leitner, ``The threads of campus life: A review of the literature on the use of social network analysis in research articles on undergraduate students,'' \textit{Review of Educational Research}, 2026, doi: 10.3102/00346543261438444.
+
+\bibitem{li2020}
+X. Li, Q. Yu, Y. Zhang, J. Dai, and B. Yin, ``Visual analytic method for students' association via modularity optimization,'' \textit{Applied Sciences}, vol. 10, no. 8, Art. no. 2813, 2020, doi: 10.3390/app10082813.
+\end{thebibliography}
+
+\end{document}
